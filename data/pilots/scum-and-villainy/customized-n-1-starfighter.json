@@ -1,0 +1,204 @@
+{
+  "name": "Customized N-1 Starfighter",
+  "xws": "customizedn1starfighter",
+  "size": "Small",
+  "dial": [
+    "1BW",
+    "1FR",
+    "1NW",
+    "2TW",
+    "2BB",
+    "2FB",
+    "2NB",
+    "2YW",
+    "3ER",
+    "3TW",
+    "3BB",
+    "3FB",
+    "3NB",
+    "3YW",
+    "3RR",
+    "4FW",
+    "5FW",
+    "5KR"
+  ],
+  "dialCodes": ["CN1"],
+  "faction": "scumandvillainy",
+  "stats": [
+    {
+      "arc": "Front Arc",
+      "type": "attack",
+      "value": 2
+    },
+    {
+      "type": "agility",
+      "value": 2
+    },
+    {
+      "type": "hull",
+      "value": 3
+    },
+    {
+      "type": "shields",
+      "value": 2
+    }
+  ],
+  "actions": [
+    {
+      "difficulty": "White",
+      "type": "Focus"
+    },
+    {
+      "difficulty": "White",
+      "type": "Lock"
+    },
+    {
+      "type": "Boost",
+      "linked": {
+        "difficulty": "Red",
+        "type": "Evade"
+      },
+      "difficulty": "White"
+    },
+    {
+      "type": "Barrel Roll",
+      "linked": {
+        "difficulty": "Red",
+        "type": "Evade"
+      },
+      "difficulty": "White"
+    }
+  ],
+  "pilots": [
+
+    {
+      "name": "R5D4",
+      "xws": "r5d4",
+      "caption": "Frightened Astromech",
+      "cost": 28,
+      "limited": 1,
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/r5d4-cn1.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/r5d4-cn1.png",
+      "shipActions": [
+        {
+          "difficulty": "White",
+          "type": "Calculate"
+        },
+    {
+      "difficulty": "White",
+      "type": "Lock"
+    },
+    {
+      "type": "Boost",
+      "linked": {
+        "difficulty": "Red",
+        "type": "Evade"
+      },
+      "difficulty": "White"
+    },
+    {
+      "type": "Barrel Roll",
+      "linked": {
+        "difficulty": "Red",
+        "type": "Evade"
+      },
+      "difficulty": "White"
+    }
+      ],
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      },
+      "ability": "While you defend, if the attacker is in your [Full Rear Arc], you may spend any number of calculate tokens to change that many blank results to [Evade] results.",
+      "standard": false,
+      "wildspace": true,
+      "slots": [
+        "Torpedo",
+        "Crew",
+        "Modification"
+      ],
+      "initiative": 0,
+      "keywords": ["Droid"],
+      "epic": true
+    },
+
+    {
+      "name": "The Mandalorian",
+      "initiative": 5,
+      "limited": 1,
+      "xws": "themandalorian-customizedn1starfighter",
+      "standard": false,
+      "wildspace": true,
+      "cost": 40,
+      "slots": ["Talent", "Modification", "Torpedo", "Astromech"],
+      "ability": "While you defend or perform a primary attack, if there are 2 or more enemy ships in your [Front Arc] at range 0-2, you may add 1 [Focus] result.",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      },
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/themandalorian-cn1.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/themandalorian-cn1.png",
+      "caption": "Clan Mudhorn",
+      "keywords": ["Mandalorian"],
+      "epic": true
+    },
+    {
+      "name": "Leema Kai",
+      "xws": "leemakai-customizedn1starfighter",
+      "initiative": 5,
+      "limited": 1,
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      },
+      "caption": "J-Sec Office",
+      "standard": false,
+      "wildspace": true,
+      "cost": 34,
+      "slots": ["Talent", "Tech", "Torpedo", "Astromech"],
+      "ability": "Before you engage, if you are not in any enemy ship's [Front Arc], you may acquire a lock on an enemy ship in your [Full Front Arc].",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/leemakai-cn1.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/leemakai-cn1.png",
+      "epic": true
+    },
+	    {
+      "name": "The Twins",
+      "xws": "thetwins",
+      "initiative": 3,
+      "limited": 2,
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      },
+      "caption": "Children of Ryloth",
+      "standard": false,
+      "wildspace": true,
+      "cost": 30,
+      "slots": ["Talent", "Modification", "Torpedo", "Astromech"],
+      "ability": "After a friendly The Twins ship or ship equipped with The Twins receives a non-lock red or green token, if you do not have a token of the same type, you must gain a matching token.",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/thetwins-cn1.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/thetwins-cn1.png",
+      "epic": true
+    },
+	    {
+      "name": "Sector Warlord",
+      "xws": "sectorwarlord",
+      "initiative": 2,
+      "limited": 2,
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      },
+      "caption": "Refined Collector",
+      "standard": false,
+      "wildspace": true,
+      "cost": 30,
+      "slots": ["Talent", "Modification", "Torpedo", "Astromech"],
+      "ability": "After you defend, if you modified 1 or more [Focus] results, you may perform a [Barrel Roll] or [Boost] action.",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/sectorwarlord-cn1.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/sectorwarlord-cn1.png",
+      "epic": true
+    },
+  ],
+  "icon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_Royal_Naboo_N-1_Starfighter.png"
+}
