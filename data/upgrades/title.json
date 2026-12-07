@@ -2087,11 +2087,14 @@
         },
         "grants": [
           {
-            "type": "Crew",
-            "value": {
-              "names": ["The Child"]
-            },
-            "amount": 1
+            "type": "slot",
+            "value": "Crew",
+            "amount": 1,
+            "restrictions": [
+              {
+                "upgrades": ["thechild"]
+              }
+            ]
           }
         ],
         "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/pelismasterpiece-cn1.png",
