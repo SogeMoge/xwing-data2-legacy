@@ -2071,14 +2071,14 @@
     "wildspace": true,
     "epic": true
   },
-    {
+  {
     "name": "Peli's Masterpiece",
     "limited": 1,
     "xws": "pelismasterpiece",
     "sides": [
       {
         "ability": "Action: Spend 1 [Charge] to perform a [SLAM] action. While you perform a primary attack, if the defender is in your [Bullseye Arc], you may roll 1 additional attack die. You can equip The Child.",
-        "title": "Peli's Masterpiec",
+        "title": "Peli's Masterpiece",
         "type": "Title",
         "slots": ["Title"],
         "charges": {
@@ -2089,8 +2089,8 @@
           {
             "type": "Crew",
             "value": {
-			"names": ["The Child"]
-			},
+              "names": ["The Child"]
+            },
             "amount": 1
           }
         ],

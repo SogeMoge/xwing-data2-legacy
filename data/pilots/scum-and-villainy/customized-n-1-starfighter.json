@@ -70,7 +70,6 @@
     }
   ],
   "pilots": [
-
     {
       "name": "R5D4",
       "xws": "r5d4",
@@ -84,26 +83,26 @@
           "difficulty": "White",
           "type": "Calculate"
         },
-    {
-      "difficulty": "White",
-      "type": "Lock"
-    },
-    {
-      "type": "Boost",
-      "linked": {
-        "difficulty": "Red",
-        "type": "Evade"
-      },
-      "difficulty": "White"
-    },
-    {
-      "type": "Barrel Roll",
-      "linked": {
-        "difficulty": "Red",
-        "type": "Evade"
-      },
-      "difficulty": "White"
-    }
+        {
+          "difficulty": "White",
+          "type": "Lock"
+        },
+        {
+          "type": "Boost",
+          "linked": {
+            "difficulty": "Red",
+            "type": "Evade"
+          },
+          "difficulty": "White"
+        },
+        {
+          "type": "Barrel Roll",
+          "linked": {
+            "difficulty": "Red",
+            "type": "Evade"
+          },
+          "difficulty": "White"
+        }
       ],
       "shipAbility": {
         "name": "Blackmarket Modifications",
@@ -112,16 +111,11 @@
       "ability": "While you defend, if the attacker is in your [Full Rear Arc], you may spend any number of calculate tokens to change that many blank results to [Evade] results.",
       "standard": false,
       "wildspace": true,
-      "slots": [
-        "Torpedo",
-        "Crew",
-        "Modification"
-      ],
+      "slots": ["Torpedo", "Crew", "Modification"],
       "initiative": 0,
       "keywords": ["Droid"],
       "epic": true
     },
-
     {
       "name": "The Mandalorian",
       "initiative": 5,
@@ -161,7 +155,7 @@
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/leemakai-cn1.png",
       "epic": true
     },
-	    {
+    {
       "name": "The Twins",
       "xws": "thetwins",
       "initiative": 3,
@@ -180,7 +174,7 @@
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/thetwins-cn1.png",
       "epic": true
     },
-	    {
+    {
       "name": "Sector Warlord",
       "xws": "sectorwarlord",
       "initiative": 2,
@@ -198,7 +192,7 @@
       "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/sectorwarlord-cn1.png",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/sectorwarlord-cn1.png",
       "epic": true
-    },
+    }
   ],
   "icon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_Royal_Naboo_N-1_Starfighter.png"
 }

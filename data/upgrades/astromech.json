@@ -1068,25 +1068,29 @@
     "epic": true,
     "standardLoadoutOnly": true
   },
-    {
+  {
     "name": "R5-D4",
     "limited": 1,
     "xws": "r5d4",
     "sides": [
       {
         "ability": "After you gain a fore reinforce token, gain 1 deplete token.",
+        "title": "R5-D4",
         "type": "Astromech",
         "slots": ["Astromech"],
         "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/r5d4-astromech-cn1.png",
-        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/r5d4-astromech-cn1.png"
-        "actions": [
+        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/r5d4-astromech-cn1.png",
+        "grants": [
           {
-            "type": "Reinforce",
-            "difficulty": "White"
+            "type": "action",
+            "value": {
+              "type": "Reinforce",
+              "difficulty": "White"
+            }
           }
         ]
-	  }
-	],
+      }
+    ],
     "cost": {
       "value": 4
     },
@@ -1099,19 +1103,20 @@
     "wildspace": true,
     "epic": true
   },
-      {
+  {
     "name": "R3 Agromech",
     "limited": 0,
     "xws": "r3agromech",
     "sides": [
       {
         "ability": "After you perform an attack that misses, if you are not stressed, you must receive 1 stress token to acquire a lock on the defender.",
+        "title": "R3 Astromech",
         "type": "Astromech",
         "slots": ["Astromech"],
         "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/r3agromech-cn1.png",
         "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/r3agromech-cn1.png"
-	  }
-	],
+      }
+    ],
     "cost": {
       "value": 2
     },

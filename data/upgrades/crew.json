@@ -3835,10 +3835,10 @@
     "wildspace": true,
     "epic": false
   },
-    {
+  {
     "name": "The Twins",
     "limited": 2,
-    "xws": "thetwins-cn1",
+    "xws": "thetwins",
     "sides": [
       {
         "title": "The Twins",
@@ -3861,7 +3861,7 @@
     "wildspace": true,
     "epic": true
   },
-      {
+  {
     "name": "The Armorer",
     "limited": 1,
     "xws": "thearmorer",
@@ -3886,5 +3886,5 @@
     "standard": false,
     "wildspace": true,
     "epic": true
-  },
+  }
 ]
