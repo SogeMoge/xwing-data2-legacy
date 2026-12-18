@@ -76,8 +76,8 @@
       "caption": "Frightened Astromech",
       "cost": 28,
       "limited": 1,
-      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/r5d4-cn1.png",
-      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/r5d4-cn1.png",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/r5d4.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/r5d4.png",
       "shipActions": [
         {
           "difficulty": "White",
@@ -130,8 +130,8 @@
         "name": "Blackmarket Modifications",
         "text": "You can equip 1 [Illicit] or [Modification] upgrade."
       },
-      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/themandalorian-cn1.png",
-      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/themandalorian-cn1.png",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/themandalorian-customizedn1starfighter.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/themandalorian-customizedn1starfighter.png",
       "caption": "Clan Mudhorn",
       "keywords": ["Mandalorian"],
       "epic": true
@@ -151,8 +151,8 @@
       "cost": 34,
       "slots": ["Talent", "Tech", "Torpedo", "Astromech"],
       "ability": "Before you engage, if you are not in any enemy ship's [Front Arc], you may acquire a lock on an enemy ship in your [Full Front Arc].",
-      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/leemakai-cn1.png",
-      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/leemakai-cn1.png",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/leemakai-customizedn1starfighter.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/leemakai-customizedn1starfighter.png",
       "epic": true
     },
     {
@@ -170,8 +170,8 @@
       "cost": 30,
       "slots": ["Talent", "Modification", "Torpedo", "Astromech"],
       "ability": "After a friendly The Twins ship or ship equipped with The Twins receives a non-lock red or green token, if you do not have a token of the same type, you must gain a matching token.",
-      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/thetwins-cn1.png",
-      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/thetwins-cn1.png",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/thetwins.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/thetwins.png",
       "epic": true
     },
     {
@@ -189,8 +189,8 @@
       "cost": 30,
       "slots": ["Talent", "Modification", "Torpedo", "Astromech"],
       "ability": "After you defend, if you modified 1 or more [Focus] results, you may perform a [Barrel Roll] or [Boost] action.",
-      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/sectorwarlord-cn1.png",
-      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/sectorwarlord-cn1.png",
+      "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/pilots/sectorwarlord.png",
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/sectorwarlord.png",
       "epic": true
     }
   ],

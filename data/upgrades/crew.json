@@ -3844,9 +3844,9 @@
         "title": "The Twins",
         "type": "Crew",
         "ability": "After a friendly The Twins ship or ship equipped with The Twins receives a non-lock red or green token, if you do not have a token of the same type, you must gain a matching token.",
-        "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thetwins-crew-cn1.png",
+        "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thetwins.png",
         "slots": ["Crew"],
-        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/thetwins-crew-cn1.png"
+        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/thetwins.png"
       }
     ],
     "cost": {
@@ -3870,9 +3870,9 @@
         "title": "The Armorer",
         "type": "Crew",
         "ability": "After you perform an attack, if the defender was destroyed, place 1 evade token on this card, then you may repair 1 damage card. At the start of the Engagement Phase, you may remove 1 evade token from this card to gain 1 matching token.",
-        "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thearmorer-cn1.png",
+        "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thearmorer.png",
         "slots": ["Crew"],
-        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/thearmorer-cn1.png"
+        "artwork": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/Art/upgrades/thearmorer.png"
       }
     ],
     "cost": {
