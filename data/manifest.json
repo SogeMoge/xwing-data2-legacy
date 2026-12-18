@@ -1,5 +1,5 @@
 {
-  "version": "3.12.0",
+  "version": "3.13.0",
   "damagedecks": ["data/damage-decks/core.json"],
   "factions": ["data/factions/factions.json"],
   "stats": ["data/stats/stats.json"],
@@ -38,6 +38,7 @@
         "data/pilots/scum-and-villainy/aggressor-assault-fighter.json",
         "data/pilots/scum-and-villainy/btl-a4-y-wing.json",
         "data/pilots/scum-and-villainy/c-roc-cruiser.json",
+        "data/pilots/scum-and-villainy/customized-n-1-starfighter.json",
         "data/pilots/scum-and-villainy/customized-yt-1300-light-freighter.json",
         "data/pilots/scum-and-villainy/escape-craft.json",
         "data/pilots/scum-and-villainy/fang-fighter.json",
