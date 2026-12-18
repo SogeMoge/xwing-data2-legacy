@@ -484,6 +484,31 @@
               ]
             }
           },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "restrictions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["upgrades"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "upgrades": {
+                        "type": "array",
+                        "minItems": 1,
+                        "uniqueItems": true,
+                        "items": { "$ref": "#/properties/xws" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "image": {
             "type": "string"
           },
