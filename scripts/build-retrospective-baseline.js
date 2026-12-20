@@ -111,7 +111,8 @@ cycleRefs.forEach(({ cycle, ref }) => {
           if (Array.isArray(upList)) {
             upList.forEach(u => {
               const val = formatCost(u.cost);
-              if (val !== null) {
+              // An included upgrade explicitly has no separate price in this release.
+              if (val !== null || u.standardLoadoutOnly) {
                 cardMap[`upgrade:${u.xws}`] = val;
               }
             });
@@ -206,11 +207,11 @@ activeManifest.upgrades.forEach(uRel => {
       Object.assign(pts, pilotMistake.pointsHistory);
     }
 
-    // Authoritative points from git releases
+    // Keep intermediate cycles without a tag, but clear stale prices for included cards.
     cycleRefs.forEach(({ cycle }) => {
-      if (tagCardCosts[cycle] && tagCardCosts[cycle][key] !== undefined) {
-        pts[cycle] = tagCardCosts[cycle][key];
-      }
+      const value = tagCardCosts[cycle][key];
+      if (value === null) delete pts[cycle];
+      else if (value !== undefined) pts[cycle] = value;
     });
 
     finalHistory[key] = {

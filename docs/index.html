@@ -25,10 +25,10 @@
         <div class="theme-switch-group" role="group" aria-label="Interface Mode">
           <span class="theme-switch-label">UI:</span>
           <button type="button" class="theme-btn active" id="btnThemeTerminal" title="Switch to Star Wars Tactical HUD">
-            <span class="theme-led"></span>Tactical HUD
+            <span class="theme-led"></span><span class="full-label">Tactical HUD</span><span class="compact-label">HUD</span>
           </button>
           <button type="button" class="theme-btn" id="btnThemeStandard" title="Switch to Standard Clean View">
-            <span class="theme-led"></span>Standard View
+            <span class="theme-led"></span><span class="full-label">Standard View</span><span class="compact-label">Standard</span>
           </button>
         </div>
         <div class="layout-switch-group" role="group" aria-label="View Layout">
@@ -43,7 +43,7 @@
             <span class="theme-led"></span>Desktop
           </button>
         </div>
-        <a id="releaseBadge" class="badge badge-version" href="https://github.com/SogeMoge/xwing-data2-legacy/releases" target="_blank" rel="noopener noreferrer">Release 3.12.0</a>
+        <a id="releaseBadge" class="badge badge-version" href="https://github.com/SogeMoge/xwing-data2-legacy/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a id="commitBadge" class="badge badge-commit" href="https://github.com/SogeMoge/xwing-data2-legacy" target="_blank" rel="noopener noreferrer">commit</a>
         <a class="badge badge-link" href="https://github.com/SogeMoge/xwing-data2-legacy" target="_blank" rel="noopener noreferrer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -58,7 +58,7 @@
   </header>
 
   <!-- Faction & Category Navigation Tabs -->
-  <nav class="tabs-nav" id="tabsNav">
+  <nav class="tabs-nav" id="tabsNav" aria-label="Card sections">
     <!-- Populated by app.js -->
   </nav>
 
@@ -70,7 +70,7 @@
       <div class="toolbar-search-row">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search cards, chassis, keywords, text..." autocomplete="off">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search" aria-label="Search cards, chassis, keywords and abilities" autocomplete="off">
         </div>
         <button type="button" id="mobFilterToggleBtn" class="mob-filter-toggle-btn" aria-expanded="false" aria-controls="toolbarCollapsible" title="Toggle Filters">
           <span class="mob-filter-icon">⚙️</span>
@@ -85,14 +85,15 @@
 
       <div id="toolbarCollapsible" class="toolbar-collapsible">
         <div class="toolbar-filters-group">
-          <select id="formatSelect" class="select-filter">
-            <option value="all">All Formats</option>
+          <select id="formatSelect" aria-label="Format" class="select-filter">
+            <option value="all">All Legacy formats</option>
             <option value="standard">Standard</option>
             <option value="wildspace">Wild Space</option>
             <option value="epic">Epic</option>
+            <option value="unavailable">No Legacy format</option>
           </select>
 
-          <select id="changeSelect" class="select-filter">
+          <select id="changeSelect" aria-label="Changes" class="select-filter">
             <option value="all">All Cards</option>
             <option value="changed">Only Changed Cards</option>
             <option value="buffs">Points Buffs (Cheaper)</option>
@@ -100,9 +101,11 @@
             <option value="params">Parameter Changes (Format/Kw/Slots)</option>
           </select>
 
-          <select id="typeSelect" class="select-filter">
-            <option value="all">All Chassis / Types</option>
-          </select>
+          <details id="typeFilter" class="type-filter">
+            <summary class="select-filter" id="typeSummary">All chassis / types</summary>
+            <div id="typeOptions" class="type-options"></div>
+          </details>
+          <button type="button" class="btn btn-secondary" id="clearFiltersBtn" disabled>Clear filters</button>
         </div>
       </div>
 
@@ -121,22 +124,15 @@
       </div>
     </div>
 
-    <!-- Scroll hint indicator on mobile -->
-    <div class="table-scroll-hint" id="tableScrollHint">
-      <span>↔ Swipe left for upgrade slots, format & points</span>
-    </div>
-
-    <!-- Summary Stats -->
-    <div class="stats-banner">
-      <span id="rowCount">Scanning tactical database...</span>
-      <span style="font-family: var(--font-term-mono, monospace); font-size: 0.76rem; color: #38bdf8;">
-        [TACTICAL LOG: SELECT ENTITY FOR WIREFRAME DIAGNOSTICS & FLIGHT ENVELOPE]
-      </span>
+    <div class="stats-banner" role="status" aria-atomic="true">
+      <h2 id="sectionTitle">Recent Changes</h2>
+      <span id="rowCount">Loading cards…</span>
+      <span class="table-scroll-hint" id="tableScrollHint" aria-hidden="true">Swipe for more →</span>
     </div>
 
     <!-- Data Table Container -->
     <div class="table-wrapper">
-      <table class="data-table" id="dataTable">
+      <table class="data-table" id="dataTable" aria-labelledby="sectionTitle">
         <thead id="tableHead">
           <!-- Populated by app.js -->
         </thead>
@@ -164,6 +160,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

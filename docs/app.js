@@ -1,10 +1,7 @@
 (function () {
   let appData = null;
   let currentTab = 'changes';
-  let searchTerm = '';
-  let formatFilter = 'all';
-  let changeFilter = 'all';
-  let typeFilter = 'all';
+  const tabs = new Map();
   let showHistory = false;
   let historyLoaded = false;
   let historyLoading = false;
@@ -18,7 +15,12 @@
   const searchInput = document.getElementById('searchInput');
   const formatSelect = document.getElementById('formatSelect');
   const changeSelect = document.getElementById('changeSelect');
-  const typeSelect = document.getElementById('typeSelect');
+  const sectionTitle = document.getElementById('sectionTitle');
+  const tableWrapper = document.querySelector('.table-wrapper');
+  const typeFilter = document.getElementById('typeFilter');
+  const typeSummary = document.getElementById('typeSummary');
+  const typeOptions = document.getElementById('typeOptions');
+  const clearFiltersBtn = document.getElementById('clearFiltersBtn');
   const toggleHeadersBtn = document.getElementById('toggleHeadersBtn');
   const toggleHistoryBtn = document.getElementById('toggleHistoryBtn');
   const exportBtn = document.getElementById('exportBtn');
@@ -35,7 +37,6 @@
   const toolbarCollapsible = document.getElementById('toolbarCollapsible');
   const mobViewToggleBtn = document.getElementById('mobViewToggleBtn');
   const toolbarViewCollapsible = document.getElementById('toolbarViewCollapsible');
-  const tableScrollHint = document.getElementById('tableScrollHint');
 
   // Upgrade slot icon letter codes (xwing-miniatures font glyphs)
   const SLOT_ICONS = {
@@ -242,9 +243,6 @@
     (appData.upgrades || []).forEach(u => {
       u.history = historyMap[u.key] || u.history || {};
     });
-    (appData.summaryChanges || []).forEach(c => {
-      c.history = historyMap[c.key] || c.history || {};
-    });
   }
 
   async function ensureHistoryLoaded() {
@@ -336,7 +334,7 @@
       const brandSubtitle = document.querySelector('.brand-subtitle');
       if (brandTitle && brandSubtitle) {
         if (termActive) {
-          brandTitle.textContent = 'X-Wing 2.0 Legacy // Tactical HUD';
+          brandTitle.innerHTML = 'X-Wing 2.0 Legacy<span class="full-label"> // Tactical HUD</span>';
           brandSubtitle.textContent = 'Tactical Flight Computer & Points Collation Terminal';
         } else {
           brandTitle.textContent = 'X-Wing 2.0 Legacy Points';
@@ -385,7 +383,8 @@
       const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS|OnePlus/i.test(ua);
 
       // 4. Viewport width check
-      const isNarrowViewport = window.innerWidth <= 840;
+      const isNarrowViewport = window.innerWidth <= 840 ||
+        window.matchMedia('(pointer: coarse) and (max-width: 960px)').matches;
 
       if (isNarrowViewport) return true;
       if (isMobileUA && isMobilePhysicalScreen) return true;
@@ -477,8 +476,9 @@
     if (!appData || !appData.meta) return;
     const meta = appData.meta;
     if (releaseBadge) {
-      releaseBadge.textContent = `Release ${meta.version}`;
-      releaseBadge.href = `${meta.repoUrl}/releases/tag/${meta.latestTag}`;
+      const published = meta.latestTag !== 'HEAD';
+      releaseBadge.textContent = `${published ? 'Release' : 'Preview'} ${meta.version}`;
+      releaseBadge.href = published ? `${meta.repoUrl}/releases/tag/${meta.latestTag}` : `${meta.repoUrl}/releases`;
     }
     if (commitBadge && meta.commit) {
       commitBadge.textContent = `commit ${meta.commit.sha}`;
@@ -491,159 +491,85 @@
     return item.kind === 'pilot' || (item.key && item.key.startsWith('pilot:')) || (item.initiative !== undefined && item.initiative !== null);
   }
 
-  function getUpgradeFactions(item) {
-    if (item && Array.isArray(item.factions)) {
-      return item.factions;
-    }
-    if (!item || !item.restrictions || !Array.isArray(item.restrictions)) {
-      return [];
-    }
-    const factions = new Set();
-    item.restrictions.forEach(r => {
-      if (r.factions && Array.isArray(r.factions)) {
-        r.factions.forEach(f => {
-          if (typeof f === 'string') {
-            factions.add(f.toLowerCase().trim());
-          }
-        });
-      }
-    });
-    return Array.from(factions);
-  }
-
   function setupTabs() {
-    tabsNav.innerHTML = '';
-
-    // Recent Changes Tab
-    const changesCount = appData.summaryChanges.length;
-    const changesTab = document.createElement('button');
-    changesTab.className = `tab-btn tab-changes ${currentTab === 'changes' ? 'active' : ''}`;
-    changesTab.title = `Recent Changes (${changesCount})`;
-    changesTab.innerHTML = `<span class="tab-faction-glyph">⚡</span><span class="tab-label">Recent Changes</span><span class="tab-count">${changesCount}</span>`;
-    changesTab.addEventListener('click', () => {
-      currentTab = 'changes';
-      updateActiveTab();
-      populateTypeFilter();
-      render();
-    });
-    tabsNav.appendChild(changesTab);
-
-    // Generic Upgrades Tab (Modification icon 'm' is standard for generic upgrades)
-    const genericUpgradesCount = appData.upgrades.filter(u => getUpgradeFactions(u).length === 0).length;
-    const upTab = document.createElement('button');
-    upTab.className = `tab-btn tab-upgrades ${currentTab === 'upgrades' ? 'active' : ''}`;
-    upTab.title = `Generic Upgrades (${genericUpgradesCount})`;
-    upTab.innerHTML = `<span class="tab-faction-glyph">m</span><span class="tab-label">Generic Upgrades</span><span class="tab-count">${genericUpgradesCount}</span>`;
-    upTab.addEventListener('click', () => {
-      currentTab = 'upgrades';
-      updateActiveTab();
-      populateTypeFilter();
-      render();
-    });
-    tabsNav.appendChild(upTab);
-
-    // Faction Tabs with font glyphs and colors from color list
-    const factionDefs = [
-      { id: 'rebelalliance', name: 'Rebel Alliance', cls: 'tab-rebel', tabKey: 'tabRebel', defaultGlyph: '!', defaultColor: '#cb120e' },
-      { id: 'galacticempire', name: 'Galactic Empire', cls: 'tab-empire', tabKey: 'tabEmpire', defaultGlyph: '@', defaultColor: '#d6d6dd' },
-      { id: 'scumandvillainy', name: 'Scum & Villainy', cls: 'tab-scum', tabKey: 'tabScum', defaultGlyph: '#', defaultColor: '#f4d118' },
-      { id: 'resistance', name: 'Resistance', cls: 'tab-resistance', tabKey: 'tabResistance', defaultGlyph: '!', defaultColor: '#d87325' },
-      { id: 'firstorder', name: 'First Order', cls: 'tab-firstorder', tabKey: 'tabFirstOrder', defaultGlyph: '+', defaultColor: '#b42828' },
-      { id: 'galacticrepublic', name: 'Galactic Republic', cls: 'tab-republic', tabKey: 'tabRepublic', defaultGlyph: '/', defaultColor: '#4faddd' },
-      { id: 'separatistalliance', name: 'Separatist Alliance', cls: 'tab-separatist', tabKey: 'tabSeparatist', defaultGlyph: '.', defaultColor: '#337ab7' }
-    ];
-
-    factionDefs.forEach(f => {
-      const pCount = appData.pilots.filter(p => p.faction === f.id).length;
-      const uCount = appData.upgrades.filter(u => getUpgradeFactions(u).includes(f.id)).length;
-      const totalCount = pCount + uCount;
-
-      const fData = (appData.factions || []).find(item => item.id === f.id);
-      const fColorConfig = appData.colors && appData.colors.factions && appData.colors.factions[f.id];
-      const glyph = (fColorConfig && fColorConfig.glyph) || (fData && fData.fontGlyph) || f.defaultGlyph;
-      const color = (fColorConfig && fColorConfig.color) || (appData.colors && appData.colors.componentMapping && appData.colors.componentMapping[f.tabKey]) || (fData && fData.color) || f.defaultColor;
-
-      const btn = document.createElement('button');
-      btn.className = `tab-btn ${f.cls} ${currentTab === f.id ? 'active' : ''}`;
-      btn.title = `${f.name} (${totalCount})`;
-      btn.style.setProperty('--tab-color', color);
-      btn.innerHTML = `<span class="tab-faction-glyph" style="color: ${color};">${glyph}</span><span class="tab-label">${f.name}</span><span class="tab-count" title="${pCount} pilots, ${uCount} upgrades">${totalCount}</span>`;
-      btn.addEventListener('click', () => {
-        currentTab = f.id;
-        updateActiveTab();
-        populateTypeFilter();
+    const classes = {
+      changes: 'changes', upgrades: 'upgrades', rebelalliance: 'rebel',
+      galacticempire: 'empire', scumandvillainy: 'scum', resistance: 'resistance',
+      firstorder: 'firstorder', galacticrepublic: 'republic', separatistalliance: 'separatist'
+    };
+    for (const tab of XWingCatalog.createTabs(appData)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `tab-btn tab-${classes[tab.id]}`;
+      button.setAttribute('aria-label', tab.name);
+      if (tab.color) button.style.setProperty('--tab-color', tab.color);
+      button.innerHTML = '<span class="tab-faction-glyph" aria-hidden="true"></span>' +
+        '<span class="tab-label"></span><span class="tab-count"></span>';
+      button.querySelector('.tab-faction-glyph').textContent = tab.fontGlyph;
+      button.querySelector('.tab-label').textContent = tab.name;
+      tabsNav.appendChild(button);
+      tabs.set(tab.id, { ...tab, button });
+      button.addEventListener('click', () => {
+        if (currentTab === tab.id) return;
+        selectTab(tab.id);
         render();
       });
-      tabsNav.appendChild(btn);
-    });
-
-    populateTypeFilter();
+    }
+    selectTab(currentTab);
+    updateTabCounts();
   }
 
-  function updateActiveTab() {
-    const btns = tabsNav.querySelectorAll('.tab-btn');
-    btns.forEach(b => b.classList.remove('active'));
-    if (currentTab === 'changes') btns[0].classList.add('active');
-    else if (currentTab === 'upgrades') btns[1].classList.add('active');
-    else {
-      const idx = ['rebelalliance', 'galacticempire', 'scumandvillainy', 'resistance', 'firstorder', 'galacticrepublic', 'separatistalliance'].indexOf(currentTab);
-      if (idx >= 0 && btns[idx + 2]) btns[idx + 2].classList.add('active');
+  function updateTabCounts() {
+    for (const tab of tabs.values()) {
+      const count = tab.items.filter(item => XWingCatalog.matchesFormat(item, formatSelect.value)).length;
+      tab.button.querySelector('.tab-count').textContent = count;
+      tab.button.title = `${tab.name} (${count})`;
     }
   }
 
-  function populateTypeFilter() {
-    typeSelect.innerHTML = '<option value="all">All Chassis / Types</option>';
-
-    if (currentTab === 'changes') {
-      const types = new Set();
-      appData.summaryChanges.forEach(c => types.add(c.type));
-      Array.from(types).sort().forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t;
-        opt.textContent = t;
-        typeSelect.appendChild(opt);
-      });
-    } else if (currentTab === 'upgrades') {
-      const types = new Set();
-      appData.upgrades.filter(u => getUpgradeFactions(u).length === 0).forEach(u => types.add(u.type));
-      Array.from(types).sort().forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t;
-        opt.textContent = t;
-        typeSelect.appendChild(opt);
-      });
-    } else {
-      const chassisTypes = new Set();
-      const slotTypes = new Set();
-      appData.pilots.filter(p => p.faction === currentTab).forEach(p => chassisTypes.add(p.shipName));
-      appData.upgrades.filter(u => getUpgradeFactions(u).includes(currentTab)).forEach(u => slotTypes.add(u.type));
-
-      if (chassisTypes.size > 0) {
-        const groupEl = document.createElement('optgroup');
-        groupEl.label = 'Ships / Chassis';
-        Array.from(chassisTypes).sort().forEach(t => {
-          const opt = document.createElement('option');
-          opt.value = t;
-          opt.textContent = t;
-          groupEl.appendChild(opt);
-        });
-        typeSelect.appendChild(groupEl);
-      }
-
-      if (slotTypes.size > 0) {
-        const groupEl = document.createElement('optgroup');
-        groupEl.label = 'Upgrade Slots';
-        Array.from(slotTypes).sort().forEach(t => {
-          const opt = document.createElement('option');
-          opt.value = t;
-          opt.textContent = t;
-          groupEl.appendChild(opt);
-        });
-        typeSelect.appendChild(groupEl);
-      }
+  function selectTab(id) {
+    currentTab = id;
+    for (const tab of tabs.values()) {
+      const active = tab.id === id;
+      tab.button.classList.toggle('active', active);
+      tab.button.setAttribute('aria-pressed', String(active));
     }
+    const tab = tabs.get(id);
+    sectionTitle.textContent = tab.name;
+    tableWrapper.scrollTo(0, 0);
+    typeFilter.open = false;
+    typeOptions.replaceChildren();
+    const chassis = new Set();
+    const slots = new Set();
+    for (const item of tab.items) {
+      if (isPilotCard(item)) chassis.add(item.shipName);
+      else slots.add(item.type);
+    }
+    for (const [title, values] of [['Chassis', chassis], ['Upgrade types', slots]]) {
+      if (!values.size) continue;
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = title;
+      group.appendChild(legend);
+      for (const value of [...values].sort((a, b) => a.localeCompare(b))) {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.value = value;
+        label.append(input, value);
+        group.appendChild(label);
+      }
+      typeOptions.appendChild(group);
+    }
+  }
 
-    typeFilter = 'all';
+  function readFilters() {
+    return {
+      format: formatSelect.value,
+      change: changeSelect.value,
+      search: searchInput.value.trim().toLowerCase(),
+      types: new Set(Array.from(typeOptions.querySelectorAll('input:checked'), input => input.value))
+    };
   }
 
   function updateHeadersVisibility() {
@@ -657,64 +583,57 @@
   }
 
   function updateActiveFilterCount() {
-    if (!mobFilterCountBadge || !mobFilterToggleBtn) return;
-    let count = 0;
-    if (formatFilter !== 'all') count++;
-    if (changeFilter !== 'all') count++;
-    if (typeFilter !== 'all') count++;
+    const { format, change, search, types } = readFilters();
+    const count = [format !== 'all', change !== 'all', search, types.size].filter(Boolean).length;
+    typeSummary.textContent = types.size === 0 ? 'All chassis / types'
+      : types.size === 1 ? [...types][0] : `${types.size} chassis / types`;
+    clearFiltersBtn.disabled = count === 0;
     mobFilterCountBadge.textContent = `(${count})`;
     mobFilterToggleBtn.classList.toggle('has-active-filters', count > 0);
-
-    if (mobViewToggleBtn) {
-      mobViewToggleBtn.classList.toggle('has-active-view', showHistory || !showHeaders);
-    }
+    mobViewToggleBtn.classList.toggle('has-active-view', showHistory || showHeaders);
   }
 
   function setupFilters() {
-    if (mobFilterToggleBtn && toolbarCollapsible) {
-      mobFilterToggleBtn.addEventListener('click', () => {
-        const isOpen = toolbarCollapsible.classList.toggle('open');
-        mobFilterToggleBtn.classList.toggle('active', isOpen);
-        mobFilterToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen && toolbarViewCollapsible) {
-          toolbarViewCollapsible.classList.remove('open');
-          if (mobViewToggleBtn) mobViewToggleBtn.classList.remove('active');
+    const panels = [
+      [mobFilterToggleBtn, toolbarCollapsible],
+      [mobViewToggleBtn, toolbarViewCollapsible]
+    ];
+    for (const [toggle] of panels) {
+      toggle.addEventListener('click', () => {
+        for (const [button, panel] of panels) {
+          const open = button === toggle && !panel.classList.contains('open');
+          panel.classList.toggle('open', open);
+          button.classList.toggle('active', open);
+          button.setAttribute('aria-expanded', String(open));
         }
       });
     }
 
-    if (mobViewToggleBtn && toolbarViewCollapsible) {
-      mobViewToggleBtn.addEventListener('click', () => {
-        const isOpen = toolbarViewCollapsible.classList.toggle('open');
-        mobViewToggleBtn.classList.toggle('active', isOpen);
-        mobViewToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen && toolbarCollapsible) {
-          toolbarCollapsible.classList.remove('open');
-          if (mobFilterToggleBtn) mobFilterToggleBtn.classList.remove('active');
-        }
-      });
-    }
-
-    searchInput.addEventListener('input', e => {
-      searchTerm = e.target.value.toLowerCase().trim();
+    document.addEventListener('click', e => {
+      if (!typeFilter.contains(e.target)) typeFilter.open = false;
+    });
+    document.addEventListener('focusin', e => {
+      if (!typeFilter.contains(e.target)) typeFilter.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (typeFilter.open && e.key === 'Escape') {
+        typeFilter.open = false;
+        typeSummary.focus();
+      }
+    });
+    searchInput.addEventListener('input', render);
+    formatSelect.addEventListener('change', () => {
+      updateTabCounts();
       render();
     });
-
-    formatSelect.addEventListener('change', e => {
-      formatFilter = e.target.value;
-      updateActiveFilterCount();
-      render();
-    });
-
-    changeSelect.addEventListener('change', e => {
-      changeFilter = e.target.value;
-      updateActiveFilterCount();
-      render();
-    });
-
-    typeSelect.addEventListener('change', e => {
-      typeFilter = e.target.value;
-      updateActiveFilterCount();
+    changeSelect.addEventListener('change', render);
+    typeOptions.addEventListener('change', render);
+    clearFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      formatSelect.value = 'all';
+      changeSelect.value = 'all';
+      typeOptions.querySelectorAll('input:checked').forEach(input => { input.checked = false; });
+      updateTabCounts();
       render();
     });
 
@@ -738,13 +657,6 @@
       toggleHistoryBtn.classList.toggle('btn-toggle-active', showHistory);
       toggleHistoryBtn.innerHTML = showHistory ? '<span>📜 Hide History</span>' : '<span>📜 Show History</span>';
       
-      if (tableScrollHint) {
-        tableScrollHint.innerHTML = showHistory
-          ? '<span>↔ Swipe left for upgrade slots, format, points & history</span>'
-          : '<span>↔ Swipe left for upgrade slots, format & points</span>';
-      }
-
-      updateActiveFilterCount();
       render();
     });
 
@@ -758,9 +670,6 @@
         updateActiveFilterCount();
       });
     }
-
-    updateHeadersVisibility();
-    updateActiveFilterCount();
 
     exportBtn.addEventListener('click', exportCSV);
 
@@ -785,55 +694,7 @@
   }
 
   function getFilteredItems() {
-    let items = [];
-
-    if (currentTab === 'changes') {
-      items = appData.summaryChanges;
-    } else if (currentTab === 'upgrades') {
-      items = appData.upgrades.filter(u => getUpgradeFactions(u).length === 0);
-    } else {
-      const factionPilots = appData.pilots.filter(p => p.faction === currentTab);
-      const factionUpgrades = appData.upgrades.filter(u => getUpgradeFactions(u).includes(currentTab));
-      items = [...factionPilots, ...factionUpgrades];
-    }
-
-    return items.filter(item => {
-      if (formatFilter !== 'all') {
-        if (formatFilter === 'standard' && !item.standard) return false;
-        if (formatFilter === 'wildspace' && !item.wildspace) return false;
-        if (formatFilter === 'epic' && !item.epic) return false;
-      }
-
-      if (changeFilter !== 'all') {
-        const hasChanges = (item.recentChanges && item.recentChanges.length > 0) || (item.changes && item.changes.length > 0);
-        if (changeFilter === 'changed' && !hasChanges) return false;
-        if (changeFilter === 'buffs' && !(item.diff < 0)) return false;
-        if (changeFilter === 'nerfs' && !(item.diff > 0)) return false;
-        if (changeFilter === 'params') {
-          const list = item.recentChanges || item.changes || [];
-          const hasParam = list.some(c => c.type !== 'cost');
-          if (!hasParam) return false;
-        }
-      }
-
-      if (typeFilter !== 'all') {
-        const itemType = item.shipName || item.type;
-        if (itemType !== typeFilter) return false;
-      }
-
-      if (searchTerm) {
-        const nameMatch = (item.name || '').toLowerCase().includes(searchTerm);
-        const typeMatch = (item.shipName || item.type || '').toLowerCase().includes(searchTerm);
-        const kwMatch = (item.keywords || []).some(k => k.toLowerCase().includes(searchTerm));
-        const abilityMatch = (item.ability || '').toLowerCase().includes(searchTerm);
-        const restMatch = JSON.stringify(item.restrictions || '').toLowerCase().includes(searchTerm);
-        if (!nameMatch && !typeMatch && !kwMatch && !abilityMatch && !restMatch) {
-          return false;
-        }
-      }
-
-      return true;
-    });
+    return XWingCatalog.filterCards(tabs.get(currentTab).items, readFilters());
   }
 
   function sortItems(items) {
@@ -866,7 +727,8 @@
 
   function render() {
     const items = sortItems(getFilteredItems());
-    rowCountEl.textContent = `Showing ${items.length} card${items.length === 1 ? '' : 's'}`;
+    updateActiveFilterCount();
+    rowCountEl.textContent = `${items.length} card${items.length === 1 ? '' : 's'}`;
 
     renderHeader();
     renderBody(items);
@@ -879,36 +741,33 @@
     if (currentTab === 'changes') {
       cols = [
         { id: 'name', label: 'Name', sortable: true, sticky: true },
-        { id: 'type', label: 'Type / Chassis', sortable: true },
-        { id: 'cost', label: 'Current Points', sortable: true },
+        { id: 'type', label: 'Type / Chassis', compact: 'Type', sortable: true },
+        { id: 'cost', label: 'Current Points', compact: 'Points', sortable: true },
         { id: 'diff', label: 'Diff', sortable: true },
-        { id: 'prevPoints', label: 'Previous Points', sortable: false },
-        { id: 'paramChanges', label: 'Parameter Changes', sortable: false },
-        { id: 'commit', label: 'Commit in Repo', sortable: false }
+        { id: 'prevPoints', label: 'Previous Points', compact: 'Previous', sortable: false },
+        { id: 'paramChanges', label: 'Parameter Changes', compact: 'Changes', sortable: false },
+        { id: 'commit', label: 'Commit in Repo', compact: 'Commit', sortable: false }
       ];
     } else {
       cols = [
         { id: 'name', label: 'Name', sortable: true, sticky: true },
-        { id: 'type', label: currentTab === 'upgrades' ? 'Slot' : 'Chassis / Slot', sortable: true },
+        { id: 'type', label: currentTab === 'upgrades' ? 'Slot' : 'Chassis / Slot', compact: currentTab === 'upgrades' ? 'Slot' : 'Chassis', sortable: true },
         { id: 'slots', label: 'Upgrade Bar', sortable: false },
         { id: 'format', label: 'Format', sortable: false },
         { id: 'restrictions', label: 'Restrictions', sortable: false },
         { id: 'keywords', label: 'Keywords', sortable: false },
         { id: 'commit', label: 'Commit', sortable: false },
-        { id: 'cost', label: 'Sep 26', sortable: true },
+        { id: 'cost', label: appData.historyCycles[0], sortable: true },
         { id: 'diff', label: 'Diff', sortable: true }
       ];
-
-      if (showHistory) {
-        appData.historyCycles.filter(c => c !== 'Sep 26').forEach(cycle => {
-          cols.push({ id: `hist_${cycle}`, label: cycle, sortable: false, isHistory: true });
-        });
-      }
+    }
+    for (const cycle of historyColumns()) {
+      cols.push({ id: `hist_${cycle}`, label: cycle, sortable: false, isHistory: true });
     }
 
     tableHead.innerHTML = `<tr>${cols.map(c => `
       <th class="${c.sortable ? 'sortable' : ''} ${c.isHistory ? 'th-history' : ''} ${c.sticky ? 'col-sticky-name' : ''} col-${c.id.toLowerCase().replace(/[^a-z0-9]/g, '')}" data-col="${c.id}">
-        ${c.label} ${sortField === c.id ? (sortAsc ? '▲' : '▼') : ''}
+        ${c.compact ? `<span class="full-label">${c.label}</span><span class="compact-label">${c.compact}</span>` : c.label} ${sortField === c.id ? (sortAsc ? '▲' : '▼') : ''}
       </th>
     `).join('')}</tr>`;
 
@@ -926,12 +785,20 @@
     });
   }
 
+  function historyColumns() {
+    // The first cycle is already displayed in the current points column.
+    return showHistory ? appData.historyCycles.slice(1) : [];
+  }
+
+  function renderHistoryCells(item) {
+    return historyColumns().map(cycle => {
+      const value = item.history?.[cycle] ?? '-';
+      return `<td class="td-history"><span class="points-hist">${value}</span></td>`;
+    }).join('');
+  }
+
   function getTableColSpan() {
-    let base = 9;
-    if (showHistory && appData && appData.historyCycles) {
-      base += appData.historyCycles.filter(c => c !== 'Sep 26').length;
-    }
-    return base;
+    return tableHead.rows[0].cells.length;
   }
 
   function groupPilotsByChassis(items) {
@@ -1124,7 +991,7 @@
 
   function renderBody(items) {
     if (items.length === 0) {
-      tableBody.innerHTML = `<tr><td colspan="25" class="empty-state">No matching cards found.</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="${getTableColSpan()}" class="empty-state">No matching cards found.</td></tr>`;
       return;
     }
 
@@ -1174,7 +1041,7 @@
   function attachRowEvents() {
     tableBody.querySelectorAll('tr.clickable').forEach(tr => {
       tr.addEventListener('click', (e) => {
-        if (e.target.tagName === 'A' || e.target.closest('a') || e.target.closest('button')) return;
+        if (e.target.closest('a, button:not(.chassis-cell)')) return;
         const chassisCell = e.target.closest('.chassis-cell');
         if (chassisCell) {
           const wasActive = chassisCell.classList.contains('active-tip');
@@ -1220,23 +1087,48 @@
       return `<span class="diff-badge diff-nerf" title="Nerf: +${diff} points">+${diff}</span>`;
     }
     if (hasCostChange) {
-      return `<span class="diff-badge diff-changed" title="Variable points updated">changed</span>`;
+      return `<span class="diff-badge diff-changed" title="Variable points updated"><span class="full-label">changed</span><span class="compact-label">Var.</span></span>`;
     }
     return `<span class="diff-badge diff-neutral">-</span>`;
   }
 
-  function renderCommitChip(commit) {
-    if (!commit || !commit.sha) return '<span class="text-dim">-</span>';
-    return `<a class="commit-chip" href="${commit.url}" target="_blank" rel="noopener noreferrer" title="${commit.message || ''}">
-      <span>#${commit.sha}</span>
-    </a>`;
+  function escapeHtml(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderCommitChips(changes) {
+    const commits = new Map();
+    for (const { commit } of changes) {
+      if (commit?.sha) commits.set(commit.fullSha, commit);
+    }
+    if (!commits.size) return '<span class="text-dim">-</span>';
+    return [...commits.values()].map(commit =>
+      `<a class="commit-chip" href="${commit.url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(commit.message || '')}">#${commit.sha}</a>`
+    ).join(' ');
+  }
+
+  function renderTypeCell(item) {
+    const name = escapeHtml(item.shipName || item.type);
+    const glyph = item.shipFontGlyph || item.slotFontGlyph;
+    const iconClass = isPilotCard(item) ? 'xwing-ship' : 'slot-glyph';
+    if (!glyph) return name;
+    return `<button type="button" class="chassis-cell" title="${name}" aria-label="${name}">
+      <span class="${iconClass} chassis-icon-glyph" aria-hidden="true">${escapeHtml(glyph)}</span>
+      <span class="chassis-text-label">${name}</span>
+      <span class="chassis-tooltip">${name}</span>
+    </button>`;
+  }
+
+  function renderPointsCell(item) {
+    const variable = item.cost?.variable || item.standardLoadoutOnly;
+    return `<td class="col-cost"><span class="points-curr ${variable ? 'points-variable' : ''}">${item.pointsFormatted}</span></td>`;
   }
 
   function renderChangesRow(item) {
-    const changesList = item.changes || [];
+    const changesList = item.recentChanges || [];
     const costChange = changesList.find(c => c.type === 'cost');
     const paramChanges = changesList.filter(c => c.type !== 'cost');
-    const defaultCommit = (changesList[0] && changesList[0].commit) || null;
 
     const isNew = changesList.some(c => c.type === 'added');
     const diffHtml = costChange
@@ -1246,17 +1138,8 @@
     const prevPointsHtml = costChange ? costChange.oldFormatted : '-';
 
     const paramsHtml = paramChanges.length > 0
-      ? paramChanges.map(p => `<span class="param-changed-badge" title="${p.summary}">${p.summary}</span>`).join(' ')
+      ? paramChanges.map(p => `<span class="param-changed-badge" title="${escapeHtml(p.summary)}">${escapeHtml(p.summary)}</span>`).join(' ')
       : '<span class="text-dim">Points only</span>';
-
-    let typeIconHtml = '';
-    if (item.shipFontGlyph) {
-      typeIconHtml = `<span class="xwing-ship chassis-icon-glyph" title="${item.type}">${item.shipFontGlyph}</span>`;
-    } else if (item.slotFontGlyph) {
-      typeIconHtml = `<span class="slot-glyph chassis-icon-glyph" title="${item.type}">${item.slotFontGlyph}</span>`;
-    } else {
-      typeIconHtml = `<span class="chassis-fallback-glyph">★</span>`;
-    }
 
     return `<tr class="clickable" data-key="${item.key}">
       <td class="col-sticky-name">
@@ -1264,18 +1147,13 @@
           <span class="card-title">${item.name}</span>
         </div>
       </td>
-      <td class="col-type">
-        <div class="chassis-cell" title="${item.type}" data-chassis="${item.type}" tabindex="0" role="button" aria-label="${item.type}">
-          ${typeIconHtml}
-          <span class="chassis-text-label" style="font-weight: 600;">${item.type}</span>
-          <span class="chassis-tooltip">${item.type}</span>
-        </div>
-      </td>
-      <td class="col-cost"><span class="points-curr">${item.pointsFormatted}</span></td>
+      <td class="col-type">${renderTypeCell(item)}</td>
+      ${renderPointsCell(item)}
       <td class="col-diff">${diffHtml}</td>
       <td class="col-prevpoints"><span class="points-hist">${prevPointsHtml}</span></td>
       <td class="col-paramchanges">${paramsHtml}</td>
-      <td class="col-commit">${renderCommitChip(defaultCommit)}</td>
+      <td class="col-commit">${renderCommitChips(changesList)}</td>
+      ${renderHistoryCells(item)}
     </tr>`;
   }
 
@@ -1289,15 +1167,7 @@
     const slotsChange = hasChanges && item.recentChanges.find(c => c.type === 'slots');
     const restChange = hasChanges && item.recentChanges.find(c => c.type === 'restrictions');
 
-    const commitObj = (hasChanges && item.recentChanges[0] && item.recentChanges[0].commit) || null;
-
-    let formatLabel = 'Standard';
-    let formatClass = 'format-standard';
-    if (!item.standard) {
-      if (item.wildspace) { formatLabel = 'Wild Space'; formatClass = 'format-wildspace'; }
-      else if (item.epic) { formatLabel = 'Epic'; formatClass = 'format-epic'; }
-      else { formatLabel = 'Custom'; formatClass = 'format-wildspace'; }
-    }
+    const format = XWingCatalog.formatFor(item);
 
     let bullets = '';
     if (item.limited === 1) bullets = '<span class="card-unique-dot">•</span>';
@@ -1309,23 +1179,6 @@
       extraTag = '<span class="card-tag tag-lsl">LSL</span>';
     } else if (item.standardLoadout) {
       extraTag = '<span class="card-tag tag-sl">SL</span>';
-    }
-
-    // Chassis / Ship Cell with xwing-miniatures-ships / xwing-miniatures font
-    const typeDisplayName = isPilot ? (item.shipName || item.type) : item.type;
-    let typeHtml = '';
-    if (isPilot) {
-      typeHtml = `<div class="chassis-cell" title="${typeDisplayName}" data-chassis="${typeDisplayName}" tabindex="0" role="button" aria-label="${typeDisplayName}">
-        ${item.shipFontGlyph ? `<span class="xwing-ship chassis-icon-glyph" title="${typeDisplayName}">${item.shipFontGlyph}</span>` : `<span class="chassis-fallback-glyph">🚀</span>`}
-        <span class="chassis-text-label">${typeDisplayName}</span>
-        <span class="chassis-tooltip">${typeDisplayName}</span>
-      </div>`;
-    } else {
-      typeHtml = `<div class="chassis-cell slot-cell" title="${typeDisplayName}" data-chassis="${typeDisplayName}" tabindex="0" role="button" aria-label="${typeDisplayName}">
-        ${item.slotFontGlyph ? `<span class="slot-glyph chassis-icon-glyph" title="${typeDisplayName}">${item.slotFontGlyph}</span>` : `<span class="chassis-fallback-glyph">⚡</span>`}
-        <span class="chassis-text-label">${typeDisplayName}</span>
-        <span class="chassis-tooltip">${typeDisplayName}</span>
-      </div>`;
     }
 
     // Upgrade Bar / Slots rendered with font glyphs
@@ -1344,14 +1197,6 @@
 
     const kwHtml = (item.keywords || []).map(k => `<span class="keyword-chip">${k}</span>`).join('');
 
-    let histCellsHtml = '';
-    if (showHistory) {
-      appData.historyCycles.filter(c => c !== 'Sep 26').forEach(cycle => {
-        const val = (item.history && item.history[cycle]) || '-';
-        histCellsHtml += `<td class="td-history col-hist-${cycle.toLowerCase().replace(/[^a-z0-9]/g, '')}"><span class="points-hist">${val}</span></td>`;
-      });
-    }
-
     return `<tr class="clickable ${hasChanges ? 'cell-highlight-blue' : ''}" data-key="${item.key}">
       <td class="col-sticky-name">
         <div class="card-name-container">
@@ -1362,27 +1207,27 @@
           ${item.caption ? `<span class="card-caption">${item.caption}</span>` : ''}
         </div>
       </td>
-      <td class="col-type">${typeHtml}</td>
+      <td class="col-type">${renderTypeCell(item)}</td>
       <td class="col-slots">
         ${slotBarHtml}
-        ${slotsChange ? `<span class="param-changed-badge" title="${slotsChange.summary}">Slots</span>` : ''}
+        ${slotsChange ? `<span class="param-changed-badge" title="${escapeHtml(slotsChange.summary)}">Slots</span>` : ''}
       </td>
       <td class="col-format">
-        <span class="${formatClass}">${formatLabel}</span>
-        ${formatChange ? `<span class="param-changed-badge" title="${formatChange.summary}">Moved</span>` : ''}
+        <span class="format-${format.id}">${format.label}</span>
+        ${formatChange ? `<span class="param-changed-badge" title="${escapeHtml(formatChange.summary)}">Moved</span>` : ''}
       </td>
       <td class="col-restrictions">
         <span style="font-size: 0.78rem; color: var(--text-muted);">${restText || '-'}</span>
-        ${restChange ? `<span class="param-changed-badge" title="${restChange.summary}">Updated</span>` : ''}
+        ${restChange ? `<span class="param-changed-badge" title="${escapeHtml(restChange.summary)}">Updated</span>` : ''}
       </td>
       <td class="col-keywords">
         ${kwHtml || '<span class="text-dim">-</span>'}
-        ${kwChange ? `<span class="param-changed-badge" title="${kwChange.summary}">+Kw</span>` : ''}
+        ${kwChange ? `<span class="param-changed-badge" title="${escapeHtml(kwChange.summary)}">+Kw</span>` : ''}
       </td>
-      <td class="col-commit">${renderCommitChip(commitObj)}</td>
-      <td class="col-cost"><span class="points-curr">${item.pointsFormatted}</span></td>
+      <td class="col-commit">${renderCommitChips(item.recentChanges)}</td>
+      ${renderPointsCell(item)}
       <td class="col-diff">${renderDiffBadge(item.diff, hasCostChange, isNew)}</td>
-      ${histCellsHtml}
+      ${renderHistoryCells(item)}
     </tr>`;
   }
 
@@ -1516,7 +1361,7 @@
 
     // List pilots for this ship (matching current faction if on a faction tab)
     const factionPilots = appData.pilots.filter(p => {
-      if (p.shipXws !== shipXws) return false;
+      if (p.shipXws !== shipXws || !XWingCatalog.matchesFormat(p, formatSelect.value)) return false;
       if (currentTab !== 'changes' && currentTab !== 'upgrades' && p.faction !== currentTab) return false;
       return true;
     });
@@ -1571,7 +1416,7 @@
     const dataPoints = [];
     cyclesList.forEach(cycle => {
       let rawVal = currentHist ? currentHist[cycle] : undefined;
-      if (cycle === 'Sep 26' && (rawVal === undefined || rawVal === null || rawVal === '')) {
+      if (cycle === appData.historyCycles[0] && (rawVal === undefined || rawVal === null || rawVal === '')) {
         rawVal = currentCost;
       }
       if (rawVal !== undefined && rawVal !== null && rawVal !== '' && rawVal !== '-') {
@@ -1728,11 +1573,74 @@
     `;
   }
 
+  function renderCardHistory(item) {
+    if (item.standardLoadoutOnly && item.cost == null) {
+      return '<div class="detail-section">Included in a Standard Loadout. This upgrade has no separate points cost.</div>';
+    }
+
+    let historyRowsHtml = '';
+    const currentHist = (item.history && Object.keys(item.history).length > 0) ? item.history : (historyMap[item.key] || {});
+    if (Object.keys(currentHist).length > 0) {
+      historyRowsHtml = Object.entries(currentHist).map(([cycle, pts]) => {
+        return `<tr>
+          <td><strong>${cycle}</strong></td>
+          <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
+        </tr>`;
+      }).join('');
+    } else if (!historyLoaded) {
+      historyRowsHtml = `<tr><td colspan="2" id="drawerHistPlaceholder" style="text-align: center; color: var(--text-dim); padding: 0.75rem;">
+        <span>⏳ Loading retrospective history...</span>
+      </td></tr>`;
+      ensureHistoryLoaded().then(() => {
+        const updatedHist = historyMap[item.key] || {};
+        const graphContainer = document.getElementById('drawerHistGraphContainer');
+        if (graphContainer) {
+          graphContainer.innerHTML = renderPointsTrendGraph(updatedHist, item.pointsFormatted);
+        }
+        const placeholder = document.getElementById('drawerHistPlaceholder');
+        if (placeholder && placeholder.parentElement) {
+          const tbody = placeholder.parentElement.parentElement;
+          if (tbody) {
+            if (Object.keys(updatedHist).length > 0) {
+              tbody.innerHTML = Object.entries(updatedHist).map(([cycle, pts]) => {
+                return `<tr>
+                  <td><strong>${cycle}</strong></td>
+                  <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
+                </tr>`;
+              }).join('');
+            } else {
+              tbody.innerHTML = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
+            }
+          }
+        }
+      }).catch(() => {
+        const placeholder = document.getElementById('drawerHistPlaceholder');
+        if (placeholder && placeholder.parentElement) {
+          placeholder.parentElement.innerHTML = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
+        }
+      });
+    } else {
+      historyRowsHtml = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
+    }
+
+    return `
+      <div class="detail-section">
+        <div class="detail-section-title">Retrospective Points Timeline</div>
+        <div id="drawerHistGraphContainer">
+          ${renderPointsTrendGraph(currentHist, item.pointsFormatted)}
+        </div>
+        <table class="history-table">
+          <thead><tr><th>Update Cycle</th><th>Points</th></tr></thead>
+          <tbody>${historyRowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function openDrawer(key) {
     if (!appData) return;
     const item = appData.pilots.find(p => p.key === key)
-      || appData.upgrades.find(u => u.key === key)
-      || appData.summaryChanges.find(c => c.key === key);
+      || appData.upgrades.find(u => u.key === key);
 
     if (!item) return;
 
@@ -1771,66 +1679,10 @@
       </div>
     ` : '';
 
-    let historyRowsHtml = '';
-    const currentHist = (item.history && Object.keys(item.history).length > 0) ? item.history : (historyMap[item.key] || {});
-    if (Object.keys(currentHist).length > 0) {
-      historyRowsHtml = Object.entries(currentHist).map(([cycle, pts]) => {
-        return `<tr>
-          <td><strong>${cycle}</strong></td>
-          <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
-        </tr>`;
-      }).join('');
-    } else if (!historyLoaded) {
-      historyRowsHtml = `<tr><td colspan="2" id="drawerHistPlaceholder" style="text-align: center; color: var(--text-dim); padding: 0.75rem;">
-        <span>⏳ Loading retrospective history...</span>
-      </td></tr>`;
-      ensureHistoryLoaded().then(() => {
-        const updatedHist = historyMap[item.key] || {};
-        const graphContainer = document.getElementById('drawerHistGraphContainer');
-        if (graphContainer) {
-          graphContainer.innerHTML = renderPointsTrendGraph(updatedHist, item.pointsFormatted);
-        }
-        const placeholder = document.getElementById('drawerHistPlaceholder');
-        if (placeholder && placeholder.parentElement) {
-          const tbody = placeholder.parentElement.parentElement;
-          if (tbody) {
-            if (Object.keys(updatedHist).length > 0) {
-              tbody.innerHTML = Object.entries(updatedHist).map(([cycle, pts]) => {
-                return `<tr>
-                  <td><strong>${cycle}</strong></td>
-                  <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
-                </tr>`;
-              }).join('');
-            } else {
-              tbody.innerHTML = `<tr><td>Current (Sep 26)</td><td>${item.pointsFormatted}</td></tr>`;
-            }
-          }
-        }
-      }).catch(() => {
-        const placeholder = document.getElementById('drawerHistPlaceholder');
-        if (placeholder && placeholder.parentElement) {
-          placeholder.parentElement.innerHTML = `<tr><td>Current (Sep 26)</td><td>${item.pointsFormatted}</td></tr>`;
-        }
-      });
-    } else {
-      historyRowsHtml = `<tr><td>Current (Sep 26)</td><td>${item.pointsFormatted}</td></tr>`;
-    }
-
-    const historySectionHtml = `
-      <div class="detail-section">
-        <div class="detail-section-title">Retrospective Points Timeline</div>
-        <div id="drawerHistGraphContainer">
-          ${renderPointsTrendGraph(currentHist, item.pointsFormatted)}
-        </div>
-        <table class="history-table">
-          <thead><tr><th>Update Cycle</th><th>Points</th></tr></thead>
-          <tbody>${historyRowsHtml}</tbody>
-        </table>
-      </div>
-    `;
+    const historySectionHtml = renderCardHistory(item);
 
     let changesSectionHtml = '';
-    const cardChanges = item.recentChanges || item.changes || [];
+    const cardChanges = item.recentChanges || [];
     if (cardChanges.length > 0) {
       changesSectionHtml = `
         <div class="detail-section">
@@ -1838,8 +1690,8 @@
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">
             ${cardChanges.map(c => `
               <div style="font-size: 0.85rem; padding: 0.5rem; background: rgba(255,255,255,0.04); border-radius: 4px; border-left: 3px solid #38bdf8;">
-                <div><strong>${c.summary}</strong></div>
-                ${c.commit ? `<div style="margin-top: 0.35rem;">Commit: <a class="commit-chip" href="${c.commit.url}" target="_blank">#${c.commit.sha} - ${c.commit.message}</a></div>` : ''}
+                <div><strong>${escapeHtml(c.summary)}</strong></div>
+                ${c.commit ? `<div style="margin-top: 0.35rem;">Commit: <a class="commit-chip" href="${c.commit.url}" target="_blank">#${c.commit.sha} - ${escapeHtml(c.commit.message)}</a></div>` : ''}
               </div>
             `).join('')}
           </div>
@@ -1901,15 +1753,13 @@
       return;
     }
 
-    const headers = ['Format', 'Type', 'Name', 'UpgradeBar', 'Restrictions', 'Keywords', 'Sep26', 'ChangeVsPrevious'];
-    if (showHistory) {
-      appData.historyCycles.filter(c => c !== 'Sep 26').forEach(c => headers.push(c));
-    }
+    const headers = ['Format', 'Type', 'Name', 'UpgradeBar', 'Restrictions', 'Keywords',
+      appData.historyCycles[0].replace(' ', ''), 'ChangeVsPrevious', ...historyColumns()];
 
     const rows = items.map(item => {
       const isPilot = isPilotCard(item);
       const type = item.shipName || item.type || '';
-      const format = item.standard ? 'Standard' : (item.wildspace ? 'Wild Space' : 'Epic');
+      const format = XWingCatalog.formatFor(item).label;
       const slots = isPilot ? (item.slots || []).join(', ') : (item.slots ? item.slots.join(', ') : '');
       const rest = (item.restrictions || []).map(r => JSON.stringify(r)).join('; ');
       const kw = (item.keywords || []).join(', ');
@@ -1926,11 +1776,9 @@
         `"${diff}"`
       ];
 
-      if (showHistory) {
-        appData.historyCycles.filter(c => c !== 'Sep 26').forEach(c => {
-          const val = (item.history && item.history[c]) || '';
-          r.push(`"${val.replace(/"/g, '""')}"`);
-        });
+      for (const cycle of historyColumns()) {
+        const value = String(item.history?.[cycle] ?? '');
+        r.push(`"${value.replace(/"/g, '""')}"`);
       }
 
       return r.join(',');

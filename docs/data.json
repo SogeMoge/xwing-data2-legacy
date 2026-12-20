@@ -2,10 +2,10 @@
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
     "version": "3.12.0",
-    "generatedAt": "2026-10-31T14:45:59.706Z",
+    "generatedAt": "2026-12-20T09:34:32.721Z",
     "commit": {
-      "sha": "cb99139",
-      "fullSha": "cb991391fb4511534fe1628aa08d311f38612227",
+      "sha": "9cb9808",
+      "fullSha": "9cb9808bc2832d55b712e0e457d3bc624e637b03",
       "date": "2026-10-31"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
@@ -409,7 +409,7 @@
       "belbullab22starfighter": "[",
       "btla4ywing": "y",
       "btlbywing": ":",
-      "btanr2ywing": "",
+      "btanr2ywing": "{",
       "btls8kwing": "k",
       "cr90corvette": "2",
       "croccruiser": "5",
@@ -468,11 +468,11 @@
       "tierbheavy": "J",
       "tiereaper": "V",
       "tiesabomber": "B",
-      "tiesebomber": "",
+      "tiesebomber": "!",
       "tiesffighter": "S",
       "tieskstriker": "T",
       "tievnsilencer": "$",
-      "tiewiwhispermodifiedinterceptor": "",
+      "tiewiwhispermodifiedinterceptor": "#",
       "upsilonclasscommandshuttle": "U",
       "ut60duwing": "u",
       "v19torrentstarfighter": "^",
@@ -483,11 +483,11 @@
       "yt2400lightfreighter": "o",
       "yv666lightfreighter": "t",
       "z95af4headhunter": "z",
-      "clonez95headhunter": "",
-      "rogueclassstarfighter": "",
-      "st70assaultship": "",
-      "gauntletfighter": "",
-      "tridentclassassaultship": ""
+      "clonez95headhunter": "}",
+      "rogueclassstarfighter": "|",
+      "st70assaultship": "'",
+      "gauntletfighter": "6",
+      "tridentclassassaultship": "7"
     }
   },
   "historyCycles": [
@@ -803,7 +803,7 @@
       "xws": "guildbountyhunter",
       "kind": "pilot",
       "type": "ST-70 Assault Ship",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "'",
       "slotFontGlyph": "",
       "faction": "scumandvillainy",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/guildbountyhunter.png",
@@ -1320,7 +1320,7 @@
       "xws": "breach",
       "kind": "pilot",
       "type": "TIE/se Bomber",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "slotFontGlyph": "",
       "faction": "firstorder",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/breach.png",
@@ -1897,8 +1897,8 @@
       "slotFontGlyph": "n",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/alpha3bbesh.png",
       "pointsFormatted": "1",
-      "prevPoints": "-",
-      "diff": null,
+      "prevPoints": "0",
+      "diff": 1,
       "changes": [
         {
           "type": "restrictions",
@@ -1919,6 +1919,30 @@
             "date": "2026-09-27",
             "pr": null,
             "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
+            "prUrl": null
+          }
+        },
+        {
+          "type": "cost",
+          "field": "cost",
+          "oldValue": {
+            "value": 0
+          },
+          "newValue": {
+            "value": 1
+          },
+          "oldFormatted": "0",
+          "newFormatted": "1",
+          "diff": 1,
+          "summary": "Points +1 (0 → 1)",
+          "commit": {
+            "sha": "13438c0",
+            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+            "message": "feat: apply September 2026 points and balance update",
+            "author": "Artem Kropachev",
+            "date": "2026-09-26",
+            "pr": null,
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
             "prUrl": null
           }
         }
@@ -2051,7 +2075,7 @@
       "slotFontGlyph": "S",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/advancedsensors.png",
       "pointsFormatted": "10",
-      "prevPoints": "Base Size (S:13, M:11, L:9)",
+      "prevPoints": "Base Size (S:13, M:11, L:9, H:0)",
       "diff": null,
       "changes": [
         {
@@ -2069,10 +2093,10 @@
           "newValue": {
             "value": 10
           },
-          "oldFormatted": "Base Size (S:13, M:11, L:9)",
+          "oldFormatted": "Base Size (S:13, M:11, L:9, H:0)",
           "newFormatted": "10",
           "diff": null,
-          "summary": "Points changed (Base Size (S:13, M:11, L:9) → 10)",
+          "summary": "Points changed (Base Size (S:13, M:11, L:9, H:0) → 10)",
           "commit": {
             "sha": "13438c0",
             "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
@@ -2607,7 +2631,7 @@
       "shipFontGlyph": "",
       "slotFontGlyph": "W",
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/plokoon.png",
-      "pointsFormatted": "Base Size (S:8, M:8, L:9)",
+      "pointsFormatted": "Base Size (S:8, M:8, L:9, H:15)",
       "prevPoints": "-",
       "diff": null,
       "changes": [
@@ -5557,7 +5581,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/rebel-alliance/I_GauntletFighter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "rebelalliance",
       "history": {},
       "recentChanges": []
@@ -5598,7 +5622,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/rebel-alliance/I_GauntletFighter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "rebelalliance",
       "history": {},
       "recentChanges": []
@@ -5638,7 +5662,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/rebel-alliance/I_GauntletFighter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "rebelalliance",
       "history": {},
       "recentChanges": []
@@ -11504,7 +11528,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -11545,7 +11569,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -11585,7 +11609,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13475,7 +13499,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13517,7 +13541,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13559,7 +13583,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13600,7 +13624,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13642,7 +13666,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13800,7 +13824,7 @@
       "shipXws": "st70assaultship",
       "shipSize": "Medium",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_ST-70.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "'",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13841,7 +13865,7 @@
       "shipXws": "st70assaultship",
       "shipSize": "Medium",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_ST-70.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "'",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -13881,7 +13905,7 @@
       "shipXws": "st70assaultship",
       "shipSize": "Medium",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_ST-70.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "'",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": [
@@ -13940,7 +13964,7 @@
       "shipXws": "st70assaultship",
       "shipSize": "Medium",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_ST-70.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "'",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -14182,7 +14206,7 @@
       "shipXws": "tridentclassassaultship",
       "shipSize": "Huge",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Trident.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "7",
       "faction": "scumandvillainy",
       "history": {},
       "recentChanges": []
@@ -15120,7 +15144,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "galacticempire",
       "history": {},
       "recentChanges": []
@@ -15160,7 +15184,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "galacticempire",
       "history": {},
       "recentChanges": []
@@ -15200,7 +15224,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "galacticempire",
       "history": {},
       "recentChanges": []
@@ -23737,7 +23761,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23781,7 +23805,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23824,7 +23848,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23867,7 +23891,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23911,7 +23935,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23955,7 +23979,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -23998,7 +24022,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -24042,7 +24066,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -24086,7 +24110,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -24129,7 +24153,7 @@
       "shipXws": "btanr2ywing",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "{",
       "faction": "resistance",
       "history": {},
       "recentChanges": []
@@ -26164,7 +26188,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": [
@@ -26229,7 +26253,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26273,7 +26297,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26316,7 +26340,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26360,7 +26384,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26403,7 +26427,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26447,7 +26471,7 @@
       "shipXws": "tiesebomber",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "!",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26491,7 +26515,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26533,7 +26557,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26575,7 +26599,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26617,7 +26641,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26659,7 +26683,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -26700,7 +26724,7 @@
       "shipXws": "tiewiwhispermodifiedinterceptor",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "#",
       "faction": "firstorder",
       "history": {},
       "recentChanges": []
@@ -29426,7 +29450,7 @@
       "shipXws": "tridentclassassaultship",
       "shipSize": "Huge",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Trident.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "7",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29691,7 +29715,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29733,7 +29757,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29774,7 +29798,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29815,7 +29839,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29856,7 +29880,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29897,7 +29921,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29938,7 +29962,7 @@
       "shipXws": "rogueclassstarfighter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/separatist-alliance/I_Rogue.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "|",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -29979,7 +30003,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -30020,7 +30044,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -30061,7 +30085,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "separatistalliance",
       "history": {},
       "recentChanges": []
@@ -32792,7 +32816,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -32833,7 +32857,7 @@
       "shipXws": "gauntletfighter",
       "shipSize": "Large",
       "shipIcon": "",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "6",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33666,7 +33690,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33705,7 +33729,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33744,7 +33768,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33783,7 +33807,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33823,7 +33847,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33863,7 +33887,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33901,7 +33925,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33940,7 +33964,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -33979,7 +34003,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -34018,7 +34042,7 @@
       "shipXws": "clonez95headhunter",
       "shipSize": "Small",
       "shipIcon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "shipFontGlyph": "",
+      "shipFontGlyph": "}",
       "faction": "galacticrepublic",
       "history": {},
       "recentChanges": []
@@ -35224,7 +35248,7 @@
       "xws": "r2a3-battleofyavin",
       "name": "R2-A3",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35250,7 +35274,7 @@
       "xws": "r2d2-battleofyavin",
       "name": "R2-D2",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35276,7 +35300,7 @@
       "xws": "r2f2-battleofyavin",
       "name": "R2-F2",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35302,7 +35326,7 @@
       "xws": "r5d8-battleofyavin",
       "name": "R5-D8",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35328,7 +35352,7 @@
       "xws": "r5k6-battleofyavin",
       "name": "R5-K6",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35354,7 +35378,7 @@
       "xws": "preciseastromech-battleofyavin",
       "name": "Precise Astromech",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35380,7 +35404,7 @@
       "xws": "targetingastromech-battleofyavin",
       "name": "Targeting Astromech",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35406,7 +35430,7 @@
       "xws": "r4p17-siegeofcoruscant",
       "name": "R4-P17",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
@@ -35707,7 +35731,7 @@
       "xws": "ancillaryionweapons-siegeofcoruscant",
       "name": "Ancillary Ion Weapons",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Cannon",
@@ -37268,8 +37292,8 @@
         "value": 1
       },
       "pointsFormatted": "1",
-      "prevPoints": "-",
-      "diff": null,
+      "prevPoints": "0",
+      "diff": 1,
       "type": "Configuration",
       "slotFontGlyph": "n",
       "slots": [
@@ -37312,6 +37336,30 @@
             "date": "2026-09-27",
             "pr": null,
             "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
+            "prUrl": null
+          }
+        },
+        {
+          "type": "cost",
+          "field": "cost",
+          "oldValue": {
+            "value": 0
+          },
+          "newValue": {
+            "value": 1
+          },
+          "oldFormatted": "0",
+          "newFormatted": "1",
+          "diff": 1,
+          "summary": "Points +1 (0 → 1)",
+          "commit": {
+            "sha": "13438c0",
+            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+            "message": "feat: apply September 2026 points and balance update",
+            "author": "Artem Kropachev",
+            "date": "2026-09-26",
+            "pr": null,
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
             "prUrl": null
           }
         }
@@ -37750,7 +37798,7 @@
       "xws": "l337sprogramming-battleofyavin",
       "name": "L3-37's Programming",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Configuration",
@@ -37776,7 +37824,7 @@
       "xws": "strutlockoverride-siegeofcoruscant",
       "name": "Strut-Lock Override",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Configuration",
@@ -40682,7 +40730,7 @@
           "Huge": 15
         }
       },
-      "pointsFormatted": "Base Size (S:8, M:8, L:9)",
+      "pointsFormatted": "Base Size (S:8, M:8, L:9, H:15)",
       "prevPoints": "-",
       "diff": null,
       "type": "Crew",
@@ -41546,7 +41594,7 @@
           "Huge": 15
         }
       },
-      "pointsFormatted": "Base Size (S:3, M:6, L:8)",
+      "pointsFormatted": "Base Size (S:3, M:6, L:8, H:15)",
       "prevPoints": "-",
       "diff": null,
       "type": "Crew",
@@ -42495,7 +42543,7 @@
       "xws": "chewbacca-battleofyavin",
       "name": "Chewbacca",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Crew",
@@ -42521,7 +42569,7 @@
       "xws": "wolfpack-siegeofcoruscant",
       "name": "Wolfpack",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Crew",
@@ -42548,7 +42596,7 @@
       "xws": "leebo-swz103",
       "name": "“Leebo”",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Crew",
@@ -43573,7 +43621,7 @@
       "xws": "roilinganger-siegeofcoruscant",
       "name": "Roiling Anger",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Force Power",
@@ -44180,7 +44228,7 @@
           "Huge": 7
         }
       },
-      "pointsFormatted": "Base Size (S:9, M:8, L:7)",
+      "pointsFormatted": "Base Size (S:9, M:8, L:7, H:7)",
       "prevPoints": "-",
       "diff": null,
       "type": "Gunner",
@@ -44900,7 +44948,7 @@
           "Huge": 7
         }
       },
-      "pointsFormatted": "Base Size (S:2, M:3, L:4)",
+      "pointsFormatted": "Base Size (S:2, M:3, L:4, H:7)",
       "prevPoints": "-",
       "diff": null,
       "type": "Gunner",
@@ -46299,7 +46347,7 @@
       "xws": "seekermissiles-swz103",
       "name": "Seeker Missiles",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Missile",
@@ -46354,7 +46402,7 @@
       "xws": "saturationrockets-alphaclassstarwing",
       "name": "Saturation Rockets",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Missile",
@@ -46380,7 +46428,7 @@
       "xws": "heavyplasmamissiles-alphaclassstarwing",
       "name": "Heavy Plasma Missiles",
       "limited": 1,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Missile",
@@ -47289,7 +47337,7 @@
       "xws": "unstablesublightengines-battleofyavin",
       "name": "Unstable Sublight Engines",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47315,7 +47363,7 @@
       "xws": "sensorjammer-battleofyavin",
       "name": "Sensor Jammer",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47341,7 +47389,7 @@
       "xws": "contingencyprotocol-siegeofcoruscant",
       "name": "Contingency Protocol",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47367,7 +47415,7 @@
       "xws": "evasionsequence7-siegeofcoruscant",
       "name": "Evasion Sequence 7",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47393,7 +47441,7 @@
       "xws": "automatedloaders-swz98",
       "name": "Automated Loaders",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47471,7 +47519,7 @@
       "xws": "stygiumreserve-tiephphantom",
       "name": "Stygium Reserve",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47497,7 +47545,7 @@
       "xws": "manualailerons-tiephphantom",
       "name": "Manual Ailerons",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Modification",
@@ -47527,7 +47575,7 @@
         "value": 10
       },
       "pointsFormatted": "10",
-      "prevPoints": "Base Size (S:13, M:11, L:9)",
+      "prevPoints": "Base Size (S:13, M:11, L:9, H:0)",
       "diff": null,
       "type": "Sensor",
       "slotFontGlyph": "S",
@@ -47561,10 +47609,10 @@
           "newValue": {
             "value": 10
           },
-          "oldFormatted": "Base Size (S:13, M:11, L:9)",
+          "oldFormatted": "Base Size (S:13, M:11, L:9, H:0)",
           "newFormatted": "10",
           "diff": null,
-          "summary": "Points changed (Base Size (S:13, M:11, L:9) → 10)",
+          "summary": "Points changed (Base Size (S:13, M:11, L:9, H:0) → 10)",
           "commit": {
             "sha": "13438c0",
             "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
@@ -47650,7 +47698,7 @@
           "Huge": 3
         }
       },
-      "pointsFormatted": "Base Size (S:5, M:4, L:3)",
+      "pointsFormatted": "Base Size (S:5, M:4, L:3, H:3)",
       "prevPoints": "-",
       "diff": null,
       "type": "Sensor",
@@ -47763,7 +47811,7 @@
       "xws": "longrangescanners-alphaclassstarwing",
       "name": "Long-Range Scanners",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Sensor",
@@ -47789,7 +47837,7 @@
       "xws": "relaysystem-tiephphantom",
       "name": "Relay System",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Sensor",
@@ -48929,7 +48977,7 @@
           "Huge": 9
         }
       },
-      "pointsFormatted": "Base Size (S:6, M:7, L:8)",
+      "pointsFormatted": "Base Size (S:6, M:7, L:8, H:9)",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49529,7 +49577,7 @@
       "xws": "attackspeed-battleofyavin",
       "name": "Attack Speed",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49555,7 +49603,7 @@
       "xws": "fanatic-battleofyavin",
       "name": "Fanatic",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49581,7 +49629,7 @@
       "xws": "vengeful-battleofyavin",
       "name": "Vengeful",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49607,7 +49655,7 @@
       "xws": "efficientprocessing-swz103",
       "name": "Efficient Processing",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49633,7 +49681,7 @@
       "xws": "mercenary-swz103",
       "name": "Mercenary",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49659,7 +49707,7 @@
       "xws": "swiftapproach-swz98",
       "name": "Swift Approach",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49685,7 +49733,7 @@
       "xws": "topcover-swz98",
       "name": "Top Cover",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49711,7 +49759,7 @@
       "xws": "truegrit-swz98",
       "name": "True Grit",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49877,7 +49925,7 @@
       "xws": "withoutatrace-tiephphantom",
       "name": "Without a Trace",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49903,7 +49951,7 @@
       "xws": "silenthunter-tiephphantom",
       "name": "Silent Hunter",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -49929,7 +49977,7 @@
       "xws": "stealthgambit-tiephphantom",
       "name": "Stealth Gambit",
       "limited": 0,
-      "pointsFormatted": "-",
+      "pointsFormatted": "Included",
       "prevPoints": "-",
       "diff": null,
       "type": "Talent",
@@ -53861,7 +53909,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/rebel-alliance/I_GauntletFighter.png",
-      "fontGlyph": "",
+      "fontGlyph": "6",
       "faction": "rebelalliance"
     },
     "gr75mediumtransport": {
@@ -55510,7 +55558,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Rogue.png",
-      "fontGlyph": "",
+      "fontGlyph": "|",
       "faction": "scumandvillainy"
     },
     "scurrgh6bomber": {
@@ -55636,7 +55684,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_ST-70.png",
-      "fontGlyph": "",
+      "fontGlyph": "'",
       "faction": "scumandvillainy"
     },
     "starviperclassattackplatform": {
@@ -55778,7 +55826,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/scum-and-villainy/I_Trident.png",
-      "fontGlyph": "",
+      "fontGlyph": "7",
       "faction": "scumandvillainy"
     },
     "yv666lightfreighter": {
@@ -57395,7 +57443,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/resistance/I_Y-wing-bta-nr2.png",
-      "fontGlyph": "",
+      "fontGlyph": "{",
       "faction": "resistance"
     },
     "tiebainterceptor": {
@@ -57886,7 +57934,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEseBomber.png",
-      "fontGlyph": "",
+      "fontGlyph": "!",
       "faction": "firstorder"
     },
     "tiewiwhispermodifiedinterceptor": {
@@ -57972,7 +58020,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/first-order/I_TIEWhisper.png",
-      "fontGlyph": "",
+      "fontGlyph": "#",
       "faction": "firstorder"
     },
     "vultureclassdroidfighter": {
@@ -58977,7 +59025,7 @@
         }
       ],
       "icon": "https://infinitearenas.com/xw2/images/shipicons/galactic-republic/I_CloneZ95Headhunter.png",
-      "fontGlyph": "",
+      "fontGlyph": "}",
       "faction": "galacticrepublic"
     }
   }

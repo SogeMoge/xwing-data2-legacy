@@ -9,7 +9,7 @@
         "belbullab22starfighter": "\u005b",
         "btla4ywing": "\u0079",
         "btlbywing": "\u003a",
-		"btanr2ywing": "\u0083",
+        "btanr2ywing": "{",
         "btls8kwing": "\u006b",
         "cr90corvette": "\u0032",
         "croccruiser": "\u0035",
@@ -68,11 +68,11 @@
         "tierbheavy":"\u004a",
         "tiereaper": "\u0056",
         "tiesabomber": "\u0042",
-		"tiesebomber": "\u0081",
+        "tiesebomber": "!",
         "tiesffighter": "\u0053",
         "tieskstriker": "\u0054",
         "tievnsilencer": "\u0024",
-		"tiewiwhispermodifiedinterceptor": "\u0080",
+        "tiewiwhispermodifiedinterceptor": "#",
         "upsilonclasscommandshuttle": "\u0055",
         "ut60duwing": "\u0075",
         "v19torrentstarfighter": "\u005e",
@@ -83,10 +83,10 @@
         "yt2400lightfreighter": "\u006f",
         "yv666lightfreighter": "\u0074",
         "z95af4headhunter": "\u007a",
-	"clonez95headhunter":"\u0084",
-	"rogueclassstarfighter":"\u0086",
-	"st70assaultship":"\u0088",
-	"gauntletfighter":"\u0085",
-	"tridentclassassaultship":"\u0089"
+        "clonez95headhunter": "}",
+        "rogueclassstarfighter": "|",
+        "st70assaultship": "'",
+        "gauntletfighter": "6",
+        "tridentclassassaultship": "7"
     }
 }

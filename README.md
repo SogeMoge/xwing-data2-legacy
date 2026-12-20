@@ -46,15 +46,14 @@ You can run these scripts using `npm` or `yarn`. For example:
 
 ## Interactive Web Reference (GitHub Pages)
 
-The repository automatically generates an interactive points reference website on each release, hosted at:
-👉 **[https://sogemoge.github.io/xwing-data2-legacy/](https://sogemoge.github.io/xwing-data2-legacy/)**
+The [points reference](https://sogemoge.github.io/xwing-data2-legacy/) is a read-only view of the repository. Edit the source cards through pull requests. The Pages workflow builds on pushes to `master`, published releases and manual runs. The Google Sheet remains a reference link. The build reads the catalog, Git history and the checked-in points history.
 
-Features:
-- Live cards, points, and upgrade slots with custom Legacy-ready fonts (`xwing-miniatures` & `xwing-miniatures-ships`).
-- Instant points diff highlights (buffs/nerfs) and non-points parameter changes (format moves, keywords, slot bar, restrictions).
-- Side-by-side retrospective points history dating back to Sep 21.
-- Direct commit interlinks (`https://github.com/SogeMoge/xwing-data2-legacy/commit/<sha>`) for all card changes.
+- **Recent Changes** shows points and rules changes with links to the commits that touched the source files. Open a card for details or use **Show History** to compare earlier points cycles.
+- **All Legacy formats** includes cards marked Standard, Wild Space or Epic. Choose **No Legacy format** to inspect variants with all three flags off. SL and LSL distinguish loadouts and do not determine legality.
+- Select several chassis or upgrade types to include any of them. Search and the other filters narrow that selection. **Clear filters** resets the search and all filters while keeping the section and view settings. **Export CSV** uses the filtered cards.
+- On mobile, the heading above the table identifies the active section. Tap a ship or slot icon for its name. Swipe horizontally to see more columns.
 
+For a local preview, use a checkout with the full Git history and tags, run `npm run build:pages`, then open [docs/index.html](docs/index.html) or run `npm run serve:pages`. See [architecture and limitations](docs/ARCHITECTURE.md) for release comparisons and history coverage.
 
 ## Creating a pull request
 

@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { analyzeRelease } = require('./analyze-release');
+const { analyzeRelease, formatCostVal } = require('./analyze-release');
 
 const repoRoot = path.resolve(__dirname, '..');
 const docsDir = path.join(repoRoot, 'docs');
@@ -10,25 +10,16 @@ if (!fs.existsSync(docsDir)) {
   fs.mkdirSync(docsDir, { recursive: true });
 }
 
-function getLatestTwoTags() {
-  try {
-    const tags = execSync('git tag -l --sort=creatordate', { cwd: repoRoot })
-      .toString('utf8')
-      .trim()
-      .split('\n')
-      .map(t => t.trim())
-      .filter(Boolean);
-
-    if (tags.length === 0) return { currTag: 'HEAD', prevTag: 'HEAD' };
-    if (tags.length === 1) return { currTag: tags[0], prevTag: tags[0] };
-    return {
-      currTag: tags[tags.length - 1],
-      prevTag: tags[tags.length - 2],
-      allTags: tags
-    };
-  } catch (e) {
-    return { currTag: 'HEAD', prevTag: 'HEAD', allTags: [] };
-  }
+function getReleaseRefs(version) {
+  // A newer tag may exist on master while this checkout still targets an older release.
+  const tags = execSync('git tag --merged HEAD --sort=-version:refname', { cwd: repoRoot })
+    .toString('utf8')
+    .split(/\r?\n/)
+    .filter(tag => /^\d+\.\d+\.\d+$/.test(tag));
+  const index = tags.indexOf(version);
+  const currTag = index < 0 ? 'HEAD' : tags[index];
+  // A push may precede publication of its tag. Compare HEAD to the previous release then.
+  return { currTag, prevTag: tags[index + 1] || currTag, tags };
 }
 
 function getCurrentCommitInfo() {
@@ -42,23 +33,8 @@ function getCurrentCommitInfo() {
   }
 }
 
-function formatCostVal(cost) {
-  if (typeof cost === 'number') return String(cost);
-  if (!cost) return '-';
-  if (typeof cost.value === 'number') return String(cost.value);
-  if (cost.variable === 'size' && cost.values) {
-    return `Base Size (S:${cost.values.Small}, M:${cost.values.Medium}, L:${cost.values.Large})`;
-  }
-  if (cost.variable === 'initiative' && cost.values) {
-    return `Initiative (${Object.entries(cost.values).map(([k, v]) => `${k}:${v}`).join(', ')})`;
-  }
-  if (cost.variable === 'agility' && cost.values) {
-    return `Agility (${Object.entries(cost.values).map(([k, v]) => `${k}:${v}`).join(', ')})`;
-  }
-  return JSON.stringify(cost);
-}
-
 const SHIP_FONT_ALIASES = {
+  'customizedn1starfighter': 'nabooroyaln1starfighter',
   'cr90corelliancorvette': 'cr90corvette',
   'yt2400lightfreighter2023': 'yt2400lightfreighter',
   'tieininterceptor': 'tieinterceptor'
@@ -101,7 +77,7 @@ function buildData() {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 
-  const { currTag, prevTag } = getLatestTwoTags();
+  const { currTag, prevTag, tags } = getReleaseRefs(manifest.version);
   const commitInfo = getCurrentCommitInfo();
 
   console.log(`Current version: ${pkg.version}, Latest tag: ${currTag}, Previous tag: ${prevTag}`);
@@ -128,11 +104,20 @@ function buildData() {
 
   let pointsCycleTag = currTag;
   let pointsCyclePrevTag = prevTag;
-  if (currTag === '3.12.0') {
+  if (currTag === '3.12.0' && tags.includes('3.11.0') && tags.includes('3.10.0')) {
     pointsCycleTag = '3.11.0';
     pointsCyclePrevTag = '3.10.0';
   }
-  const pointsCycleChanges = pointsCycleTag === currTag ? recentChanges : analyzeRelease(pointsCyclePrevTag, pointsCycleTag);
+  const mergedChangesMap = pointsCycleTag === currTag ? {} : analyzeRelease(pointsCyclePrevTag, pointsCycleTag);
+  for (const [key, latest] of Object.entries(recentChanges)) {
+    // The same card can have a points update and a later rules edit.
+    const earlier = mergedChangesMap[key]?.changes || [];
+    const fields = new Set(latest.changes.map(change => change.field));
+    mergedChangesMap[key] = {
+      ...latest,
+      changes: [...latest.changes, ...earlier.filter(change => !fields.has(change.field))]
+    };
+  }
 
   // Load Retrospective points history baseline
   const historyPath = path.join(repoRoot, 'data', 'retrospective', 'points_history.json');
@@ -168,8 +153,7 @@ function buildData() {
 
       shipData.pilots.forEach(p => {
         const key = `pilot:${p.xws}`;
-        const hist = pointsHistory[key] || {};
-        const cardChanges = recentChanges[key] || pointsCycleChanges[key] || null;
+        const cardChanges = mergedChangesMap[key];
 
         const currentPointsStr = formatCostVal(p.cost);
 
@@ -241,10 +225,9 @@ function getUpgradeFactions(upgrade) {
 
     upList.forEach(u => {
       const key = `upgrade:${u.xws}`;
-      const hist = pointsHistory[key] || {};
-      const cardChanges = recentChanges[key] || pointsCycleChanges[key] || null;
+      const cardChanges = mergedChangesMap[key];
 
-      const currentPointsStr = formatCostVal(u.cost);
+      const currentPointsStr = u.standardLoadoutOnly && u.cost == null ? 'Included' : formatCostVal(u.cost);
 
       let prevPointsStr = '-';
       let diff = null;
@@ -310,23 +293,12 @@ function getUpgradeFactions(upgrade) {
 
   // Collect changed cards
   const allChangedCards = [];
-  const mergedChangesMap = { ...pointsCycleChanges, ...recentChanges };
 
+  const cardsByKey = new Map([...pilots, ...upgrades].map(card => [card.key, card]));
   Object.values(mergedChangesMap).forEach(item => {
-    let cardDetail = pilots.find(p => p.key === item.key) || upgrades.find(u => u.key === item.key);
+    const cardDetail = cardsByKey.get(item.key);
     if (!cardDetail) {
-      cardDetail = {
-        name: item.name,
-        type: item.type,
-        kind: item.kind,
-        faction: item.faction || '',
-        pointsFormatted: '-',
-        prevPoints: '-',
-        diff: null,
-        format: 'Standard',
-        shipFontGlyph: '',
-        slotFontGlyph: ''
-      };
+      throw new Error(`Change for ${item.key} has no matching card in catalog ${manifest.version}`);
     }
 
     allChangedCards.push({
@@ -337,8 +309,8 @@ function getUpgradeFactions(upgrade) {
       type: item.type,
       shipFontGlyph: cardDetail.shipFontGlyph || '',
       slotFontGlyph: cardDetail.slotFontGlyph || '',
-      faction: item.faction || (cardDetail ? cardDetail.faction : ''),
-      image: item.image || (cardDetail ? cardDetail.image : ''),
+      faction: item.faction || cardDetail.faction,
+      image: item.image || cardDetail.image || '',
       pointsFormatted: cardDetail.pointsFormatted,
       prevPoints: cardDetail.prevPoints,
       diff: cardDetail.diff,

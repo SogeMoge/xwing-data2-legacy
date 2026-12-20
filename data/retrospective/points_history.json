@@ -25042,11 +25042,7 @@
     "upgradeBar": "",
     "restrictions": "",
     "keywords": "",
-    "pointsHistory": {
-      "Sep 26": "3",
-      "Mar 26": "3",
-      "Dec 25": "3"
-    }
+    "pointsHistory": {}
   },
   "upgrade:roilinganger-rsl": {
     "key": "upgrade:roilinganger-rsl",
@@ -26870,11 +26866,7 @@
     "upgradeBar": "",
     "restrictions": "",
     "keywords": "",
-    "pointsHistory": {
-      "Sep 26": "5",
-      "Mar 26": "5",
-      "Dec 25": "5"
-    }
+    "pointsHistory": {}
   },
   "upgrade:seekermissiles-rsl": {
     "key": "upgrade:seekermissiles-rsl",
@@ -27558,11 +27550,7 @@
     "upgradeBar": "",
     "restrictions": "",
     "keywords": "",
-    "pointsHistory": {
-      "Sep 26": "Base Size\nSmall=1 /\nMed=2 /\nLarge=2",
-      "Mar 26": "Base Size\nSmall=1 /\nMed=2 /\nLarge=2",
-      "Dec 25": "Base Size\nSmall=1 /\nMed=2 /\nLarge=2"
-    }
+    "pointsHistory": {}
   },
   "upgrade:evasionsequence7-siegeofcoruscant": {
     "key": "upgrade:evasionsequence7-siegeofcoruscant",

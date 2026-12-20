@@ -67,7 +67,10 @@ function formatCostVal(cost) {
   if (!cost) return '-';
   if (typeof cost.value === 'number') return String(cost.value);
   if (cost.variable === 'size' && cost.values) {
-    return `Base Size (S:${cost.values.Small}, M:${cost.values.Medium}, L:${cost.values.Large})`;
+    const sizes = ['Small', 'Medium', 'Large', 'Huge']
+      .filter(size => cost.values[size] !== undefined)
+      .map(size => `${size[0]}:${cost.values[size]}`);
+    return `Base Size (${sizes.join(', ')})`;
   }
   if (cost.variable === 'initiative' && cost.values) {
     return `Initiative (${Object.entries(cost.values).map(([k, v]) => `${k}:${v}`).join(', ')})`;
@@ -389,6 +392,7 @@ function analyzeRelease(fromRef, toRef) {
 
 module.exports = {
   analyzeRelease,
+  formatCostVal,
   getCommitsForFileBetween
 };
 

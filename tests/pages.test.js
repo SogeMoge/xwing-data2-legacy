@@ -13,6 +13,7 @@ describe('GitHub Pages & Data Generator Validation', () => {
       'style.css',
       'terminal.css',
       'app.js',
+      'catalog.js',
       'data.json',
       'data.js',
       'history.json',
@@ -121,12 +122,73 @@ describe('GitHub Pages & Data Generator Validation', () => {
     expect(jsContent).toContain('window.XWING_HISTORY =');
   });
 
+  test('Bundled loadout upgrades do not inherit their standalone versions’ points', () => {
+    const { history } = require('../docs/history.json');
+    for (const [bundled, standalone] of [
+      ['roilinganger-siegeofcoruscant', 'roilinganger-rsl'],
+      ['seekermissiles-swz103', 'seekermissiles-rsl'],
+      ['contingencyprotocol-siegeofcoruscant', 'contingencyprotocol-rsl']
+    ]) {
+      for (const cycle of ['Dec 25', 'Mar 26', 'Sep 26']) {
+        expect(history[`upgrade:${bundled}`]?.[cycle]).toBeUndefined();
+        expect(history[`upgrade:${standalone}`][cycle]).toBeDefined();
+      }
+    }
+  });
+
+  test('Release summary references the checked out catalog and its version', () => {
+    const data = require('../docs/data.json');
+    const cards = new Set([...data.pilots, ...data.upgrades].map(c => c.key));
+    expect(data.meta.version).toBe(require('../data/manifest.json').version);
+    expect([data.meta.version, 'HEAD']).toContain(data.meta.latestTag);
+    expect(data.summaryChanges.filter(c => !cards.has(c.key))).toEqual([]);
+  });
+
+  test('A later restriction edit preserves the balance cycle cost change', () => {
+    const data = require('../docs/data.json');
+    if (data.meta.latestTag !== '3.12.0') return;
+    const besh = data.summaryChanges.find(c => c.key === 'upgrade:alpha3bbesh');
+    expect(besh.changes.map(c => c.type)).toEqual(expect.arrayContaining(['cost', 'restrictions']));
+    expect(besh.prevPoints).toBe('0');
+    expect(besh.diff).toBe(1);
+  });
+
+  test('Ship mappings use the actual silhouettes in the bundled font', () => {
+    const data = require('../docs/data.json');
+    const glyphs = {
+      st70assaultship: "'",
+      tiesebomber: '!',
+      tiesabomber: 'B',
+      gauntletfighter: '6',
+      tridentclassassaultship: '7',
+      btanr2ywing: '{',
+      tiewiwhispermodifiedinterceptor: '#',
+      clonez95headhunter: '}',
+      rogueclassstarfighter: '|'
+    };
+    for (const [ship, glyph] of Object.entries(glyphs)) {
+      expect(data.ships[ship].fontGlyph).toBe(glyph);
+    }
+    for (const pilot of data.pilots) {
+      expect(pilot.shipFontGlyph).toBe(data.ships[pilot.shipXws].fontGlyph);
+    }
+  });
+
+  test('Size-based points include Huge if the upgrade defines it', () => {
+    const { upgrades } = require('../docs/data.json');
+    for (const upgrade of upgrades.filter(u => u.cost?.variable === 'size')) {
+      const { Huge } = upgrade.cost.values;
+      if (Huge !== undefined) expect(upgrade.pointsFormatted).toContain(`H:${Huge}`);
+      else expect(upgrade.pointsFormatted).not.toContain('H:');
+    }
+  });
+
   test('Ship font glyphs coverage is complete or mapped', () => {
     const raw = fs.readFileSync(dataJsonPath, 'utf8');
     const data = JSON.parse(raw);
     const missingGlyphs = [];
     for (const [xws, ship] of Object.entries(data.ships)) {
-      if (!ship.fontGlyph) {
+      if (!/^[!-~]$/.test(ship.fontGlyph)) {
         missingGlyphs.push(xws);
       }
     }
@@ -219,11 +281,52 @@ describe('GitHub Pages & Data Generator Validation', () => {
     expect(agileGunner).toBeDefined();
     expect(agileGunner.factions).toEqual([]);
 
-    // Check app.js logic
-    const appJsContent = fs.readFileSync(path.join(docsDir, 'app.js'), 'utf8');
-    expect(appJsContent).toContain('getUpgradeFactions');
-    expect(appJsContent).toContain('appData.upgrades.filter(u => getUpgradeFactions(u).length === 0)');
-    expect(appJsContent).toContain('appData.upgrades.filter(u => getUpgradeFactions(u).includes(currentTab))');
+    const tabs = require('../docs/catalog').createTabs(data);
+    const items = id => tabs.find(tab => tab.id === id).items;
+    expect(items('rebelalliance')).toContain(moldyCrow);
+    expect(items('scumandvillainy')).toContain(moldyCrow);
+    expect(items('upgrades')).not.toContain(moldyCrow);
+    expect(items('upgrades')).toContain(agileGunner);
+  });
+
+  test('Legacy formats exclude unassigned variants while keeping them searchable separately', () => {
+    const { filterCards, formatFor } = require('../docs/catalog');
+    const { pilots } = require('../docs/data.json');
+    const variants = pilots.filter(p => p.name === 'Major Vynder');
+    expect(filterCards(variants).map(p => p.xws).sort()).toEqual([
+      'majorvynder', 'majorvynder-pnp-lsl'
+    ]);
+    const unavailable = filterCards(variants, { format: 'unavailable' });
+    expect(unavailable.map(p => p.xws)).toEqual(['majorvynder-ssl']);
+    expect(formatFor(unavailable[0]).label).toBe('No Legacy format');
+    expect(filterCards(variants, { search: 'helping hand' }).map(p => p.xws))
+      .toEqual(['majorvynder-pnp-lsl']);
+  });
+
+  test('Selected chassis and upgrade types form a union within the other filters', () => {
+    const { filterCards } = require('../docs/catalog');
+    const data = require('../docs/data.json');
+    const types = new Set(['TIE/ph Phantom', 'Crew']);
+    const results = filterCards([...data.pilots, ...data.upgrades], { types, format: 'standard' });
+    const ids = results.map(card => card.key);
+    expect(ids).toContain('pilot:whisper');
+    expect(ids).toContain('upgrade:admiralsloane');
+    expect(ids).not.toContain('pilot:whisper-pnp');
+    expect(ids).not.toContain('pilot:majorvynder');
+    expect(filterCards(results, { types: new Set() })).toEqual(results);
+  });
+
+  test('Recent Changes can filter and export pilot and upgrade cards with identical XWS', () => {
+    const { createTabs, filterCards } = require('../docs/catalog');
+    const pilot = { key: 'pilot:same', shipName: 'ST-70', standard: true, cost: 46, diff: -1 };
+    const upgrade = { key: 'upgrade:same', type: 'Crew', factions: [], epic: true, diff: 1 };
+    const data = {
+      factions: [], pilots: [pilot], upgrades: [upgrade],
+      summaryChanges: [{ key: 'pilot:same' }, { key: 'upgrade:same' }]
+    };
+    const changes = createTabs(data).find(tab => tab.id === 'changes').items;
+    expect(filterCards(changes, { format: 'standard', change: 'buffs' })).toEqual([pilot]);
+    expect(filterCards(changes, { format: 'epic', change: 'nerfs' })).toEqual([upgrade]);
   });
 });
 

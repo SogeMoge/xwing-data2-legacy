@@ -10,6 +10,8 @@ jobs:
         node-version: [18.x, 20.x, 22.x]
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Pages compares release tags reachable from this checkout.
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v4
       with:
@@ -18,5 +20,7 @@ jobs:
       run: npm ci
     - name: Validating JSON
       run: npm run validate:json
+    - name: Build Pages from the checked out catalog
+      run: npm run build:pages
     - name: Running tests
       run: npm run validate:tests -- --ci

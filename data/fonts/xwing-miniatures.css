@@ -848,7 +848,7 @@ i.xwing-miniatures-ship-yv666lightfreighter:before {
 i.xwing-miniatures-ship-z95af4headhunter:before {
   content: "z"; }
   
-i.xwing-miniatures-ship-tiesabomber:before {
+i.xwing-miniatures-ship-tiesebomber:before {
   content: "!"; }
 
 i.xwing-miniatures-ship-tiewiwhispermodifiedinterceptor:before {
@@ -869,3 +869,6 @@ content: "'"; }
 
 i.xwing-miniatures-ship-gauntletfighter:before {
 content: "6"; }
+
+i.xwing-miniatures-ship-tridentclassassaultship:before {
+  content: "7"; }

@@ -171,27 +171,16 @@ The application viewport is split into five functional vertical tiers:
   1. Vector faction glyph (`.tab-faction-glyph`).
   2. Faction title (`.tab-label`).
   3. Pill counter (`.tab-count`) displaying total pilots + upgrades.
-* **Mobile Presentation (`body.mobile-view` and `@media (max-width: 840px)`)**:
-  * All tabs (Recent Changes `⚡`, Generic Upgrades `m`, and all 7 factions) collapse into **icon-only buttons** (`width: 40px; height: 38px; padding: 0;`).
-  * Text labels and count badges are hidden (`display: none !important;`).
-  * **No Active Indicators**: Underline indicator bars (`border-bottom`) and active dot indicators (`::before`) are removed, leaving just clean icons.
-  * Active state is indicated purely by icon highlight (`opacity: 1` and glowing drop-shadow vs `0.45` muted for inactive) and a subtle background fill.
-  * Glyph font-size increased to `1.35rem` with hover/touch `title` tooltips.
-  * Generic Upgrades tab standardized to the **Modification icon** (`'m'` in `xwing-miniatures` font).
-  * Release version badge (`#releaseBadge`) remains visible in the header on mobile.
+* **Mobile presentation** uses nine icon buttons in a single row. The heading above the table shows the selected section and card count. Each button has an accessible name and an `aria-pressed` state. The active button has a brighter glyph and a tinted background.
+* **Sizing** follows the `mobile-view` class for both automatic and forced layouts. Compact labels leave room for the sort arrow. Long card names wrap inside the sticky column.
 
-### 4.3 Controls Toolbar (`.toolbar`)
-* **Live Search (`.search-input`)**: Real-time debounce-free filtering matching card name, chassis, ability text, keywords, and caption.
-* **Mobile Toolbar Structure**:
-  * Top row hosts `.search-box`, `#mobFilterToggleBtn` (`⚙️ Filters (X)`), and `#mobViewToggleBtn` (`👁️ View`).
-  * **`Filters` Drawer (`#toolbarCollapsible`)**: Collapsible panel holding Format selector, Changes selector, and Chassis/Slot optgroups.
-  * **`View` Drawer (`#toolbarViewCollapsible`)**: Collapsible panel holding display and export controls: `🏷️ Show Headers`, `📜 Show History`, and `📥 Export CSV`.
-  * Toggling either panel automatically collapses the other. Non-default view options trigger visual highlight styling on the `View` button.
-* **Desktop Toolbar Structure**:
-  * All 3 filter selects (`#formatSelect`, `#changeSelect`, `#typeSelect`) and 3 action buttons (`#toggleHeadersBtn`, `#toggleHistoryBtn`, `#exportBtn`) display inline horizontally across the toolbar without collapsing.
-* **Swipe Hint (`#tableScrollHint`)**:
-  * Appears above table on mobile: `"↔ Swipe left for upgrade slots, format & points"`.
-  * Dynamically appends `"& history"` when retrospective history columns are toggled on.
+### 4.3 Controls toolbar
+
+* Search matches name, caption, chassis, ability, keywords and restrictions.
+* The Filters panel holds format and change selectors, grouped chassis and upgrade checkboxes, and **Clear filters**. Several checked types count as one filter group. The badge also counts nonempty search, format and change filters.
+* The type selector opens inline on mobile and as a dropdown on desktop. Escape closes it and returns focus to the summary. Switching sections clears incompatible type choices.
+* **Clear filters** restores all Legacy formats and clears search, change and type choices. The section, sorting and view remain unchanged.
+* The View panel holds group headers, history and CSV export. Filters and View are mutually exclusive on mobile and visible together on desktop.
 
 ### 4.4 Data Table (`.data-table`)
 * **Sticky Header (`position: sticky; top: 0; z-index: 10`)**: Header stays fixed while table scrolls vertically within `.table-wrapper`.
