@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
-    "version": "3.12.0",
-    "generatedAt": "2026-12-20T15:58:27.483Z",
+    "version": "3.13.0",
+    "generatedAt": "2026-12-20T21:17:04.291Z",
     "commit": {
-      "sha": "edd1591",
-      "fullSha": "edd1591af5b41c21edd9e4fd875620accd3a9cc0",
-      "date": "2026-12-20"
+      "sha": "9c0cf0e",
+      "fullSha": "9c0cf0eaebfaa80648e0092e1c42a5a12ae38324",
+      "date": "2026-12-21"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
-    "latestTag": "3.12.0",
-    "previousTag": "3.11.0",
+    "latestTag": "3.13.0",
+    "previousTag": "3.12.0",
     "pointsCycleTag": "3.11.0",
     "balanceFrom": "3.10.0"
   },
@@ -612,7 +612,8 @@
     "3.9.1",
     "3.10.0",
     "3.11.0",
-    "3.12.0"
+    "3.12.0",
+    "3.13.0"
   ],
   "summaryChanges": [
     {
@@ -2622,6 +2623,236 @@
           "oldFormatted": "No",
           "newFormatted": "Yes",
           "summary": "Added to Standard"
+        }
+      ]
+    },
+    {
+      "key": "pilot:r5d4",
+      "name": "R5D4",
+      "xws": "r5d4",
+      "kind": "pilot",
+      "type": "Customized N-1 Starfighter",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pilot:themandalorian-customizedn1starfighter",
+      "name": "The Mandalorian",
+      "xws": "themandalorian-customizedn1starfighter",
+      "kind": "pilot",
+      "type": "Customized N-1 Starfighter",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pilot:leemakai-customizedn1starfighter",
+      "name": "Leema Kai",
+      "xws": "leemakai-customizedn1starfighter",
+      "kind": "pilot",
+      "type": "Customized N-1 Starfighter",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pilot:thetwins",
+      "name": "The Twins",
+      "xws": "thetwins",
+      "kind": "pilot",
+      "type": "Customized N-1 Starfighter",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pilot:sectorwarlord",
+      "name": "Sector Warlord",
+      "xws": "sectorwarlord",
+      "kind": "pilot",
+      "type": "Customized N-1 Starfighter",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "upgrade:r5d4",
+      "name": "R5-D4",
+      "xws": "r5d4",
+      "kind": "upgrade",
+      "type": "Astromech",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "upgrade:r3agromech",
+      "name": "R3 Agromech",
+      "xws": "r3agromech",
+      "kind": "upgrade",
+      "type": "Astromech",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "upgrade:thetwins",
+      "name": "The Twins",
+      "xws": "thetwins",
+      "kind": "upgrade",
+      "type": "Crew",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "upgrade:thearmorer",
+      "name": "The Armorer",
+      "xws": "thearmorer",
+      "kind": "upgrade",
+      "type": "Crew",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "upgrade:pelismasterpiece",
+      "name": "Peli's Masterpiece",
+      "xws": "pelismasterpiece",
+      "kind": "upgrade",
+      "type": "Title",
+      "prevPoints": "-",
+      "diff": null,
+      "changes": [
+        {
+          "type": "added",
+          "field": "card",
+          "summary": "Card added",
+          "commit": {
+            "sha": "f9cad13",
+            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
+            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
+            "date": "2026-12-18",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+          }
         }
       ]
     }
@@ -8463,6 +8694,159 @@
       "shipXws": "croccruiser",
       "shipSize": "Huge",
       "shipFontGlyph": "5",
+      "faction": "scumandvillainy",
+      "history": {}
+    },
+    {
+      "key": "pilot:r5d4",
+      "xws": "r5d4",
+      "name": "R5D4",
+      "caption": "Frightened Astromech",
+      "initiative": 0,
+      "limited": 1,
+      "cost": 28,
+      "pointsFormatted": "28",
+      "prevPoints": "-",
+      "diff": null,
+      "slots": [
+        "Torpedo",
+        "Crew",
+        "Modification"
+      ],
+      "standardLoadout": null,
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "keywords": [
+        "Droid"
+      ],
+      "ability": "While you defend, if the attacker is in your [Full Rear Arc], you may spend any number of calculate tokens to change that many blank results to [Evade] results.",
+      "shipName": "Customized N-1 Starfighter",
+      "shipXws": "customizedn1starfighter",
+      "shipSize": "Small",
+      "shipFontGlyph": "<",
+      "faction": "scumandvillainy",
+      "history": {}
+    },
+    {
+      "key": "pilot:themandalorian-customizedn1starfighter",
+      "xws": "themandalorian-customizedn1starfighter",
+      "name": "The Mandalorian",
+      "caption": "Clan Mudhorn",
+      "initiative": 5,
+      "limited": 1,
+      "cost": 40,
+      "pointsFormatted": "40",
+      "prevPoints": "-",
+      "diff": null,
+      "slots": [
+        "Talent",
+        "Modification",
+        "Torpedo",
+        "Astromech"
+      ],
+      "standardLoadout": null,
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "keywords": [
+        "Mandalorian"
+      ],
+      "ability": "While you defend or perform a primary attack, if there are 2 or more enemy ships in your [Front Arc] at range 0-2, you may add 1 [Focus] result.",
+      "shipName": "Customized N-1 Starfighter",
+      "shipXws": "customizedn1starfighter",
+      "shipSize": "Small",
+      "shipFontGlyph": "<",
+      "faction": "scumandvillainy",
+      "history": {}
+    },
+    {
+      "key": "pilot:leemakai-customizedn1starfighter",
+      "xws": "leemakai-customizedn1starfighter",
+      "name": "Leema Kai",
+      "caption": "J-Sec Office",
+      "initiative": 5,
+      "limited": 1,
+      "cost": 34,
+      "pointsFormatted": "34",
+      "prevPoints": "-",
+      "diff": null,
+      "slots": [
+        "Talent",
+        "Tech",
+        "Torpedo",
+        "Astromech"
+      ],
+      "standardLoadout": null,
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "keywords": [],
+      "ability": "Before you engage, if you are not in any enemy ship's [Front Arc], you may acquire a lock on an enemy ship in your [Full Front Arc].",
+      "shipName": "Customized N-1 Starfighter",
+      "shipXws": "customizedn1starfighter",
+      "shipSize": "Small",
+      "shipFontGlyph": "<",
+      "faction": "scumandvillainy",
+      "history": {}
+    },
+    {
+      "key": "pilot:thetwins",
+      "xws": "thetwins",
+      "name": "The Twins",
+      "caption": "Children of Ryloth",
+      "initiative": 3,
+      "limited": 2,
+      "cost": 30,
+      "pointsFormatted": "30",
+      "prevPoints": "-",
+      "diff": null,
+      "slots": [
+        "Talent",
+        "Modification",
+        "Torpedo",
+        "Astromech"
+      ],
+      "standardLoadout": null,
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "keywords": [],
+      "ability": "After a friendly The Twins ship or ship equipped with The Twins receives a non-lock red or green token, if you do not have a token of the same type, you must gain a matching token.",
+      "shipName": "Customized N-1 Starfighter",
+      "shipXws": "customizedn1starfighter",
+      "shipSize": "Small",
+      "shipFontGlyph": "<",
+      "faction": "scumandvillainy",
+      "history": {}
+    },
+    {
+      "key": "pilot:sectorwarlord",
+      "xws": "sectorwarlord",
+      "name": "Sector Warlord",
+      "caption": "Refined Collector",
+      "initiative": 2,
+      "limited": 2,
+      "cost": 30,
+      "pointsFormatted": "30",
+      "prevPoints": "-",
+      "diff": null,
+      "slots": [
+        "Talent",
+        "Modification",
+        "Torpedo",
+        "Astromech"
+      ],
+      "standardLoadout": null,
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "keywords": [],
+      "ability": "After you defend, if you modified 1 or more [Focus] results, you may perform a [Barrel Roll] or [Boost] action.",
+      "shipName": "Customized N-1 Starfighter",
+      "shipXws": "customizedn1starfighter",
+      "shipSize": "Small",
+      "shipFontGlyph": "<",
       "faction": "scumandvillainy",
       "history": {}
     },
@@ -28437,6 +28821,76 @@
       "history": {}
     },
     {
+      "key": "upgrade:r5d4",
+      "xws": "r5d4",
+      "name": "R5-D4",
+      "limited": 1,
+      "cost": {
+        "value": 4
+      },
+      "pointsFormatted": "4",
+      "prevPoints": "-",
+      "diff": null,
+      "type": "Astromech",
+      "slotFontGlyph": "A",
+      "slots": [
+        "Astromech"
+      ],
+      "restrictions": [
+        {
+          "factions": [
+            "scumandvillainy",
+            "rebelalliance"
+          ]
+        }
+      ],
+      "factions": [
+        "scumandvillainy",
+        "rebelalliance"
+      ],
+      "keywords": [],
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "standardLoadoutOnly": false,
+      "ability": "After you gain a fore reinforce token, gain 1 deplete token.",
+      "history": {}
+    },
+    {
+      "key": "upgrade:r3agromech",
+      "xws": "r3agromech",
+      "name": "R3 Agromech",
+      "limited": 0,
+      "cost": {
+        "value": 2
+      },
+      "pointsFormatted": "2",
+      "prevPoints": "-",
+      "diff": null,
+      "type": "Astromech",
+      "slotFontGlyph": "A",
+      "slots": [
+        "Astromech"
+      ],
+      "restrictions": [
+        {
+          "factions": [
+            "scumandvillainy"
+          ]
+        }
+      ],
+      "factions": [
+        "scumandvillainy"
+      ],
+      "keywords": [],
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "standardLoadoutOnly": false,
+      "ability": "After you perform an attack that misses, if you are not stressed, you must receive 1 stress token to acquire a lock on the defender.",
+      "history": {}
+    },
+    {
       "key": "upgrade:heavylasercannon",
       "xws": "heavylasercannon",
       "name": "Heavy Laser Cannon",
@@ -34471,6 +34925,72 @@
       "epic": false,
       "standardLoadoutOnly": false,
       "ability": "After you repair a damage card, you may perform an action on your action bar.",
+      "history": {}
+    },
+    {
+      "key": "upgrade:thetwins",
+      "xws": "thetwins",
+      "name": "The Twins",
+      "limited": 2,
+      "cost": {
+        "value": 6
+      },
+      "pointsFormatted": "6",
+      "prevPoints": "-",
+      "diff": null,
+      "type": "Crew",
+      "slotFontGlyph": "W",
+      "slots": [
+        "Crew"
+      ],
+      "restrictions": [
+        {
+          "factions": [
+            "scumandvillainy"
+          ]
+        }
+      ],
+      "factions": [
+        "scumandvillainy"
+      ],
+      "keywords": [],
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "standardLoadoutOnly": false,
+      "ability": "After a friendly The Twins ship or ship equipped with The Twins receives a non-lock red or green token, if you do not have a token of the same type, you must gain a matching token.",
+      "history": {}
+    },
+    {
+      "key": "upgrade:thearmorer",
+      "xws": "thearmorer",
+      "name": "The Armorer",
+      "limited": 1,
+      "cost": {
+        "value": 4
+      },
+      "pointsFormatted": "4",
+      "prevPoints": "-",
+      "diff": null,
+      "type": "Crew",
+      "slotFontGlyph": "W",
+      "slots": [
+        "Crew"
+      ],
+      "restrictions": [
+        {
+          "names": [
+            "The Mandalorian"
+          ]
+        }
+      ],
+      "factions": [],
+      "keywords": [],
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "standardLoadoutOnly": false,
+      "ability": "After you perform an attack, if the defender was destroyed, place 1 evade token on this card, then you may repair 1 damage card. At the start of the Engagement Phase, you may remove 1 evade token from this card to gain 1 matching token.",
       "history": {}
     },
     {
@@ -43010,6 +43530,38 @@
       "history": {}
     },
     {
+      "key": "upgrade:pelismasterpiece",
+      "xws": "pelismasterpiece",
+      "name": "Peli's Masterpiece",
+      "limited": 1,
+      "cost": {
+        "value": 6
+      },
+      "pointsFormatted": "6",
+      "prevPoints": "-",
+      "diff": null,
+      "type": "Title",
+      "slotFontGlyph": "t",
+      "slots": [
+        "Title"
+      ],
+      "restrictions": [
+        {
+          "ships": [
+            "customizedn1starfighter"
+          ]
+        }
+      ],
+      "factions": [],
+      "keywords": [],
+      "standard": false,
+      "wildspace": true,
+      "epic": true,
+      "standardLoadoutOnly": false,
+      "ability": "Action: Spend 1 [Charge] to perform a [SLAM] action. While you perform a primary attack, if the defender is in your [Bullseye Arc], you may roll 1 additional attack die. You can equip The Child.",
+      "history": {}
+    },
+    {
       "key": "upgrade:homingtorpedoes",
       "xws": "homingtorpedoes",
       "name": "Homing Torpedoes",
@@ -43886,6 +44438,32 @@
         }
       ],
       "fontGlyph": "5",
+      "faction": "scumandvillainy"
+    },
+    "customizedn1starfighter": {
+      "name": "Customized N-1 Starfighter",
+      "xws": "customizedn1starfighter",
+      "size": "Small",
+      "stats": [
+        {
+          "arc": "Front Arc",
+          "type": "attack",
+          "value": 2
+        },
+        {
+          "type": "agility",
+          "value": 2
+        },
+        {
+          "type": "hull",
+          "value": 3
+        },
+        {
+          "type": "shields",
+          "value": 2
+        }
+      ],
+      "fontGlyph": "<",
       "faction": "scumandvillainy"
     },
     "customizedyt1300lightfreighter": {

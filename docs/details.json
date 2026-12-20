@@ -976,6 +976,41 @@
         "text": "While you defend, if your revealed maneuver is speed 3-5, roll 1 additional defense die."
       }
     },
+    "pilot:r5d4": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/r5d4.png",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      }
+    },
+    "pilot:themandalorian-customizedn1starfighter": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/themandalorian-customizedn1starfighter.png",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      }
+    },
+    "pilot:leemakai-customizedn1starfighter": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/leemakai-customizedn1starfighter.png",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      }
+    },
+    "pilot:thetwins": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/thetwins.png",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      }
+    },
+    "pilot:sectorwarlord": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/sectorwarlord.png",
+      "shipAbility": {
+        "name": "Blackmarket Modifications",
+        "text": "You can equip 1 [Illicit] or [Modification] upgrade."
+      }
+    },
     "pilot:freightercaptain": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/pilots/freightercaptain.png",
       "shipAbility": null
@@ -4541,6 +4576,12 @@
     "upgrade:l4er5": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/l4er5.png"
     },
+    "upgrade:r5d4": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/r5d4.png"
+    },
+    "upgrade:r3agromech": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/r3agromech.png"
+    },
     "upgrade:heavylasercannon": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/heavylasercannon.png"
     },
@@ -5080,6 +5121,12 @@
     },
     "upgrade:leebo-rsl": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/leebo-rsl.png"
+    },
+    "upgrade:thetwins": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thetwins.png"
+    },
+    "upgrade:thearmorer": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/thearmorer.png"
     },
     "upgrade:bombletgenerator": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/bombletgenerator.png"
@@ -5848,6 +5895,9 @@
     },
     "upgrade:xanadublood": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/xanadublood.png"
+    },
+    "upgrade:pelismasterpiece": {
+      "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/pelismasterpiece.png"
     },
     "upgrade:homingtorpedoes": {
       "image": "https://raw.githubusercontent.com/SogeMoge/x-wing2.0-project-goldenrod/2.0-legacy/src/images/En/upgrades/homingtorpedoes.png"
@@ -6791,6 +6841,54 @@
         {
           "difficulty": "White",
           "type": "Jam"
+        }
+      ]
+    },
+    "customizedn1starfighter": {
+      "dial": [
+        "1BW",
+        "1FR",
+        "1NW",
+        "2TW",
+        "2BB",
+        "2FB",
+        "2NB",
+        "2YW",
+        "3ER",
+        "3TW",
+        "3BB",
+        "3FB",
+        "3NB",
+        "3YW",
+        "3RR",
+        "4FW",
+        "5FW",
+        "5KR"
+      ],
+      "actions": [
+        {
+          "difficulty": "White",
+          "type": "Focus"
+        },
+        {
+          "difficulty": "White",
+          "type": "Lock"
+        },
+        {
+          "type": "Boost",
+          "linked": {
+            "difficulty": "Red",
+            "type": "Evade"
+          },
+          "difficulty": "White"
+        },
+        {
+          "type": "Barrel Roll",
+          "linked": {
+            "difficulty": "Red",
+            "type": "Evade"
+          },
+          "difficulty": "White"
         }
       ]
     },
