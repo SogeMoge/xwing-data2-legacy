@@ -1,0 +1,95 @@
+# Maintaining the Legacy points reference
+
+Use this guide for changes to the points catalog, historical prices, comparison view or GitHub Pages deployment. Start with the [repository conventions](../AGENTS.md). The [README](../README.md#using-the-points-reference) describes the controls players use.
+
+## 1. Identify the change
+
+| Task | Edit | Check |
+| --- | --- | --- |
+| Correct a card or add content | [Pilots](../data/pilots/), [upgrades](../data/upgrades/) and [manifest](../data/manifest.json) for new files | Typed XWS ID, cost, format flags, slots and restrictions |
+| Start a balance cycle | Card data, [points calendar](../scripts/points-calendar.js), version files and [change report](../changelog/) | Newest month, previous balance tag and expected deltas |
+| Restore a historical price without a matching tag | [Retrospective](../data/retrospective/points_history.json) and the calendar if the month is missing | Correct card type, source month and evidence for the value |
+| Change table behavior | [Catalog and filters](../docs/catalog.js), [app](../docs/app.js), [routes](../docs/routes.js) or [bundle loader](../docs/bundles.js) | Search, counts, links and CSV agree |
+| Change release comparisons | [Snapshot reader](../scripts/release-snapshots.js), [commit tracing](../scripts/analyze-release.js), [comparison logic](../docs/releases.js) or [dialog](../docs/comparison.js) | Additions, removals, reverse comparisons and per-field commits |
+| Change the UI | [HTML](../docs/index.html), [base CSS](../docs/style.css), [HUD CSS](../docs/terminal.css) and [design system](../docs/DESIGN_SYSTEM.md) | Both themes at phone and desktop widths |
+
+Work on the requested feature branch. Preserve existing edits and submit changes to `master` through a pull request. Run commands from the repository root.
+
+```sh
+git status --short --branch
+git fetch origin --tags
+git rev-parse --is-shallow-repository
+npm ci
+```
+
+If the checkout is shallow, run `git fetch --unshallow origin --tags`. The build needs the commit graph. The snapshot reader resolves the seven upstream 2.x tags from pinned commits already in the fork. A second remote is unnecessary.
+
+## 2. Update the catalog and history
+
+### Card identity and visibility
+
+- Resolve a card by entity type and XWS ID. For example, `pilot:hansolo` and `upgrade:hansolo` have independent prices and histories. Retain the original XWS IDs in the source files.
+- Keep the pilot's `standardLoadout` references intact. The generator excludes an upgrade from the table when `standardLoadoutOnly` is true and `cost` is absent or null. A separately priced version uses its own ID. Zero is a valid cost.
+- The default format filter includes any card with `standard`, `wildspace` or `epic` set. With all three false, look under **No Legacy format**. The SL and LSL labels describe variants.
+- A faction-restricted upgrade appears in each matching faction. An upgrade without faction restrictions appears under **Generic Upgrades**.
+
+### New balance cycle
+
+1. Apply the approved changes to the source records. Preserve the distinction between fixed costs and costs that vary by size, agility or initiative.
+2. For a points release, increment the minor version in [package.json](../package.json) and [data/manifest.json](../data/manifest.json) together. Use the same numeric version for the release tag, without a `v` prefix.
+3. Prepend one `cycle('YYYY-MM', 'MAJOR.MINOR.PATCH')` entry in [points-calendar.js](../scripts/points-calendar.js). Use the effective update month. A later rules fix or content release in the same cycle keeps the existing entry.
+4. Record the update in `changelog/YYYY-MM-points-update.md`. When given a [points change manifest](skills/update-xwing-data2-legacy/scripts/september_2026_points_manifest.json), run the [points validator](skills/update-xwing-data2-legacy/scripts/validate_points_update.js) with the actual manifest path and effective month. The script writes the report even if a check fails. Verify the exit status and review the [report](../changelog/2026-09-points-update.md) before committing.
+
+```sh
+node .agents/skills/update-xwing-data2-legacy/scripts/validate_points_update.js path/to/points-manifest.json changelog/YYYY-MM-points-update.md
+```
+
+For example, `cycle('2026-09', '3.11.0')` follows the March balance tag `3.10.0`. At release `3.12.0`, **Recent Changes** still compares `3.10.0` with `3.12.0`. The **Compare releases** dialog can isolate `3.11.0` to `3.12.0`.
+
+### Historical corrections
+
+Use the tag's price when present. For a documented month without a tag, add a dated entry such as `cycle('2023-03')` in chronological position and put the verified price under `pointsHistory["Mar 23"]` for the typed card key. If the month already has a tag but that tag lacks the card's price, the same dated fallback applies. Record the evidence in the change report or PR.
+
+The build labels these prices by month and year. The December 2022 column uses the explicit `2.5.3` baseline where available. Leave unknown prices empty. Never copy a neighboring value, assume zero or borrow a standalone upgrade's price. The timeline computes a delta only between consecutive numeric entries.
+
+A normal build reads the retrospective. Only run `node scripts/build-retrospective-baseline.js` for an intentional baseline refresh. It rewrites the tracked file from the active catalog, Git snapshots and existing historical values. Review the diff for lost keys and months before accepting it. The Pages workflow has no dependency on Google Sheets.
+
+## 3. Build and verify
+
+```sh
+npm run validate:json
+npm run build:pages
+npm run validate:tests -- --ci --runInBand
+git diff --check
+git status --short
+```
+
+**Check the comparison endpoint.** The current table reads the working files. The archive reads Git commits. If the manifest version has a reachable tag, that tag is the endpoint. Otherwise the generator uses committed `HEAD`. Uncommitted card edits can appear in the table before the diff. After committing source changes for an untagged release, rebuild to verify the changes and their links. Avoid creating a temporary release tag for a preview.
+
+The [generator](../scripts/generate-pages.js) writes paired JSON and JavaScript files under `docs/` for `data`, `details`, `history` and `releases-archive`. It copies fonts and colors from `data/` and refreshes the legacy `poc-terminal.html` entry point from `index.html`. Edit the sources and regenerate the outputs. Review changed outputs together and distinguish substantive changes from timestamps and build commit metadata.
+
+Review the build summary for missing prices, gaps in history, unresolved loadout IDs and untraced fields. Compare with the base branch. A newly introduced card may have no earlier prices. Investigate missing references against the full upgrade catalog, including hidden loadout upgrades.
+
+To investigate a reported change, run `node scripts/analyze-release.js 3.10.0 3.12.0` with the relevant pair in chronological order. Find the typed key and check each field's commit separately. For example, `upgrade:alpha3bbesh` has a cost edit in `13438c0` and a restriction edit in `7d7f2b7`. The last commit touching the file may only have changed formatting.
+
+### Browser checks
+
+Run `npm run serve:pages` or open `docs/index.html` directly. Exercise both paths after changing the loader. Append the following fragments to the preview URL.
+
+| Check | Expected result |
+| --- | --- |
+| `#tab=upgrades&q=roiling+anger` | One standalone card. Export CSV and confirm the same row. |
+| `#tab=galacticempire&card=pilot%3Amajorvynder` | The pilot drawer opens. Copy the link, reload and verify the same card. |
+| `#tab=rebelalliance&card=pilot%3Aadonfox-battleoverendor` | The March 2024 price is attributed to the dated update. |
+| `#tab=changes&from=3.10.0&to=3.12.0&find=alpha3bbesh` | Expanding the card shows separate price and restriction commits. Swapping versions reverses the price delta. |
+
+Check the active section, multi-select filters, **Clear filters** and **Show History** in both themes. Export the filtered table with history enabled and check the `YYYY-MM` columns. The direct file preview's **Copy link** uses the public host. Keep the local address when testing unpublished changes.
+
+## 4. Publish and verify a release
+
+1. Check the [test workflow](../.github/workflows/test.yml) on the PR. It rebuilds and tests pushes and pull requests. A merge into `master` leaves the public site unchanged.
+2. For an authorized release, verify that the PR has merged and that the intended commit on `master` contains the workflow, catalog and matching version files. Check that the release tag points to that commit, or target it when creating the tag. Publish a stable [GitHub Release](https://github.com/SogeMoge/xwing-data2-legacy/releases/new) with the reviewed notes.
+3. Follow [Deploy GitHub Pages](https://github.com/SogeMoge/xwing-data2-legacy/actions/workflows/deploy-pages.yml). The [workflow](../.github/workflows/deploy-pages.yml) runs on `release.published`, skips prereleases, checks out the release SHA, rebuilds and runs the Pages and release tests. The deploy job publishes the tested artifact.
+4. Verify the [live badge](https://sogemoge.github.io/xwing-data2-legacy/), an affected card and the release comparison. Report the tag, commit, workflow result and any unresolved data gaps.
+
+If deployment is missing, verify that a stable release was published and that the workflow exists on the default branch. For a blocked deploy, check **Settings → Pages → Source** for **GitHub Actions** and the `github-pages` environment for permission to deploy tags. The workflow has no manual trigger. For a failed run, inspect its logs and rerun the same release job after resolving transient failures. A source change needs a reviewed commit and a new release.

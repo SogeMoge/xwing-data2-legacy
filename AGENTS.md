@@ -1,11 +1,13 @@
 # X-Wing Data 2 (Legacy) — LLM Codebase Guide
 
+For points history, the interactive reference or release deployment, follow the [GitHub Pages maintenance guide](.agents/github-pages.md).
+
 ## 1. Project Overview & Identity
 - **Repository**: `xwing-data2-legacy` (Fork/continuation maintained by Artem Kropachev `@SogeMoge`, original by Guido Kessels).
 - **Domain**: Star Wars: X-Wing Miniatures Game (Second Edition / 2.0 Legacy community format).
 - **Core Purpose**: The canonical, structured JSON database for all ships, pilots, upgrades, conditions, damage decks, factions, quick-builds, actions, and stats in X-Wing 2.0 Legacy.
 - **Ecosystem Role**: Primary upstream data source for squad builders (e.g., YASB Legacy, Launch Bay Next, 4-A7 Discord bot) and digital simulators (TTS, Vassal).
-- **Language & Runtime**: Pure JSON data repository managed with Node.js (v16–v18+), Yarn/NPM, Jest test suite, and auxiliary Python 3 maintenance scripts.
+- **Language & Runtime**: JSON data, Node.js, npm/Yarn, Jest and auxiliary Python 3 scripts. Use Node.js 22 to match the Pages build.
 
 ---
 
@@ -14,6 +16,7 @@
 ```text
 xwing-data2-legacy/
 ├── AGENTS.md                           # Master codebase guide for LLMs & AI agents
+├── .agents/github-pages.md             # Catalog updates, history, local previews and release deployment
 ├── data/                               # THE DATABASE (All canonical game data in JSON)
 │   ├── manifest.json                   # [CRITICAL ENTRY POINT] Master index of all active data files
 │   ├── actions/actions.json            # Base action definitions (Focus, Lock, Evade, etc.)
@@ -40,23 +43,28 @@ xwing-data2-legacy/
 │   ├── upgrades.test.js                # Validates every upgrade against schemas & keywords
 │   ├── quick-builds.test.js            # Validates quick builds and references valid XWS IDs
 │   ├── pages.test.js                   # Validates GitHub Pages dataset, fonts, and commit links
+│   ├── releases.test.js                # Checks release comparisons, price sources, links and bundles
 │   └── xws.test.js                     # Enforces global uniqueness of XWS IDs
 ├── docs/                               # GITHUB PAGES INTERACTIVE APPLICATION
 │   ├── ARCHITECTURE.md                 # System architecture & retrospective analytics reference for AI & maintainers
 │   ├── DESIGN_SYSTEM.md                # UI/UX design tokens, font glyphs, and interaction specifications
 │   ├── TACTICAL_TERMINAL_POC.md        # Star Wars Tactical Terminal HUD PoC design & reference specification
 │   ├── index.html                      # Standard points reference UI with filters and tabs
-│   ├── poc-terminal.html               # Interactive Star Wars Tactical Terminal HUD interface (PoC)
+│   ├── poc-terminal.html               # Generated copy of index.html for the legacy preview URL
 │   ├── style.css                       # Dark theme, xwing icon fonts, table layout
 │   ├── terminal.css                    # Tactical terminal theme: CRT scanlines, chiclet keys, targeting reticles
 │   ├── app.js                          # Client-side filtering, search, sorting, CSV export
-│   ├── data.json                       # Precomputed cards, diffs, commits, and retrospective history
+│   ├── data.json                       # Searchable catalog, balance calendar and recent changes
+│   ├── details.json                    # Card images, ship abilities, actions and maneuver dials
+│   ├── releases-archive.json           # Release patches and source commits
 │   ├── history.json                    # Partitioned retrospective history matrix
 │   └── fonts/                          # TTF font files and JSON glyph mappings
 ├── scripts/                            # SCRAPING, INGESTION, PAGES & ASSET TOOLS
 │   ├── generate-pages.js               # Master generator for GitHub Pages site
+│   ├── points-calendar.js              # Balance months, release tags and price sources
+│   ├── release-snapshots.js            # Git snapshots and pinned upstream releases
 │   ├── analyze-release.js              # Tag diff analyzer tracking points, parameters, and commit SHAs
-│   ├── generate-data.js                # Compiles docs/data.json with font glyphs & retrospective matrix
+│   ├── generate-data.js                # Writes the catalog, details, history and release archive bundles
 │   ├── validate-json.js                # Fast zero-dependency JSON syntax validator
 │   ├── ffgscrape.js                    # Downloads raw JSON from FFG API
 │   ├── ffgprocess.js                   # Ingests downloaded cards into data/ files with git diffs
@@ -190,27 +198,16 @@ Cards generally point to the 2.0-legacy branch of the Goldenrod repository:
    - Edit the `"cost"` field in the relevant pilot or upgrade entry. Points updates bump the minor semantic version number.
 
 ### 6.2 Verification Commands
-Run these commands from the repository root:
+Use a full checkout with tags. Run these commands from the repository root after installing dependencies with `npm ci`.
 
 ```bash
-# 1. Validate all JSON syntax
-yarn run validate:json
-# or: npm run validate:json
-
-# 2. Run the complete Jest test suite (schemas, keywords, uniqueness, cross-references)
-yarn run validate:tests
-# or: npm run validate:tests
-
-# 3. Automatically format all data JSON files with Prettier
-yarn run format
-# or: npm run format
-
-# 4. Build and validate GitHub Pages web application
+npm run validate:json
 npm run build:pages
-
-# 5. Preview GitHub Pages locally
-npm run serve:pages
+npm run validate:tests -- --ci --runInBand
+git diff --check
 ```
+
+Use `npm run serve:pages` for a local preview. The public site updates when a stable GitHub Release is published. See [the release checklist](.agents/github-pages.md#4-publish-and-verify-a-release).
 
 ### 6.3 Release & Versioning
 - This repository adheres to **Semantic Versioning (SemVer)**:
