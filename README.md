@@ -1,84 +1,101 @@
-# X-Wing Data 2
+# X-Wing 2.0 Legacy data
 
-An easy-to-use collection of all data from [X-Wing: The Miniatures Game (Second Edition)](https://www.atomicmassgames.com/xwing-documents) by [Atomic Mass Games](https://www.atomicmassgames.com/).
+[Open the points reference](https://sogemoge.github.io/xwing-data2-legacy/) · [Browse releases](https://github.com/SogeMoge/xwing-data2-legacy/releases) · [Agent guide](.agents/github-pages.md)
 
-If you're looking for data and images of X-Wing First Edition, you can find that here: [xwing-data](https://github.com/guidokessels/xwing-data).
+This repository maintains the community **X-Wing 2.0 Legacy** catalog for squad builders and other tools. It continues the [X-Wing Second Edition dataset](https://github.com/xwingtmg/xwing-data2) for [X-Wing: The Miniatures Game](https://www.atomicmassgames.com/xwing-documents). For First Edition, see [xwing-data](https://github.com/guidokessels/xwing-data).
 
-## XWS ids
+## Using the points reference
 
-Every ship, pilot, upgrade, etc. has a `xws` field that contains an unique id. These ids are used in the [X-Wing Squadron Specification (or `XWS`)](https://github.com/elistevens/xws-spec/).
+The [GitHub Pages site](https://sogemoge.github.io/xwing-data2-legacy/) is the read-only reference for points and update history. Check the release badge to see which version you are viewing. The site builds from the repository and Git history. Publishing it requires no Google Sheets update.
 
-New XWS ids are generated using the following steps:
+### Find a card
 
-1. Take the English-language name as printed on the card
-2. Lowercase the name
-3. Convert non-ASCII characters to closest ASCII equivalent (to remove umlauts, etc.)
-4. Remove non-alphanumeric characters
-5. Check for collisions, and add expansion suffixes until there is no more collision
+1. Choose a faction for its pilots and faction-restricted upgrades. **Generic Upgrades** lists upgrades without faction restrictions. Search by card name, caption, chassis, slot, keyword or ability text.
+2. Open **Filters** to narrow the results by format, change or chassis. Selecting several chassis or upgrade types matches any of them. **Clear filters** also clears the search and keeps the selected section and view.
+3. Select a row to see the card, abilities, restrictions and price history. Pilot details include the ship's maneuver dial. **Show Headers** groups the table by chassis or slot.
 
-Expansion suffixes per type:
-Pilots: `pilotname-shipname-factionname-productsku`
-Upgrades: `upgradename-slotname-productsku`
-Conditions: `conditionname-productsku`
+**All Legacy formats** includes cards with at least one of the Standard, Wild Space or Epic flags. **No Legacy format** shows cards with all three flags off. SL and LSL identify pilot variants. Use the format filter to determine eligibility.
 
-XWS ids have to be unique per type (pilot/upgrade/condition/etc) and do not collide with ids of other types. So there can be a `hansolo` _pilot_ and a `hansolo` _upgrade_, but there cannot be two upgrades with the `hansolo` xws id (regardless of the slot of those upgrades). One of those cards would get the `-slotname` suffix (for example: `hansolo-gunner`).
+The table includes independently priced upgrades, even at zero points. Upgrades included only in a Standard Loadout stay with their pilot. For example, searching **Generic Upgrades** for `Roiling Anger` returns the separately priced version once.
 
-## Scripts
+### Read changes and compare releases
 
-There are a few scripts that make it easier to work on the data.
+| Question | Where to look |
+| --- | --- |
+| What changed in the current balance cycle? | **Recent Changes** compares the current catalog with the preceding balance tag. Later rules edits stay visible alongside points changes. Open a row for the commit behind each field. |
+| When did this price change? | Choose **Show History** for dated columns or open the card for a timeline. A signed difference compares adjacent cycles with numeric prices. An empty cell means the price is unknown. |
+| How do two releases differ? | Choose **Compare releases**, set **From** and **To**, then search by name or XWS ID. Filter for points, parameters, additions or removals. Expand a row for old and new values. The comparison covers all formats. |
 
-You can run these scripts using `npm` or `yarn`. For example:
+The timeline identifies the source of each price. A version is a release tag. A month such as **Mar 2024 update** identifies a price without a matching tagged value. The **Dec 22** column uses **2.5.3 baseline** where available. Only tagged versions appear in the release selectors.
 
-- `npm run format`
-- `yarn run format`
+For example, [compare Alpha-3B “Besh” from 3.10.0 to 3.12.0](https://sogemoge.github.io/xwing-data2-legacy/#tab=changes&from=3.10.0&to=3.12.0&find=alpha3bbesh). Expand the row to see the price rise from 0 to 1 and the separate restriction change. Swap the versions to reverse the comparison.
 
-### Scripts to work with the repository
+### Share or export
 
-| Script                                             | Description                                                                                                                                                 |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run format` / `yarn run format`               | Format all `.json` files in the `data` folder using [Prettier](https://prettier.io/)                                                                        |
-| `npm run validate:json` / `yarn run validate:json` | Validate that all `.json` files contain valid JSON                                                                                                          |
-| `npm test` / `npm run validate:tests`              | Run all unit tests                                                                                                                                          |
-| `npm run validate:tests:watch`                     | Run all unit tests in watch mode                                                                                                                            |
-| `npm run changelog A...B`                          | Generate a changelog between commits `A` and `B`, to be used in the release description on GitHub.<br />Example usage: `npm run changelog 1.24.0...1.25.0` |
+- **Copy link** saves the current table, card, ship or comparison. A [filtered table](https://sogemoge.github.io/xwing-data2-legacy/#tab=galacticempire&q=vynder&format=standard&history=1) follows the published catalog. A comparison link keeps its two versions.
+- **Export CSV** downloads the filtered rows in their current sort order. Enable **Show History** first to include the `YYYY-MM` columns.
+- On a phone, use **View** for display, sharing and export controls. Tap a ship or slot icon to see its name. Swipe the table horizontally to reach the remaining columns.
 
-## Creating a pull request
+## Local preview and tests
 
-Before opening a pull request, see the following checklist:
+Use Node.js 22, npm and a full Git checkout with tags. Run these commands from the repository root.
 
-1. Use sensible commit messages. Good: `add rebel fangs`. Bad: `create fang-fighter.json`
-1. Ensure there are no merge conflicts with `master` (rebase on top of `master` or merge it into your branch)
-1. Ensure tests pass: `npm test` (or `npm run validate:tests` / `yarn run validate:tests`)
-1. Use a sensible PR message, eg `add pride of mandalore rebel content`. PR messages can be the same as commit messages for single-commit PRs.
+```sh
+git fetch origin --tags
+npm ci
+npm run validate:json
+npm run build:pages
+npm run validate:tests -- --ci --runInBand
+npm run serve:pages
+```
 
-## Creating a release
+Open the URL printed by the server, or open [docs/index.html](docs/index.html) directly after building. The file preview uses local script bundles. Its **Copy link** button points to the public site, so unpublished changes remain local.
 
-Go through these steps to create a new release:
+See the [agent guide](.agents/github-pages.md) for update steps, [architecture](docs/ARCHITECTURE.md) for historical coverage and the [design system](docs/DESIGN_SYSTEM.md) for UI conventions.
 
-1. Bump the version number in `package.json` and `data/manifest.json` according to the [Versioning](#Versioning) rules listed below
-1. Push the `package.json` and `data/manifest.json` changes to GitHub and/or merge them to the `master` branch
-1. [Create a new release](https://github.com/guidokessels/xwing-data2/releases/new) on GitHub and use the following:
-   - `Tag version`: The tag you just created
-   - `Target`: `master` branch
-   - `Release title`: The version number
-   - `Describe this release`: The output of the `yarn run changelog PREVIOUS_VERSION...HEAD` command (replace `PREVIOUS_VERSION` with the [latest available tag](https://github.com/guidokessels/xwing-data2/tags))
-1. All done! :tada:
+## Working with the data
 
-## Versioning
+Start with [data/manifest.json](data/manifest.json). It lists the files for each faction and upgrade type. A [ship file](data/pilots/rebel-alliance/t-65-x-wing.json) contains its pilot array. An [upgrade file](data/upgrades/talent.json) contains an array of upgrades. Register new files in the manifest.
 
-This project uses [SemVer](http://semver.org/). Given a `MAJOR.MINOR.PATCH` version number, we will increment the:
+### XWS IDs
 
-- `MAJOR` version when existing content is changed in such a way that it can break consumers of the data
-- `MINOR` version when new content is added in a backwards-compatible manner, or existing content is changed in a backwards-compatible manner
-- `PATCH` version when fixing mistakes in existing content
+The [X-Wing Squadron Specification](https://github.com/elistevens/xws-spec/) uses the `xws` field. IDs must be unique within each entity type. For example, `pilot:hansolo` and `upgrade:hansolo` are different records. Keep existing IDs stable.
 
-## History
+For a new ID, start with the printed English name. Lowercase it, transliterate accented characters to ASCII and remove non-alphanumeric characters. Resolve collisions with the following suffixes as needed.
 
-See the [Releases tab](https://github.com/guidokessels/xwing-data2/releases) in Github.
+| Entity | Suffix order |
+| --- | --- |
+| Pilot | `pilotname-shipname-factionname-productsku` |
+| Upgrade | `upgradename-slotname-productsku` |
+| Condition | `conditionname-productsku` |
+
+### Other scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run format` | Format JSON under `data/` with Prettier. Review the resulting diff. |
+| `npm test` | Run the Jest suite against the current files. Rebuild Pages first after data changes. |
+| `npm run validate:tests:watch` | Rerun tests while editing. |
+| `npm run changelog -- 3.10.0...3.11.0` | List commits between two versions. Replace the example tags with your range. |
+
+The equivalent `yarn run` commands are also available.
+
+## Contributing and releasing
+
+1. Work on a separate branch. Edit the source JSON or site code, rebuild the reference and run the checks above. For a new balance cycle, also update the [points calendar](scripts/points-calendar.js) and add a [change report](changelog/).
+2. Open a pull request against `master`. Describe the affected cards, formats and site behavior. Include the checks you ran and resolve any conflicts before merging through the PR.
+3. For a release, include the same version in [package.json](package.json) and [data/manifest.json](data/manifest.json) in the reviewed changes. After merge, [publish a GitHub Release](https://github.com/SogeMoge/xwing-data2-legacy/releases/new) for the intended `master` commit. Use a numeric tag such as `3.12.0` without a `v` prefix. Include the PR and applicable change report in the release notes.
+4. Check the [Pages deployment](https://github.com/SogeMoge/xwing-data2-legacy/actions/workflows/deploy-pages.yml) and the version badge on the live site.
+
+**Only publishing a stable GitHub Release updates the site.** Pushes and pull requests run checks. Merging into `master`, pushing a tag alone, saving a draft or publishing a prerelease leaves the public site unchanged.
+
+### Versioning
+
+Follow [SemVer](https://semver.org/). Increment **major** for breaking changes, **minor** for balance updates or backward-compatible additions and **patch** for corrections to existing content.
 
 ## License
 
-[MIT](http://guidokessels.mit-license.org/)
+[MIT](LICENSE)
 
 ---
 

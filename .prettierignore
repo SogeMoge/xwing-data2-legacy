@@ -1,0 +1,9 @@
+# Generated data and binary font assets
+docs/data.json
+docs/data.js
+docs/fonts/
+data/fonts/
+data/retrospective/
+docs/details.*
+docs/history.*
+docs/releases-archive.*
