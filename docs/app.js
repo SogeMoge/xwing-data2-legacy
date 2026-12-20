@@ -480,7 +480,11 @@
       await restoreRoute();
     } catch (err) {
       console.error('Failed to load dataset:', err);
-      tableBody.innerHTML = `<tr><td colspan="10" class="empty-state">Failed to load data.json: ${err.message}. (If opening via file://, ensure data.js exists or use a local server like 'npm run serve:pages')</td></tr>`;
+      tableBody.replaceChildren();
+      const cell = tableBody.insertRow().insertCell();
+      cell.colSpan = 10;
+      cell.className = 'empty-state';
+      cell.textContent = `Failed to load data.json: ${err.message}. (If opening via file://, ensure data.js exists or use a local server like 'npm run serve:pages')`;
     }
   }
 
