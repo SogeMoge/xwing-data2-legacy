@@ -4,8 +4,11 @@
   const tabs = new Map();
   let showHistory = false;
   let historyLoaded = false;
-  let historyLoading = false;
-  let historyMap = {};
+  let fallbackMonths = {};
+  let detail = null;
+  let comparison;
+  let restoring = false;
+  let navigation = 0;
   let showHeaders = localStorage.getItem('xwing_show_headers') === 'true'; // false by default
   let sortField = 'type';
   let sortAsc = true;
@@ -235,78 +238,84 @@
     });
   }
 
-  function attachHistoryToItems() {
-    if (!appData) return;
-    (appData.pilots || []).forEach(p => {
-      p.history = historyMap[p.key] || p.history || {};
-    });
-    (appData.upgrades || []).forEach(u => {
-      u.history = historyMap[u.key] || u.history || {};
-    });
+  async function ensureHistoryLoaded() {
+    if (historyLoaded) return;
+    const bundle = await XWingBundles.history();
+    fallbackMonths = bundle.fallbackMonths || {};
+    for (const card of [...appData.pilots, ...appData.upgrades]) {
+      card.history = bundle.history[card.key] || {};
+    }
+    historyLoaded = true;
   }
 
-  async function ensureHistoryLoaded() {
-    if (historyLoaded) return historyMap;
-    if (historyLoading) {
-      while (historyLoading) {
-        await new Promise(r => setTimeout(r, 50));
-      }
-      return historyMap;
+  function updateRoute(push = false) {
+    if (restoring || !comparison) return;
+    const hash = XWingRoutes.buildRoute({
+      ...readFilters(), search: searchInput.value, tab: currentTab,
+      sort: sortField, ascending: sortAsc, history: showHistory, headers: showHeaders,
+      ...detail, ...comparison.state()
+    });
+    if (hash !== location.hash) {
+      window.history[push ? 'pushState' : 'replaceState'](null, '', hash);
     }
+  }
 
-    historyLoading = true;
+  async function restoreRoute() {
+    const id = ++navigation;
+    restoring = true;
+    const route = XWingRoutes.parseRoute(location.hash, appData);
+    detail = null;
+    modalBackdrop.classList.remove('open');
+    if (!route.from) comparison.close();
+    selectTab(route.tab);
+    searchInput.value = route.search;
+    formatSelect.value = route.format;
+    changeSelect.value = route.change;
+    for (const option of typeOptions.querySelectorAll('input')) {
+      option.checked = route.types.includes(option.value);
+    }
+    sortField = route.sort;
+    sortAsc = route.ascending;
+    showHeaders = route.headers ?? (localStorage.getItem('xwing_show_headers') === 'true');
+    updateTabCounts();
+    showHistory = false;
+    if (route.history) {
+      try {
+        await ensureHistoryLoaded();
+        if (id !== navigation) return;
+        showHistory = true;
+      } catch {
+        if (id !== navigation) return;
+        alert('Could not load points history. Use Show History to retry.');
+      }
+    }
+    updateHistoryButton();
+    render();
+    if (route.card || route.ship) openDetails(route.card ? { card: route.card } : { ship: route.ship });
+    if (route.from) comparison.open(route);
+    restoring = false;
+    updateRoute();
+  }
+
+  async function copyLink(event) {
+    const button = event.currentTarget;
+    const url = new URL(location.href);
+    if (url.protocol === 'file:') {
+      // Share the hosted equivalent without disclosing a local filesystem path.
+      url.href = 'https://sogemoge.github.io/xwing-data2-legacy/' + url.hash;
+    }
     try {
-      if (window.XWING_HISTORY && window.XWING_HISTORY.history) {
-        historyMap = window.XWING_HISTORY.history;
-        historyLoaded = true;
-        attachHistoryToItems();
-        return historyMap;
-      }
-
-      // In local file:// mode, fetch() is blocked by browser CORS policy.
-      // Detect file protocol or null origin to load history.js directly via script tag without triggering console errors.
-      const isFileProtocol = window.location.protocol === 'file:' || (!window.location.origin || window.location.origin === 'null');
-
-      if (!isFileProtocol) {
-        try {
-          const res = await fetch('history.json');
-          if (res.ok) {
-            const data = await res.json();
-            historyMap = data.history || {};
-            historyLoaded = true;
-            attachHistoryToItems();
-            return historyMap;
-          }
-        } catch (fetchErr) {
-          console.warn('Fetch history.json failed, falling back to script injection:', fetchErr);
-        }
-      }
-
-      // Dynamic script injection for local file:// mode or fetch fallback
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'history.js';
-        script.onload = () => {
-          if (window.XWING_HISTORY && window.XWING_HISTORY.history) {
-            historyMap = window.XWING_HISTORY.history;
-            historyLoaded = true;
-            attachHistoryToItems();
-            resolve();
-          } else {
-            reject(new Error('window.XWING_HISTORY not found after history.js loaded'));
-          }
-        };
-        script.onerror = (e) => reject(new Error('Failed to load history.js: ' + e));
-        document.head.appendChild(script);
-      });
-
-      return historyMap;
-    } catch (err) {
-      console.error('Error loading retrospective history:', err);
-      throw err;
-    } finally {
-      historyLoading = false;
+      await navigator.clipboard.writeText(url.href);
+      button.textContent = 'Copied!';
+      setTimeout(() => { button.textContent = 'Copy link'; }, 1600);
+    } catch {
+      window.prompt('Copy this link', url.href);
     }
+  }
+
+  function updateHistoryButton() {
+    toggleHistoryBtn.classList.toggle('btn-toggle-active', showHistory);
+    toggleHistoryBtn.textContent = showHistory ? '📜 Hide History' : '📜 Show History';
   }
 
   function setupTheme() {
@@ -465,7 +474,10 @@
       setupHeader();
       setupTabs();
       setupFilters();
-      render();
+      comparison = setupComparison(appData, updateRoute);
+      document.querySelectorAll('.copy-link').forEach(button => button.addEventListener('click', copyLink));
+      window.addEventListener('hashchange', restoreRoute);
+      await restoreRoute();
     } catch (err) {
       console.error('Failed to load dataset:', err);
       tableBody.innerHTML = `<tr><td colspan="10" class="empty-state">Failed to load data.json: ${err.message}. (If opening via file://, ensure data.js exists or use a local server like 'npm run serve:pages')</td></tr>`;
@@ -512,6 +524,7 @@
       button.addEventListener('click', () => {
         if (currentTab === tab.id) return;
         selectTab(tab.id);
+        updateRoute(true);
         render();
       });
     }
@@ -654,9 +667,7 @@
         }
       }
       showHistory = !showHistory;
-      toggleHistoryBtn.classList.toggle('btn-toggle-active', showHistory);
-      toggleHistoryBtn.innerHTML = showHistory ? '<span>📜 Hide History</span>' : '<span>📜 Show History</span>';
-      
+      updateHistoryButton();
       render();
     });
 
@@ -668,6 +679,7 @@
         } catch (e) { }
         updateHeadersVisibility();
         updateActiveFilterCount();
+        updateRoute();
       });
     }
 
@@ -733,6 +745,7 @@
     renderHeader();
     renderBody(items);
     updateHeadersVisibility();
+    updateRoute();
   }
 
   function renderHeader() {
@@ -744,7 +757,7 @@
         { id: 'type', label: 'Type / Chassis', compact: 'Type', sortable: true },
         { id: 'cost', label: 'Current Points', compact: 'Points', sortable: true },
         { id: 'diff', label: 'Diff', sortable: true },
-        { id: 'prevPoints', label: 'Previous Points', compact: 'Previous', sortable: false },
+        { id: 'prevPoints', label: 'Points in ' + appData.meta.balanceFrom, compact: appData.meta.balanceFrom, sortable: false },
         { id: 'paramChanges', label: 'Parameter Changes', compact: 'Changes', sortable: false },
         { id: 'commit', label: 'Commit in Repo', compact: 'Commit', sortable: false }
       ];
@@ -757,12 +770,12 @@
         { id: 'restrictions', label: 'Restrictions', sortable: false },
         { id: 'keywords', label: 'Keywords', sortable: false },
         { id: 'commit', label: 'Commit', sortable: false },
-        { id: 'cost', label: appData.historyCycles[0], sortable: true },
+        { id: 'cost', label: 'Points', sortable: true },
         { id: 'diff', label: 'Diff', sortable: true }
       ];
     }
     for (const cycle of historyColumns()) {
-      cols.push({ id: `hist_${cycle}`, label: cycle, sortable: false, isHistory: true });
+      cols.push({ id: `hist_${cycle.label}`, label: cycle.label, sortable: false, isHistory: true });
     }
 
     tableHead.innerHTML = `<tr>${cols.map(c => `
@@ -786,14 +799,15 @@
   }
 
   function historyColumns() {
-    // The first cycle is already displayed in the current points column.
-    return showHistory ? appData.historyCycles.slice(1) : [];
+    return showHistory ? appData.cycles : [];
   }
 
   function renderHistoryCells(item) {
     return historyColumns().map(cycle => {
-      const value = item.history?.[cycle] ?? '-';
-      return `<td class="td-history"><span class="points-hist">${value}</span></td>`;
+      const value = item.history?.[cycle.label];
+      if (value == null) return '<td class="td-history"></td>';
+      const source = XWingCatalog.priceSource(cycle, fallbackMonths[item.key]);
+      return `<td class="td-history"><time class="points-hist" datetime="${cycle.month}" title="${source}">${escapeHtml(value)}</time></td>`;
     }).join('');
   }
 
@@ -1055,7 +1069,7 @@
           return;
         }
         const key = tr.dataset.key;
-        openDrawer(key);
+        openDetails({ card: key });
       });
     });
 
@@ -1063,7 +1077,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const shipXws = btn.dataset.ship;
-        openShipDrawer(shipXws);
+        openDetails({ ship: shipXws });
       });
     });
 
@@ -1071,7 +1085,7 @@
       tr.addEventListener('click', (e) => {
         if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
         const shipXws = tr.dataset.shipXws;
-        if (shipXws) openShipDrawer(shipXws);
+        if (shipXws) openDetails({ ship: shipXws });
       });
     });
   }
@@ -1121,7 +1135,7 @@
   }
 
   function renderPointsCell(item) {
-    const variable = item.cost?.variable || item.standardLoadoutOnly;
+    const variable = item.cost?.variable;
     return `<td class="col-cost"><span class="points-curr ${variable ? 'points-variable' : ''}">${item.pointsFormatted}</span></td>`;
   }
 
@@ -1276,7 +1290,8 @@
         <table class="maneuver-dial-table">
           <thead>
             <tr style="color: var(--text-dim); font-size: 0.72rem;">
-              <th>Speed</th><th>Special</th><th>Turn</th><th>Bank</th><th>Straight</th><th>Bank</th><th>Turn</th><th>Special</th>
+              <th title="Speed">Spd</th><th title="Special left">Sp</th><th>Turn</th><th>Bank</th>
+              <th title="Straight">Str</th><th>Bank</th><th>Turn</th><th title="Koiogran Turn">K</th><th title="Special right">Sp</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1341,11 +1356,34 @@
     `;
   }
 
-  function openShipDrawer(shipXws) {
-    if (!appData || !appData.ships) return;
-    const ship = appData.ships[shipXws];
-    if (!ship) return;
+  async function openDetails(target) {
+    detail = target;
+    updateRoute(true);
+    const content = document.getElementById('drawerContent');
+    const card = target.card && [...appData.pilots, ...appData.upgrades].find(item => item.key === target.card);
+    document.getElementById('drawerTitle').textContent = card ? card.name : appData.ships[target.ship].name;
+    content.textContent = 'Loading details…';
+    content.scrollTop = 0;
+    modalBackdrop.classList.add('open');
 
+    const [details, history] = await Promise.allSettled([
+      XWingBundles.details(), card ? ensureHistoryLoaded() : null
+    ]);
+    if (detail !== target) return;
+    const bundle = details.value || { cards: {}, ships: {} };
+    const xws = target.ship || card.shipXws;
+    const ship = xws && { ...appData.ships[xws], ...bundle.ships[xws] };
+    if (card) renderCardDrawer({ ...card, ...bundle.cards[card.key] }, ship);
+    else renderShipDrawer(ship);
+    if (details.status === 'rejected' || history.status === 'rejected') {
+      const warning = document.createElement('p');
+      warning.textContent = 'Some details could not load. Reopen this card to retry.';
+      content.prepend(warning);
+    }
+  }
+
+  function renderShipDrawer(ship) {
+    const shipXws = ship.xws;
     const drawerTitle = document.getElementById('drawerTitle');
     const drawerContent = document.getElementById('drawerContent');
 
@@ -1398,27 +1436,21 @@
     drawerContent.querySelectorAll('[data-pilot-key]').forEach(el => {
       el.addEventListener('click', () => {
         const key = el.dataset.pilotKey;
-        openDrawer(key);
+        openDetails({ card: key });
       });
     });
 
-    modalBackdrop.classList.add('open');
   }
 
-  function renderPointsTrendGraph(currentHist, currentCost) {
-    if (!currentHist && !currentCost) return '';
+  function renderPointsTrendGraph(currentHist) {
+    if (!Object.keys(currentHist).length) return '';
 
     // Collect all cycles in chronological order (oldest to newest)
-    const cyclesList = (appData && appData.historyCycles && appData.historyCycles.length > 0)
-      ? appData.historyCycles.slice().reverse()
-      : ["Sep 21", "Apr 22", "May 22", "Sep 22", "Oct 22", "Dec 22", "Mar 23", "Sep 23", "Mar 24", "Sep 24", "Mar 25", "Dec 25", "Mar 26", "Sep 26"];
+    const cyclesList = appData.historyCycles.slice().reverse();
 
     const dataPoints = [];
     cyclesList.forEach(cycle => {
-      let rawVal = currentHist ? currentHist[cycle] : undefined;
-      if (cycle === appData.historyCycles[0] && (rawVal === undefined || rawVal === null || rawVal === '')) {
-        rawVal = currentCost;
-      }
+      const rawVal = currentHist?.[cycle];
       if (rawVal !== undefined && rawVal !== null && rawVal !== '' && rawVal !== '-') {
         const strVal = String(rawVal).trim();
         if (/^-?\d+(\.\d+)?$/.test(strVal)) {
@@ -1448,7 +1480,7 @@
         <div class="timeline-graph-single">
           <div class="timeline-trend-badge trend-stable">
             <span class="trend-icon">★</span>
-            <span class="trend-label">Introduced in ${p.cycle}: <strong>${p.val} pts</strong> (Current)</span>
+            <span class="trend-label">${p.cycle} · <strong>${p.val} pts</strong></span>
           </div>
         </div>
       `;
@@ -1460,7 +1492,9 @@
 
     let trendClass = 'trend-stable';
     let trendIcon = '➡️';
-    let trendText = `Stable across ${dataPoints.length} cycles (${lastPt.val} pts)`;
+    let trendText = dataPoints.every(point => point.val === firstPt.val)
+      ? `Stable across ${dataPoints.length} cycles (${lastPt.val} pts)`
+      : `No net change since ${firstPt.cycle} (${lastPt.val} pts)`;
 
     if (delta < 0) {
       trendClass = 'trend-buff';
@@ -1514,7 +1548,7 @@
     function formatCycleLabel(cycle) {
       const parts = cycle.split(' ');
       if (parts.length === 2) {
-        return `${parts[0].slice(0, 1)}'${parts[1].slice(2)}`;
+        return `${parts[0].slice(0, 1)}'${parts[1].slice(-2)}`;
       }
       return cycle;
     }
@@ -1574,81 +1608,36 @@
   }
 
   function renderCardHistory(item) {
-    if (item.standardLoadoutOnly && item.cost == null) {
-      return '<div class="detail-section">Included in a Standard Loadout. This upgrade has no separate points cost.</div>';
-    }
-
-    let historyRowsHtml = '';
-    const currentHist = (item.history && Object.keys(item.history).length > 0) ? item.history : (historyMap[item.key] || {});
-    if (Object.keys(currentHist).length > 0) {
-      historyRowsHtml = Object.entries(currentHist).map(([cycle, pts]) => {
-        return `<tr>
-          <td><strong>${cycle}</strong></td>
-          <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
-        </tr>`;
-      }).join('');
-    } else if (!historyLoaded) {
-      historyRowsHtml = `<tr><td colspan="2" id="drawerHistPlaceholder" style="text-align: center; color: var(--text-dim); padding: 0.75rem;">
-        <span>⏳ Loading retrospective history...</span>
-      </td></tr>`;
-      ensureHistoryLoaded().then(() => {
-        const updatedHist = historyMap[item.key] || {};
-        const graphContainer = document.getElementById('drawerHistGraphContainer');
-        if (graphContainer) {
-          graphContainer.innerHTML = renderPointsTrendGraph(updatedHist, item.pointsFormatted);
-        }
-        const placeholder = document.getElementById('drawerHistPlaceholder');
-        if (placeholder && placeholder.parentElement) {
-          const tbody = placeholder.parentElement.parentElement;
-          if (tbody) {
-            if (Object.keys(updatedHist).length > 0) {
-              tbody.innerHTML = Object.entries(updatedHist).map(([cycle, pts]) => {
-                return `<tr>
-                  <td><strong>${cycle}</strong></td>
-                  <td style="font-family: var(--font-mono); font-weight: 600;">${pts}</td>
-                </tr>`;
-              }).join('');
-            } else {
-              tbody.innerHTML = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
-            }
-          }
-        }
-      }).catch(() => {
-        const placeholder = document.getElementById('drawerHistPlaceholder');
-        if (placeholder && placeholder.parentElement) {
-          placeholder.parentElement.innerHTML = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
-        }
-      });
-    } else {
-      historyRowsHtml = `<tr><td>Current (${appData.historyCycles[0]})</td><td>${item.pointsFormatted}</td></tr>`;
-    }
+    const currentHist = item.history || {};
+    const timeline = XWingCatalog.priceTimeline(appData.cycles, currentHist, fallbackMonths[item.key]);
+    const historyRowsHtml = timeline.map(({ label, month, price, diff, source }) => {
+      const badge = diff ? renderDiffBadge(diff, true, false) : '';
+      return `<tr>
+        <td><time datetime="${month}">${label}</time></td>
+        <td>${escapeHtml(price)} ${badge}</td>
+        <td>${source}</td>
+      </tr>`;
+    }).join('') || `<tr><td>Current</td><td>${item.pointsFormatted}</td><td>${appData.meta.version}</td></tr>`;
 
     return `
       <div class="detail-section">
         <div class="detail-section-title">Retrospective Points Timeline</div>
         <div id="drawerHistGraphContainer">
-          ${renderPointsTrendGraph(currentHist, item.pointsFormatted)}
+          ${renderPointsTrendGraph(currentHist)}
         </div>
         <table class="history-table">
-          <thead><tr><th>Update Cycle</th><th>Points</th></tr></thead>
+          <thead><tr><th>Cycle</th><th>Points</th><th>Source</th></tr></thead>
           <tbody>${historyRowsHtml}</tbody>
         </table>
       </div>
     `;
   }
 
-  function openDrawer(key) {
-    if (!appData) return;
-    const item = appData.pilots.find(p => p.key === key)
-      || appData.upgrades.find(u => u.key === key);
-
-    if (!item) return;
-
+  function renderCardDrawer(item, ship) {
     const drawerTitle = document.getElementById('drawerTitle');
     const drawerContent = document.getElementById('drawerContent');
 
     const isPilot = isPilotCard(item);
-    const ship = isPilot && appData.ships ? appData.ships[item.shipXws] : null;
 
     let titleGlyph = '';
     if (isPilot && item.shipFontGlyph) {
@@ -1657,10 +1646,9 @@
       titleGlyph = `<span class="slot-glyph" style="font-size: 1.3rem; width: 28px; height: 28px; margin-right: 0.5rem; color: var(--accent-gold);">${item.slotFontGlyph}</span>`;
     }
 
-    drawerTitle.innerHTML = `${titleGlyph} ${item.name}`;
+    drawerTitle.innerHTML = `${titleGlyph} ${escapeHtml(item.name)}`;
 
-    const imageUrl = item.image || item.artwork || '';
-    const imgHtml = imageUrl ? `<img class="card-image-preview" src="${imageUrl}" alt="${item.name}" loading="lazy" />` : '';
+    const imgHtml = item.image ? `<img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />` : '';
 
     const statsActionsHtml = ship ? renderShipStatsAndActions(ship) : '';
     const dialHtml = ship ? renderManeuverDial(ship.dial) : '';
@@ -1691,6 +1679,7 @@
             ${cardChanges.map(c => `
               <div style="font-size: 0.85rem; padding: 0.5rem; background: rgba(255,255,255,0.04); border-radius: 4px; border-left: 3px solid #38bdf8;">
                 <div><strong>${escapeHtml(c.summary)}</strong></div>
+                ${c.label && c.type !== 'cost' ? `<div>${escapeHtml(c.oldFormatted)} → ${escapeHtml(c.newFormatted)}</div>` : ''}
                 ${c.commit ? `<div style="margin-top: 0.35rem;">Commit: <a class="commit-chip" href="${c.commit.url}" target="_blank">#${c.commit.sha} - ${escapeHtml(c.commit.message)}</a></div>` : ''}
               </div>
             `).join('')}
@@ -1726,11 +1715,13 @@
       ${historySectionHtml}
     `;
 
-    modalBackdrop.classList.add('open');
   }
 
   function closeModal() {
+    if (!detail) return;
+    detail = null;
     modalBackdrop.classList.remove('open');
+    updateRoute();
   }
 
   async function exportCSV() {
@@ -1754,7 +1745,7 @@
     }
 
     const headers = ['Format', 'Type', 'Name', 'UpgradeBar', 'Restrictions', 'Keywords',
-      appData.historyCycles[0].replace(' ', ''), 'ChangeVsPrevious', ...historyColumns()];
+      'CurrentPoints', 'ChangeVs' + appData.meta.balanceFrom, ...historyColumns().map(c => c.month)];
 
     const rows = items.map(item => {
       const isPilot = isPilotCard(item);
@@ -1777,7 +1768,7 @@
       ];
 
       for (const cycle of historyColumns()) {
-        const value = String(item.history?.[cycle] ?? '');
+        const value = String(item.history?.[cycle.label] ?? '');
         r.push(`"${value.replace(/"/g, '""')}"`);
       }
 

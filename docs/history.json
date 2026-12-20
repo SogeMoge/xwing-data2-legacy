@@ -2,7 +2,7 @@
   "meta": {
     "title": "X-Wing 2.0 Legacy Retrospective Points History",
     "version": "3.12.0",
-    "generatedAt": "2026-12-20T09:34:32.735Z",
+    "generatedAt": "2026-12-20T15:58:28.117Z",
     "cycles": [
       "Sep 26",
       "Mar 26",
@@ -20,6 +20,598 @@
       "Sep 21"
     ],
     "totalCards": 1229
+  },
+  "fallbackMonths": {
+    "pilot:adonfox-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:adonfox-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:ginamoonsong-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:ginamoonsong-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:braylenstramm-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:braylenstramm-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:dextiree-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:dutchvander-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:holokand-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:popskrail-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:bodicavenj": [
+      "2022-12"
+    ],
+    "pilot:dirkullodin": [
+      "2022-12"
+    ],
+    "pilot:clanwrenvolunteer": [
+      "2022-12"
+    ],
+    "pilot:ezrabridger-gauntletfighter": [
+      "2022-12"
+    ],
+    "pilot:mandalorianresistancepilot": [
+      "2022-12"
+    ],
+    "pilot:hansolo-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:landocalrissian-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:landocalrissian-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:keovenzee": [
+      "2022-12"
+    ],
+    "pilot:tychocelchu": [
+      "2022-12"
+    ],
+    "pilot:arvelcrynyd-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:tychocelchu-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:tychocelchu-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:gemmersojan-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:gemmersojan-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:biggsdarklighter-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:garvendreis-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:jekporkins-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:lukeskywalker-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:corranhorn-t65xwing": [
+      "2022-12"
+    ],
+    "pilot:wesjanson": [
+      "2022-12"
+    ],
+    "pilot:yendor-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:yendor-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:kendyidele-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:kendyidele-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:dashrendar-swz103-sl-rebelalliance": [
+      "2024-03",
+      "2023-09"
+    ],
+    "pilot:leebo-swz103-sl-rebelalliance": [
+      "2024-03",
+      "2023-09"
+    ],
+    "pilot:mandalorianroyalguard": [
+      "2022-12"
+    ],
+    "pilot:torphun": [
+      "2022-12"
+    ],
+    "pilot:hondoohnaka": [
+      "2022-12"
+    ],
+    "pilot:shadowcollectiveoperator": [
+      "2022-12"
+    ],
+    "pilot:lapin": [
+      "2022-12"
+    ],
+    "pilot:durge": [
+      "2022-12"
+    ],
+    "pilot:viktorhel-rogueclassstarfighter": [
+      "2022-12"
+    ],
+    "pilot:nomlumb-rogueclassstarfighter": [
+      "2022-12"
+    ],
+    "pilot:outerrimhunter": [
+      "2022-12"
+    ],
+    "pilot:q90": [
+      "2022-12",
+      "2021-09"
+    ],
+    "pilot:guildbountyhunter": [
+      "2022-12",
+      "2021-09"
+    ],
+    "pilot:outerrimenforcer": [
+      "2022-12",
+      "2021-09"
+    ],
+    "pilot:doctoraphra": [
+      "2022-12"
+    ],
+    "pilot:imperialsupercommando": [
+      "2022-12"
+    ],
+    "pilot:darthvader-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:junoeclipse": [
+      "2022-12"
+    ],
+    "pilot:idenversio-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:sigma4-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:sigma5-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:sigma6-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:sigma7-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:secondsister": [
+      "2022-12"
+    ],
+    "pilot:sapphire2-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:sapphire2-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:soontirfel-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:soontirfel-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:mausmonare-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:mausmonare-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:captainyorr-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:captainyorr-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:coloneljendon-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:coloneljendon-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:isbjingoist": [
+      "2022-12",
+      "2021-09"
+    ],
+    "pilot:moffgideon": [
+      "2022-12",
+      "2021-09"
+    ],
+    "pilot:backstabber-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:darkcurse-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:maulermithel-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:wampa-battleofyavin-lsl": [
+      "2022-12"
+    ],
+    "pilot:magnatolvan": [
+      "2022-12"
+    ],
+    "pilot:yricaquell": [
+      "2022-12"
+    ],
+    "pilot:lieutenanthebsly-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:lieutenanthebsly-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:scythe6-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:scythe6-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:majormianda-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:majormianda-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:whisper-pnp-lsl": [
+      "2025-12"
+    ],
+    "pilot:scimitar1-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:scimitar1-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:scimitar3-battleoverendor": [
+      "2024-03"
+    ],
+    "pilot:scimitar3-battleoverendor-lsl": [
+      "2024-03"
+    ],
+    "pilot:flightleaderubbel": [
+      "2022-12"
+    ],
+    "pilot:poedameron-scavengedyt1300": [
+      "2022-12"
+    ],
+    "pilot:landocalrissian-scavengedyt1300": [
+      "2022-12"
+    ],
+    "pilot:venisadoza": [
+      "2022-12"
+    ],
+    "pilot:zayversio": [
+      "2022-12"
+    ],
+    "pilot:takajamoreesa": [
+      "2022-12"
+    ],
+    "pilot:lieutenantgalek": [
+      "2022-12"
+    ],
+    "pilot:lingaava": [
+      "2022-12"
+    ],
+    "pilot:agenttierny": [
+      "2022-12"
+    ],
+    "pilot:juljerjerrod": [
+      "2022-12"
+    ],
+    "pilot:dfs081-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:dfs311-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:haorchallprototype-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:theironassembler": [
+      "2022-12"
+    ],
+    "pilot:kelrodoaiholdout": [
+      "2022-12"
+    ],
+    "pilot:countdooku-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:dbs32c-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:dbs404-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:baktoidprototype-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:dis347-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:dist81-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:phlacarphoccprototype-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:volandas": [
+      "2022-12"
+    ],
+    "pilot:aurrasing": [
+      "2022-12"
+    ],
+    "pilot:durge-separatistalliance": [
+      "2022-12"
+    ],
+    "pilot:cadbane-separatistalliance": [
+      "2022-12"
+    ],
+    "pilot:ig101": [
+      "2022-12"
+    ],
+    "pilot:magnaguardexecutioner": [
+      "2022-12"
+    ],
+    "pilot:magnaguardprotector": [
+      "2022-12"
+    ],
+    "pilot:ig102": [
+      "2022-12"
+    ],
+    "pilot:ig111": [
+      "2022-12"
+    ],
+    "pilot:deathwatchwarrior": [
+      "2022-12"
+    ],
+    "pilot:oddball-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:wolffe-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:jag-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:adigallia": [
+      "2022-12"
+    ],
+    "pilot:kickback-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:axe-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:slammer": [
+      "2022-12"
+    ],
+    "pilot:gavynsykes": [
+      "2022-12"
+    ],
+    "pilot:anakinskywalker-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:obiwankenobi-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:shaakti-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:niteowlliberator": [
+      "2022-12"
+    ],
+    "pilot:sicko": [
+      "2022-12"
+    ],
+    "pilot:klick-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:contrail-siegeofcoruscant-lsl": [
+      "2022-12"
+    ],
+    "pilot:transgalmegcontrollink": [
+      "2022-12"
+    ],
+    "pilot:killer": [
+      "2022-12"
+    ],
+    "pilot:drift": [
+      "2022-12"
+    ],
+    "pilot:boost": [
+      "2022-12"
+    ],
+    "pilot:stub": [
+      "2022-12"
+    ],
+    "pilot:knack": [
+      "2022-12"
+    ],
+    "pilot:hawk-clonez95headhunter": [
+      "2022-12"
+    ],
+    "pilot:7thskycorpspilot": [
+      "2022-12"
+    ],
+    "pilot:reapersquadronscout": [
+      "2022-12"
+    ],
+    "pilot:slider": [
+      "2022-12"
+    ],
+    "pilot:warthog-clonez95headhunter": [
+      "2022-12"
+    ],
+    "upgrade:protoncannons": [
+      "2022-12"
+    ],
+    "upgrade:initforthemoney": [
+      "2022-12"
+    ],
+    "upgrade:combatboardingtube": [
+      "2022-12"
+    ],
+    "upgrade:swivelwing": [
+      "2022-12"
+    ],
+    "upgrade:tiedefenderelite": [
+      "2023-09"
+    ],
+    "upgrade:themandalorian": [
+      "2022-12"
+    ],
+    "upgrade:thechild": [
+      "2022-12"
+    ],
+    "upgrade:ig11": [
+      "2022-12"
+    ],
+    "upgrade:greefkarga": [
+      "2022-12"
+    ],
+    "upgrade:kuiil": [
+      "2022-12"
+    ],
+    "upgrade:pelimotto": [
+      "2022-12"
+    ],
+    "upgrade:primeministeralmec": [
+      "2022-12"
+    ],
+    "upgrade:rookkast": [
+      "2022-12"
+    ],
+    "upgrade:obiwankenobi": [
+      "2022-12"
+    ],
+    "upgrade:bokatankryze": [
+      "2022-12"
+    ],
+    "upgrade:korkiekryze": [
+      "2022-12"
+    ],
+    "upgrade:satinekryze": [
+      "2022-12"
+    ],
+    "upgrade:talmerrik": [
+      "2022-12"
+    ],
+    "upgrade:savageopress": [
+      "2022-12"
+    ],
+    "upgrade:fennrau": [
+      "2022-12"
+    ],
+    "upgrade:garsaxon": [
+      "2022-12"
+    ],
+    "upgrade:previzsla": [
+      "2022-12",
+      "2021-09"
+    ],
+    "upgrade:tristanwren": [
+      "2022-12"
+    ],
+    "upgrade:ursawren": [
+      "2022-12"
+    ],
+    "upgrade:captainhark": [
+      "2022-12"
+    ],
+    "upgrade:clanwrencommandos": [
+      "2022-12"
+    ],
+    "upgrade:imperialsupercommandos": [
+      "2022-12"
+    ],
+    "upgrade:mandaloriansupercommandos": [
+      "2022-12"
+    ],
+    "upgrade:niteowlcommandos": [
+      "2022-12"
+    ],
+    "upgrade:deathwatchcommandos": [
+      "2022-12"
+    ],
+    "upgrade:blazerbomb": [
+      "2022-12"
+    ],
+    "upgrade:tibersaxon": [
+      "2022-12"
+    ],
+    "upgrade:migsmayfeld": [
+      "2022-12"
+    ],
+    "upgrade:syliure31hyperdrive": [
+      "2022-12"
+    ],
+    "upgrade:trackingfob": [
+      "2022-12"
+    ],
+    "upgrade:hotshottailblaster": [
+      "2022-12"
+    ],
+    "upgrade:mandalorianoptics": [
+      "2022-12"
+    ],
+    "upgrade:dropseatbay": [
+      "2022-12"
+    ],
+    "upgrade:beskarreinforcedplating": [
+      "2022-12"
+    ],
+    "upgrade:burnoutthrusters": [
+      "2022-12"
+    ],
+    "upgrade:clantraining": [
+      "2022-12"
+    ],
+    "upgrade:notorious": [
+      "2022-12"
+    ],
+    "upgrade:enduring": [
+      "2022-12"
+    ],
+    "upgrade:nightbrother": [
+      "2022-12"
+    ],
+    "upgrade:gauntlet": [
+      "2022-12"
+    ],
+    "upgrade:razorcrest": [
+      "2022-12"
+    ],
+    "upgrade:xanadublood": [
+      "2022-12"
+    ],
+    "upgrade:homingtorpedoes": [
+      "2022-12"
+    ]
   },
   "history": {
     "pilot:bladesquadronveteran": {
@@ -679,8 +1271,7 @@
       "Dec 22": "56",
       "Oct 22": "55",
       "Sep 22": "55",
-      "Apr 22": "55",
-      "Sep 21": "-"
+      "Apr 22": "55"
     },
     "pilot:dirkullodin": {
       "Sep 26": "46",
@@ -694,8 +1285,7 @@
       "Dec 22": "46",
       "Oct 22": "51",
       "Sep 22": "51",
-      "Apr 22": "51",
-      "Sep 21": "-"
+      "Apr 22": "51"
     },
     "pilot:clanwrenvolunteer": {
       "Sep 26": "44",
@@ -709,8 +1299,7 @@
       "Dec 22": "44",
       "Oct 22": "49",
       "Sep 22": "49",
-      "Apr 22": "49",
-      "Sep 21": "-"
+      "Apr 22": "49"
     },
     "pilot:chopper-gauntletfighter": {
       "Sep 26": "53",
@@ -734,8 +1323,7 @@
       "Dec 22": "65",
       "Oct 22": "68",
       "Sep 22": "68",
-      "Apr 22": "68",
-      "Sep 21": "-"
+      "Apr 22": "68"
     },
     "pilot:mandalorianresistancepilot": {
       "Sep 26": "54",
@@ -749,8 +1337,7 @@
       "Dec 22": "53",
       "Oct 22": "56",
       "Sep 22": "56",
-      "Apr 22": "56",
-      "Sep 21": "-"
+      "Apr 22": "56"
     },
     "pilot:echobaseevacuees": {
       "Sep 26": "62",
@@ -2393,8 +2980,7 @@
       "Mar 23": "48",
       "Dec 22": "51",
       "Sep 22": "50",
-      "Apr 22": "50",
-      "Sep 21": "-"
+      "Apr 22": "50"
     },
     "pilot:torphun": {
       "Sep 26": "47",
@@ -2563,8 +3149,7 @@
       "Mar 23": "52",
       "Dec 22": "52",
       "Sep 22": "57",
-      "Apr 22": "57",
-      "Sep 21": "-"
+      "Apr 22": "57"
     },
     "pilot:dacebonearm": {
       "Sep 26": "29",
@@ -3694,8 +4279,7 @@
       "Mar 23": "51",
       "Dec 22": "51",
       "Sep 22": "58",
-      "Apr 22": "58",
-      "Sep 21": "-"
+      "Apr 22": "58"
     },
     "pilot:outerrimgarrison": {
       "Sep 26": "66",
@@ -8852,8 +9436,7 @@
       "Mar 23": "52",
       "Dec 22": "52",
       "Sep 22": "56",
-      "Apr 22": "56",
-      "Sep 21": "-"
+      "Apr 22": "56"
     },
     "pilot:hawk": {
       "Sep 26": "48",

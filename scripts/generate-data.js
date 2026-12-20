@@ -1,7 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { analyzeRelease, formatCostVal } = require('./analyze-release');
+const { buildArchive } = require('./analyze-release');
+const { compare, formatCostVal } = require('../docs/releases');
+const { isLoadoutOnly } = require('../docs/catalog');
+const { getReleasePlan, createPointsReader } = require('./points-calendar');
+const { git, createSnapshotReader } = require('./release-snapshots');
 
 const repoRoot = path.resolve(__dirname, '..');
 const docsDir = path.join(repoRoot, 'docs');
@@ -10,16 +14,11 @@ if (!fs.existsSync(docsDir)) {
   fs.mkdirSync(docsDir, { recursive: true });
 }
 
-function getReleaseRefs(version) {
-  // A newer tag may exist on master while this checkout still targets an older release.
-  const tags = execSync('git tag --merged HEAD --sort=-version:refname', { cwd: repoRoot })
-    .toString('utf8')
-    .split(/\r?\n/)
-    .filter(tag => /^\d+\.\d+\.\d+$/.test(tag));
-  const index = tags.indexOf(version);
-  const currTag = index < 0 ? 'HEAD' : tags[index];
-  // A push may precede publication of its tag. Compare HEAD to the previous release then.
-  return { currTag, prevTag: tags[index + 1] || currTag, tags };
+function writeBundle(name, globalName, data) {
+  const serialized = JSON.stringify(data);
+  fs.writeFileSync(path.join(docsDir, name + '.json'), JSON.stringify(data, null, 2));
+  fs.writeFileSync(path.join(docsDir, name + '.js'), 'window.' + globalName + ' = ' + serialized + ';\n');
+  console.log(name + '.js ' + (Buffer.byteLength(serialized) / 1024).toFixed(1) + ' KiB');
 }
 
 function getCurrentCommitInfo() {
@@ -70,6 +69,33 @@ const SLOT_TO_ICON_KEY = {
   'turret': 'turret'
 };
 
+function reportCoverage(dataset, archive, history, fallbackMonths, upgradeIds) {
+  const { pilots, upgrades, releaseTags, summaryChanges } = dataset;
+  const cards = [...pilots, ...upgrades];
+  const missing = cards.filter(c => c.cost == null).map(c => c.key);
+  const noHistory = cards.filter(c => !history[c.key]).map(c => c.key);
+  const unresolved = new Set(pilots.flatMap(p => p.standardLoadout || []).filter(id => !upgradeIds.has(id)));
+  const stored = Object.values(fallbackMonths).flat().length;
+  const untraced = [];
+  for (let i = 1; i < archive.tags.length; i++) {
+    const changes = compare(archive, archive.tags[i - 1], archive.tags[i]);
+    for (const card of Object.values(changes)) {
+      for (const change of card.changes) {
+        if (!change.commit) untraced.push(archive.tags[i] + '/' + card.key + '/' + change.field);
+      }
+    }
+  }
+  console.log('Release tags:', releaseTags.length, '· Prices attributed to a cycle instead of its tag or baseline:', stored);
+  for (const [label, ids] of [
+    ['Missing current prices', missing], ['Priced cards without history', noHistory],
+    ['Unresolved loadout upgrade IDs', [...unresolved]], ['Untraced release fields', untraced]
+  ]) {
+    console.log(label + ':', ids.length, ids.slice(0, 5).join(', '));
+  }
+  const recent = summaryChanges.flatMap(card => card.changes).filter(change => !change.commit);
+  if (recent.length) console.warn('Recent edits without a confirmed source:', recent.length);
+}
+
 function buildData() {
   console.log('Building dataset for GitHub Pages...');
 
@@ -77,7 +103,11 @@ function buildData() {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 
-  const { currTag, prevTag, tags } = getReleaseRefs(manifest.version);
+  const tags = git('tag', '--merged', 'HEAD').split('\n');
+  const { currTag, prevTag, pointsCycleTag, balanceFrom, releaseTags, cycles } = getReleasePlan(tags, manifest.version);
+  if (!releaseTags.includes(balanceFrom) || !releaseTags.includes(cycles.at(-1).tag)) {
+    throw new Error('Missing balance tags. Fetch the full history and tags before generating Pages.');
+  }
   const commitInfo = getCurrentCommitInfo();
 
   console.log(`Current version: ${pkg.version}, Latest tag: ${currTag}, Previous tag: ${prevTag}`);
@@ -99,25 +129,9 @@ function buildData() {
     colors = JSON.parse(fs.readFileSync(colorsPath, 'utf8'));
   }
 
-  // Analyze changes between previous release and current release
-  const recentChanges = analyzeRelease(prevTag, currTag);
-
-  let pointsCycleTag = currTag;
-  let pointsCyclePrevTag = prevTag;
-  if (currTag === '3.12.0' && tags.includes('3.11.0') && tags.includes('3.10.0')) {
-    pointsCycleTag = '3.11.0';
-    pointsCyclePrevTag = '3.10.0';
-  }
-  const mergedChangesMap = pointsCycleTag === currTag ? {} : analyzeRelease(pointsCyclePrevTag, pointsCycleTag);
-  for (const [key, latest] of Object.entries(recentChanges)) {
-    // The same card can have a points update and a later rules edit.
-    const earlier = mergedChangesMap[key]?.changes || [];
-    const fields = new Set(latest.changes.map(change => change.field));
-    mergedChangesMap[key] = {
-      ...latest,
-      changes: [...latest.changes, ...earlier.filter(change => !fields.has(change.field))]
-    };
-  }
+  const archive = buildArchive(currTag === 'HEAD' ? [...releaseTags, 'HEAD'] : releaseTags);
+  const mergedChangesMap = compare(archive, balanceFrom, currTag);
+  const details = { cards: {}, ships: {} };
 
   // Load Retrospective points history baseline
   const historyPath = path.join(repoRoot, 'data', 'retrospective', 'points_history.json');
@@ -138,14 +152,12 @@ function buildData() {
       const shipGlyph = shipsMap[fontKey] || shipsMap[shipData.xws] || '';
 
       if (!ships[shipData.xws]) {
+        details.ships[shipData.xws] = { dial: shipData.dial || [], actions: shipData.actions || [] };
         ships[shipData.xws] = {
           name: shipData.name,
           xws: shipData.xws,
           size: shipData.size,
-          dial: shipData.dial || [],
           stats: shipData.stats || [],
-          actions: shipData.actions || [],
-          icon: shipData.icon || '',
           fontGlyph: shipGlyph,
           faction
         };
@@ -168,6 +180,7 @@ function buildData() {
           }
         }
 
+        details.cards[key] = { image: p.image || p.artwork || '', shipAbility: p.shipAbility || null };
         pilots.push({
           key,
           xws: p.xws,
@@ -186,17 +199,12 @@ function buildData() {
           epic: Boolean(p.epic),
           keywords: p.keywords || [],
           ability: p.ability || p.text || '',
-          shipAbility: p.shipAbility || null,
-          image: p.image || '',
-          artwork: p.artwork || '',
           shipName: shipData.name,
           shipXws: shipData.xws,
           shipSize: shipData.size,
-          shipIcon: shipData.icon || '',
           shipFontGlyph: shipGlyph,
           faction,
-          history: {},
-          recentChanges: cardChanges ? cardChanges.changes : []
+          history: {}
         });
       });
     });
@@ -219,15 +227,19 @@ function getUpgradeFactions(upgrade) {
 
   // Load Upgrades
   const upgrades = [];
+  const upgradeIds = new Set();
   manifest.upgrades.forEach(upFile => {
     const upList = JSON.parse(fs.readFileSync(path.join(repoRoot, upFile), 'utf8'));
     const defaultType = path.basename(upFile, '.json');
 
     upList.forEach(u => {
+      // Keep every ID for pilot references, but only list separately priced upgrades.
+      upgradeIds.add(u.xws);
+      if (isLoadoutOnly(u)) return;
       const key = `upgrade:${u.xws}`;
       const cardChanges = mergedChangesMap[key];
 
-      const currentPointsStr = u.standardLoadoutOnly && u.cost == null ? 'Included' : formatCostVal(u.cost);
+      const currentPointsStr = formatCostVal(u.cost);
 
       let prevPointsStr = '-';
       let diff = null;
@@ -246,6 +258,7 @@ function getUpgradeFactions(upgrade) {
       const iconKey = SLOT_TO_ICON_KEY[normalizedSlotType] || normalizedSlotType;
       const slotGlyph = iconsMap[iconKey] || '';
 
+      details.cards[key] = { image: side.image || side.artwork || '' };
       upgrades.push({
         key,
         xws: u.xws,
@@ -266,57 +279,21 @@ function getUpgradeFactions(upgrade) {
         epic: Boolean(u.epic),
         standardLoadoutOnly: Boolean(u.standardLoadoutOnly),
         ability: side.ability || side.text || '',
-        image: side.image || '',
-        artwork: side.artwork || '',
-        history: {},
-        recentChanges: cardChanges ? cardChanges.changes : []
+        history: {}
       });
     });
   });
 
-  const standardCycleOrder = [
-    'Sep 26',
-    'Mar 26',
-    'Dec 25',
-    'Mar 25',
-    'Sep 24',
-    'Mar 24',
-    'Sep 23',
-    'Mar 23',
-    'Dec 22',
-    'Oct 22',
-    'Sep 22',
-    'May 22',
-    'Apr 22',
-    'Sep 21'
-  ];
-
-  // Collect changed cards
-  const allChangedCards = [];
-
+  const standardCycleOrder = cycles.map(c => c.label);
   const cardsByKey = new Map([...pilots, ...upgrades].map(card => [card.key, card]));
-  Object.values(mergedChangesMap).forEach(item => {
-    const cardDetail = cardsByKey.get(item.key);
-    if (!cardDetail) {
-      throw new Error(`Change for ${item.key} has no matching card in catalog ${manifest.version}`);
-    }
-
-    allChangedCards.push({
-      key: item.key,
-      name: item.name,
-      xws: item.xws,
-      kind: item.kind,
-      type: item.type,
-      shipFontGlyph: cardDetail.shipFontGlyph || '',
-      slotFontGlyph: cardDetail.slotFontGlyph || '',
-      faction: item.faction || cardDetail.faction,
-      image: item.image || cardDetail.image || '',
-      pointsFormatted: cardDetail.pointsFormatted,
-      prevPoints: cardDetail.prevPoints,
-      diff: cardDetail.diff,
-      changes: item.changes
+  // The live catalog only lists existing cards. Removed cards remain in release comparisons.
+  const allChangedCards = Object.values(mergedChangesMap)
+    .filter(change => change.after && !isLoadoutOnly(change.after))
+    .map(({ key, name, xws, kind, type, changes }) => {
+      const card = cardsByKey.get(key);
+      if (!card) throw new Error('Missing changed card ' + key + ' in ' + manifest.version);
+      return { key, name, xws, kind, type, prevPoints: card.prevPoints, diff: card.diff, changes };
     });
-  });
 
   const dataset = {
     meta: {
@@ -327,7 +304,8 @@ function getUpgradeFactions(upgrade) {
       repoUrl: 'https://github.com/SogeMoge/xwing-data2-legacy',
       latestTag: currTag,
       previousTag: prevTag,
-      pointsCycleTag
+      pointsCycleTag,
+      balanceFrom
     },
     colors,
     factions: [
@@ -386,35 +364,27 @@ function getUpgradeFactions(upgrade) {
       ships: shipsMap
     },
     historyCycles: standardCycleOrder,
+    cycles,
+    releaseTags,
     summaryChanges: allChangedCards,
     pilots,
     upgrades,
     ships
   };
 
-  const dataJsonPath = path.join(docsDir, 'data.json');
-  fs.writeFileSync(dataJsonPath, JSON.stringify(dataset, null, 2), 'utf8');
-  console.log(`Generated ${dataJsonPath} (${(fs.statSync(dataJsonPath).size / 1024).toFixed(1)} KB)`);
-
-  const dataJsPath = path.join(docsDir, 'data.js');
-  fs.writeFileSync(dataJsPath, `window.XWING_DATA = ${JSON.stringify(dataset)};\n`, 'utf8');
-  console.log(`Generated ${dataJsPath} (${(fs.statSync(dataJsPath).size / 1024).toFixed(1)} KB)`);
+  writeBundle('data', 'XWING_DATA', dataset);
+  writeBundle('details', 'XWING_DETAILS', details);
+  writeBundle('releases-archive', 'XWING_RELEASES', archive);
 
   // Build partitioned retrospective history dataset
   const historyMap = {};
-  if (pointsHistory && typeof pointsHistory === 'object') {
-    Object.entries(pointsHistory).forEach(([cardKey, cardData]) => {
-      if (cardData && cardData.pointsHistory && Object.keys(cardData.pointsHistory).length > 0) {
-        const normalizedPts = {};
-        for (const [cycle, pts] of Object.entries(cardData.pointsHistory)) {
-          let c = cycle.trim();
-          if (c === 'Sept 23') c = 'Sep 23';
-          if (c === 'Sept 22') c = 'Sep 22';
-          normalizedPts[c] = pts;
-        }
-        historyMap[cardKey] = normalizedPts;
-      }
-    });
+  const fallbackMonths = {};
+  const readPoints = createPointsReader(createSnapshotReader(), cycles);
+  for (const key of cardsByKey.keys()) {
+    const previous = pointsHistory[key]?.pointsHistory || {};
+    const { points, fallbackMonths: months } = readPoints(key, previous);
+    if (Object.keys(points).length) historyMap[key] = points;
+    if (months.length) fallbackMonths[key] = months;
   }
 
   const historyDataset = {
@@ -425,17 +395,12 @@ function getUpgradeFactions(upgrade) {
       cycles: standardCycleOrder,
       totalCards: Object.keys(historyMap).length
     },
+    fallbackMonths,
     history: historyMap
   };
 
-  const historyJsonPath = path.join(docsDir, 'history.json');
-  fs.writeFileSync(historyJsonPath, JSON.stringify(historyDataset, null, 2), 'utf8');
-  console.log(`Generated ${historyJsonPath} (${(fs.statSync(historyJsonPath).size / 1024).toFixed(1)} KB)`);
-
-  const historyJsPath = path.join(docsDir, 'history.js');
-  fs.writeFileSync(historyJsPath, `window.XWING_HISTORY = ${JSON.stringify(historyDataset)};\n`, 'utf8');
-  console.log(`Generated ${historyJsPath} (${(fs.statSync(historyJsPath).size / 1024).toFixed(1)} KB)`);
-
+  writeBundle('history', 'XWING_HISTORY', historyDataset);
+  reportCoverage(dataset, archive, historyMap, fallbackMonths, upgradeIds);
   return dataset;
 }
 

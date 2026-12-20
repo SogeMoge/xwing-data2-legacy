@@ -1180,15 +1180,19 @@ body {
 /* Maneuver Dial Matrix Table */
 .maneuver-dial-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: center;
   margin-top: 0.5rem;
 }
 
 .maneuver-dial-table td {
-  padding: 0.35rem 0.25rem;
+  padding: 0.35rem 0;
   border: 1px solid var(--border-subtle);
-  width: 12.5%;
+}
+.maneuver-dial-table .maneuver-glyph { max-width: 100%; }
+@media (max-width: 420px) {
+  .maneuver-dial-table th { font-size: 0.6rem; letter-spacing: 0; }
 }
 
 .dial-speed-cell {
@@ -1427,6 +1431,9 @@ body {
   padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--border-color);
 }
+.history-table time { font-weight: 600; white-space: nowrap; }
+.history-table .diff-badge { margin-left: 0.15rem; }
+.history-table td:last-child { color: var(--text-muted); }
 
 .history-table th {
   color: var(--text-dim);
@@ -2079,6 +2086,112 @@ body,
 *::-webkit-scrollbar-corner,
 .table-wrapper::-webkit-scrollbar-corner {
   background: #111722;
+}
+
+/* Deep links and release comparison */
+.copy-link,
+#compareBtn {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+}
+.toolbar-actions-group .copy-link { margin: 0; }
+.drawer-body .detail-section { overflow-wrap: anywhere; }
+body:has(#compareDialog[open]) { overflow: hidden; }
+#compareDialog {
+  margin: auto;
+  width: min(46rem, calc(100vw - 1rem));
+  height: min(50rem, calc(100dvh - 2rem));
+  max-width: none;
+  max-height: none;
+  padding: 1.15rem;
+  color: var(--text-main);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 16px 70px #0009;
+  color-scheme: dark;
+}
+#compareDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+#compareDialog::backdrop { background: #050912cf; }
+.compare-heading, .compare-versions, .compare-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.compare-heading h2 { font-size: 1.2rem; }
+.compare-versions { align-items: end; }
+.compare-versions label, #compareFind {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+#compareDialog select, #compareFind {
+  display: block;
+  font: inherit;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  padding: 0 0.6rem;
+  height: 2.45rem;
+}
+#compareDialog label select { width: 100%; margin-top: 0.25rem; }
+#compareSwap { font-size: 1.15rem; padding: 0 0.7rem; height: 2.45rem; }
+#compareCount, #compareList small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+#compareList {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+#compareList details { border-bottom: 1px solid var(--border-color); }
+#compareList summary {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(auto, 44%);
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.8rem 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+#compareList summary::before { content: '›'; color: var(--accent-blue); }
+#compareList details[open] summary::before { transform: rotate(90deg); }
+#compareList summary:hover, #compareList details[open] { background: var(--bg-primary); }
+#compareList summary span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#compareList .cheaper { color: #53e4ad; }
+#compareList .costlier { color: #ff9188; }
+.compare-fields { padding: 0 0.9rem 0.8rem; }
+.compare-field { padding-top: 0.75rem; line-height: 1.45; }
+.compare-old, .compare-new { margin: 0.25rem 0; padding: 0.25rem 0.5rem; border-left: 2px solid; }
+.compare-old { border-color: #fa948c; background: #ff6a6a11; }
+.compare-new { border-color: #53e4ad; background: #3ce29911; }
+.compare-old::before { content: '− '; color: #fa948c; }
+.compare-new::before { content: '+ '; color: #53e4ad; }
+.compare-commit { color: var(--accent-blue); font-size: 0.82rem; }
+@media (max-width: 560px) {
+  #compareDialog { padding: 0.75rem; }
+  #compareDialog[open] { gap: 0.55rem; }
+  .compare-heading h2 { font-size: 1rem; }
+  #compareDialog select, #compareFind { padding: 0 0.25rem; font-size: 0.8rem; }
+  #compareDialog #compareSwap { padding: 0 0.5rem; }
+  .copy-link, #compareBtn { font-size: 0.72rem; padding: 0.4rem; }
+  #compareList summary { font-size: 0.85rem; gap: 0.4rem; }
 }
 
 

@@ -4,3 +4,6 @@ docs/data.js
 docs/fonts/
 data/fonts/
 data/retrospective/
+docs/details.*
+docs/history.*
+docs/releases-archive.*

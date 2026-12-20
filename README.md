@@ -46,9 +46,12 @@ You can run these scripts using `npm` or `yarn`. For example:
 
 ## Interactive Web Reference (GitHub Pages)
 
-The [points reference](https://sogemoge.github.io/xwing-data2-legacy/) is a read-only view of the repository. Edit the source cards through pull requests. The Pages workflow builds on pushes to `master`, published releases and manual runs. The Google Sheet remains a reference link. The build reads the catalog, Git history and the checked-in points history.
+The [points reference](https://sogemoge.github.io/xwing-data2-legacy/) is a read-only view of the repository. Edit the source cards through pull requests. GitHub Pages publishes the tagged commit when a stable GitHub Release is published. Pushes, merges, tags alone and prereleases leave the live site unchanged. Use the local preview for feature branches. The build reads the catalog, Git history and the checked-in points history.
 
-- **Recent Changes** shows points and rules changes with links to the commits that touched the source files. Open a card for details or use **Show History** to compare earlier points cycles.
+- **Recent Changes** shows net changes since the previous balance cycle. Open a card for the source commit of each price or rules change. **Show History** adds the historical columns. The drawer identifies each price by its release tag, baseline or update month. Deltas compare consecutive cycles with known numeric prices.
+- The points table lists independently priced upgrades, including free upgrades. A pilot keeps its built-in Standard Loadout upgrades. If a standalone version exists, it has its own row and price.
+- **Compare releases** lets you select two published versions, swap them, search by name or XWS ID, and filter for prices, parameters, additions or removals. Expand a row to see the old and new values and their source commits. The comparison covers all formats.
+- **Copy link** in View, a card or ship drawer, or a release comparison saves a shareable URL. It includes the section, filters, sorting and visible history. The local preview copies the corresponding GitHub Pages URL.
 - **All Legacy formats** includes cards marked Standard, Wild Space or Epic. Choose **No Legacy format** to inspect variants with all three flags off. SL and LSL distinguish loadouts and do not determine legality.
 - Select several chassis or upgrade types to include any of them. Search and the other filters narrow that selection. **Clear filters** resets the search and all filters while keeping the section and view settings. **Export CSV** uses the filtered cards.
 - On mobile, the heading above the table identifies the active section. Tap a ship or slot icon for its name. Swipe horizontally to see more columns.

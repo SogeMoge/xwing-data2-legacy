@@ -40,8 +40,15 @@ async function main() {
   // 2. Build data.json
   const dataset = buildData();
 
+  // Keep the original preview URL in sync with the main entry point.
+  fs.copyFileSync(path.join(docsDir, 'index.html'), path.join(docsDir, 'poc-terminal.html'));
+
   // 3. Validate output files
-  const requiredFiles = ['index.html', 'poc-terminal.html', 'style.css', 'terminal.css', 'catalog.js', 'app.js', 'data.json', 'data.js', 'history.json', 'history.js', 'colors.json'];
+  const requiredFiles = [
+    'index.html', 'poc-terminal.html', 'style.css', 'terminal.css', 'colors.json',
+    'app.js', 'catalog.js', 'bundles.js', 'routes.js', 'comparison.js', 'releases.js',
+    ...['data', 'history', 'details', 'releases-archive'].flatMap(name => [name + '.json', name + '.js'])
+  ];
   for (const f of requiredFiles) {
     const p = path.join(docsDir, f);
     if (!fs.existsSync(p)) {

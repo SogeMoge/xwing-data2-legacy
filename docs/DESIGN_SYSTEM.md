@@ -180,13 +180,13 @@ The application viewport is split into five functional vertical tiers:
 * The Filters panel holds format and change selectors, grouped chassis and upgrade checkboxes, and **Clear filters**. Several checked types count as one filter group. The badge also counts nonempty search, format and change filters.
 * The type selector opens inline on mobile and as a dropdown on desktop. Escape closes it and returns focus to the summary. Switching sections clears incompatible type choices.
 * **Clear filters** restores all Legacy formats and clears search, change and type choices. The section, sorting and view remain unchanged.
-* The View panel holds group headers, history and CSV export. Filters and View are mutually exclusive on mobile and visible together on desktop.
+* The View panel holds group headers, history, Copy link and CSV export. Filters and View are mutually exclusive on mobile and visible together on desktop.
 
 ### 4.4 Data Table (`.data-table`)
 * **Sticky Header (`position: sticky; top: 0; z-index: 10`)**: Header stays fixed while table scrolls vertically within `.table-wrapper`.
 * **Column Sequence**:
-  `Name` (sticky) | `Chassis/Slot` (icon) | `Upgrade Bar` | `Format` | `Restrictions` | `Keywords` | `Commit` | **`Sep 26`** | **`Diff`** | *(History Cycles...)*
-  * `Sep 26` (`col-cost`) and `Diff` (`col-diff`) are positioned at the end of the main table immediately preceding historical cycles.
+  `Name` (sticky) | `Chassis/Slot` (icon) | `Upgrade Bar` | `Format` | `Restrictions` | `Keywords` | `Commit` | **`Points`** | **`Diff`** | *(History Cycles...)*
+  * Current points (`col-cost`) and `Diff` (`col-diff`) precede all historical cycles. Recent Changes labels the previous price column with its comparison tag.
 * **Variant 2: Sticky 4-Col Mobile Table**:
   * Name column (`col-sticky-name`) stays sticky on the left edge (`left: 0; z-index: 6;`) during horizontal panning with a subtle drop shadow separator.
   * Chassis and slot type cells (`col-type`) render as **icon-only glyphs** on mobile (ship silhouettes or upgrade slot symbols) with touch/click popover tooltips for immediate identification.
@@ -221,7 +221,7 @@ The application viewport is split into five functional vertical tiers:
      * Visual SVG sparkline illustrating points progression chronologically from `Sep 21` to `Sep 26`.
      * Trend status badge: Net Buff (`▼ Buff: -X pts`), Net Nerf (`▲ Nerf: +X pts`), Stable (`■ Stable`), or Initial Release (`★ Introduced: X pts`).
      * Tactical HUD aesthetic: Glowing neon curve, gradient fill beneath, min/mid/max gridlines, data dot tooltips, and abbreviated X-axis cycle labels.
-     * Real-time re-rendering when retrospective history loads asynchronously.
+     * The drawer loads details and history on demand. The source column distinguishes Git tags, baseline values and dated updates. Signed price changes sit next to the price for the newer cycle.
      * Clean fallback for variable-cost upgrades.
   9. Retrospective Points History Table.
 

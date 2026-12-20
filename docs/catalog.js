@@ -7,6 +7,35 @@ const XWingCatalog = (() => {
   ];
   const unavailable = { id: 'unavailable', label: 'No Legacy format' };
 
+  function isLoadoutOnly(card) {
+    return card.standardLoadoutOnly === true && card.cost == null;
+  }
+
+  function isListedChange({ before, after }) {
+    return [before, after].some(card => card && !isLoadoutOnly(card));
+  }
+
+  function priceSource(cycle, fallbackMonths = []) {
+    if (!fallbackMonths.includes(cycle.month)) {
+      if (cycle.tag && cycle.tag !== 'HEAD') return cycle.tag;
+      if (cycle.baselineTag) return cycle.baselineTag + ' baseline';
+    }
+    return cycle.label.split(' ')[0] + ' ' + cycle.month.slice(0, 4) + ' update';
+  }
+
+  function priceTimeline(cycles, history, fallbackMonths) {
+    const rows = [];
+    const numeric = value => value != null && String(value).trim() !== '' && Number.isFinite(Number(value));
+    for (const [index, cycle] of cycles.entries()) {
+      const price = history[cycle.label];
+      if (price == null) continue;
+      const previous = history[cycles[index + 1]?.label];
+      const diff = numeric(price) && numeric(previous) ? Number(price) - Number(previous) : null;
+      rows.push({ ...cycle, price, diff, source: priceSource(cycle, fallbackMonths) });
+    }
+    return rows;
+  }
+
   function formatFor(card) {
     return formats.find(format => card[format.id]) || unavailable;
   }
@@ -20,6 +49,8 @@ const XWingCatalog = (() => {
   function createTabs(data) {
     // All tabs use the same objects, including format flags, costs and lazy history.
     const cards = new Map([...data.pilots, ...data.upgrades].map(c => [c.key, c]));
+    const changesByKey = new Map(data.summaryChanges.map(change => [change.key, change.changes]));
+    for (const card of cards.values()) card.recentChanges = changesByKey.get(card.key) || [];
     const changes = {
       id: 'changes', name: 'Recent Changes', fontGlyph: '⚡',
       items: data.summaryChanges.map(change => cards.get(change.key))
@@ -60,7 +91,7 @@ const XWingCatalog = (() => {
     });
   }
 
-  return { createTabs, formatFor, matchesFormat, filterCards };
+  return { createTabs, formatFor, matchesFormat, filterCards, priceSource, priceTimeline, isLoadoutOnly, isListedChange };
 })();
 
 if (typeof module !== 'undefined') module.exports = XWingCatalog;

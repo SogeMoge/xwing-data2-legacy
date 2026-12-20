@@ -953,6 +953,20 @@ body.terminal-theme #sectionTitle {
   letter-spacing: 0.04em;
 }
 
+body.terminal-theme #compareDialog {
+  --bg-secondary: #080f18;
+  --bg-primary: #03090f;
+  --border-color: #23465b;
+  --accent-blue: var(--term-cyan);
+  border-radius: 5px;
+  border-color: var(--term-cyan);
+}
+body.terminal-theme .compare-heading h2 {
+  font-family: var(--font-term-mono);
+  color: var(--term-cyan);
+  text-transform: uppercase;
+}
+
 body.terminal-theme.mobile-view .tab-btn {
   border: 1px solid transparent !important;
   border-bottom: none !important;
