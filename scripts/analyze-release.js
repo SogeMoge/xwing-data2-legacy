@@ -1,4 +1,4 @@
-const { git, createSnapshotReader } = require('./release-snapshots');
+const { git, createSnapshotReader, releaseRef } = require('./release-snapshots');
 const { compare, formatCostVal } = require('../docs/releases');
 
 function equal(a, b) {
@@ -36,7 +36,7 @@ function readLog(from, to) {
 function buildArchive(tags) {
   const snapshot = createSnapshotReader();
   const archive = { tags, cards: {}, commits: {} };
-  const refs = tags.map(tag => git('rev-parse', '--verify', '--end-of-options', tag + '^{commit}'));
+  const refs = tags.map(tag => git('rev-parse', '--verify', '--end-of-options', releaseRef(tag) + '^{commit}'));
   for (let at = 1; at < refs.length; at++) {
     const from = refs[at - 1];
     const to = refs[at];

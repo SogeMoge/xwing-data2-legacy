@@ -1,4 +1,4 @@
-const { createSnapshotReader, git } = require('./release-snapshots');
+const { createSnapshotReader, releaseTags } = require('./release-snapshots');
 const fs = require('fs');
 const path = require('path');
 const { createPointsReader, getReleasePlan } = require('./points-calendar');
@@ -20,7 +20,7 @@ const currentHistory = fs.existsSync(currentHistoryPath)
 // Load active database manifest
 const activeManifestPath = path.join(repoRoot, 'data', 'manifest.json');
 const activeManifest = JSON.parse(fs.readFileSync(activeManifestPath, 'utf8'));
-const { cycles } = getReleasePlan(git('tag', '--merged', 'HEAD').split('\n'), activeManifest.version);
+const { cycles } = getReleasePlan(releaseTags(), activeManifest.version);
 const readPoints = createPointsReader(createSnapshotReader(), cycles);
 
 const finalHistory = {};

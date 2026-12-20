@@ -238,6 +238,16 @@ test('A malformed upgrade can still prove the presence of its typed XWS ID', () 
   expect(diff['upgrade:firstorderordnancetech'].changes[0].commit.sha).toBe('4fcf333');
 });
 
+test('A clone with only Legacy tags can resolve the upstream 2.x history without fetching another remote', () => {
+  const { releaseRef, releaseTags } = require('../scripts/release-snapshots');
+  const tags = releaseTags(['3.0.0', '3.10.0']);
+  expect(tags.filter(tag => tag.startsWith('2.'))).toHaveLength(7);
+  expect(releaseRef('2.4.0')).toBe('807f24ef156088732f130bb7fa25e48bc4f78a4a');
+  expect(releaseRef('2.5.3')).toBe('23a402715f239a433a2d6bd6c3a1c4fa4c87799f');
+  expect(releaseRef('3.10.0')).toBe('3.10.0');
+  expect(new Set(releaseTags(tags)).size).toBe(tags.length);
+});
+
 test('Every historical release pair lists the cards that changed in Git', () => {
   const { createSnapshotReader } = require('../scripts/release-snapshots');
   const { compare } = require('../docs/releases');

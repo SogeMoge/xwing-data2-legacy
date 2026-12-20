@@ -100,7 +100,9 @@ The generator keeps every upgrade XWS ID for validating pilot references. It exc
 
 ### 3.2 Release comparisons and commit links
 
-[release-snapshots.js](../scripts/release-snapshots.js) reads each manifest and batches Git objects by blob ID. The generator requires full history and tags. Tagged snapshots must parse strictly. For intermediate revisions only, the reader accepts trailing commas outside strings. A malformed upgrade array with intact XWS properties can establish membership, but supplies no field values.
+[release-snapshots.js](../scripts/release-snapshots.js) reads each manifest and batches Git objects by blob ID. The generator requires full history and tags. The Legacy repository inherited the commits for 2.4.0 through 2.5.3 from [upstream](https://github.com/xwingtmg/xwing-data2) without their tag refs. The reader pins those seven upstream tags to their original commits and checks ancestry. A full Legacy clone suffices for local builds and CI.
+
+Tagged snapshots must parse strictly. For intermediate revisions only, the reader accepts trailing commas outside strings. A malformed upgrade array with intact XWS properties can establish membership, but supplies no field values.
 
 [analyze-release.js](../scripts/analyze-release.js) compares normalized records by typed XWS key. Slot multiplicity matters. Key order, slot order, artwork URLs and image replacements do not count as gameplay changes. The comparison covers points, format flags, abilities, slots, restrictions, keywords, loadouts and other card attributes. It does not compare the underlying chassis dial or the artwork.
 

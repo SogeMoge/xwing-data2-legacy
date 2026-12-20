@@ -5,7 +5,7 @@ const { buildArchive } = require('./analyze-release');
 const { compare, formatCostVal } = require('../docs/releases');
 const { isLoadoutOnly } = require('../docs/catalog');
 const { getReleasePlan, createPointsReader } = require('./points-calendar');
-const { git, createSnapshotReader } = require('./release-snapshots');
+const { releaseTags: getReleaseTags, createSnapshotReader } = require('./release-snapshots');
 
 const repoRoot = path.resolve(__dirname, '..');
 const docsDir = path.join(repoRoot, 'docs');
@@ -103,7 +103,7 @@ function buildData() {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 
-  const tags = git('tag', '--merged', 'HEAD').split('\n');
+  const tags = getReleaseTags();
   const { currTag, prevTag, pointsCycleTag, balanceFrom, releaseTags, cycles } = getReleasePlan(tags, manifest.version);
   if (!releaseTags.includes(balanceFrom) || !releaseTags.includes(cycles.at(-1).tag)) {
     throw new Error('Missing balance tags. Fetch the full history and tags before generating Pages.');

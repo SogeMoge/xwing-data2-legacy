@@ -6,6 +6,34 @@ function git(...args) {
   return execFileSync('git', args, { ...options, encoding: 'utf8' }).trim();
 }
 
+// The Legacy fork contains these commits but not the tag refs from xwingtmg/xwing-data2.
+// Resolve them locally so a full clone and a checkout with upstream tags agree.
+const upstreamTags = new Map([
+  ['2.4.0', '807f24ef156088732f130bb7fa25e48bc4f78a4a'],
+  ['2.4.1', '0db149b758e9cef4e2d33e8fe0745e73fdbc9419'],
+  ['2.4.2', 'e445a9d966fb7113957becd84ab9450be822ca62'],
+  ['2.5.0', 'b4764d74c67c5f0f3f6f9ec72a7152b9a389cf9c'],
+  ['2.5.1', '012fbc69b4b5373e50c39d5220693ed3f88a4815'],
+  ['2.5.2', '8b16e1a26a4ab35d0995302cf101188e5aa624a5'],
+  ['2.5.3', '23a402715f239a433a2d6bd6c3a1c4fa4c87799f']
+]);
+
+function releaseRef(tag) {
+  return upstreamTags.get(tag) || tag;
+}
+
+function releaseTags(local = git('tag', '--merged', 'HEAD').split('\n')) {
+  if (git('rev-parse', '--is-shallow-repository') === 'true') {
+    throw new Error('Pages requires a full Git checkout with tags.');
+  }
+  const tags = new Set(local);
+  const lastUpstream = releaseRef('2.5.3');
+  if (git('merge-base', lastUpstream, 'HEAD') === lastUpstream) {
+    for (const tag of upstreamTags.keys()) tags.add(tag);
+  }
+  return [...tags];
+}
+
 // Normalize key order, preserve repeated slots and ordered multi-sided cards.
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -128,6 +156,7 @@ function createSnapshotReader() {
     return { cards, invalidFiles, unreadable, partialUpgrades };
   }
   return (ref, intermediate = false) => {
+    ref = releaseRef(ref);
     if (!snapshots.has(ref)) snapshots.set(ref, read(ref));
     const record = snapshots.get(ref);
     if (intermediate) return record;
@@ -136,4 +165,4 @@ function createSnapshotReader() {
   };
 }
 
-module.exports = { createSnapshotReader, git, parseIntermediate };
+module.exports = { createSnapshotReader, git, parseIntermediate, releaseRef, releaseTags };
