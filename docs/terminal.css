@@ -70,7 +70,7 @@ body.terminal-theme::after {
   display: block;
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 70%, rgba(2, 6, 12, 0.8) 100%);
+  background: radial-gradient(ellipse at center, transparent 92%, rgba(2, 6, 12, 0.8) 100%);
   z-index: 998;
   pointer-events: none;
 }
