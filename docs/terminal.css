@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
 
 :root {
-  --crt-opacity: 0.70и;
+  --crt-opacity: 0.50;
   --crt-card-opacity: 0.10;
 
   /* Terminal Phosphor Palettes */
