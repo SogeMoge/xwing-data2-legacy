@@ -75,6 +75,17 @@
   font-display: swap;
 }
 
+/* Both icon fonts are case-sensitive. Keep uppercase labels from changing glyphs. */
+.xwing-icon,
+.xwing-ship,
+.brand-logo-glyph,
+.tab-faction-glyph,
+.slot-glyph,
+.maneuver-glyph,
+.game-symbol-glyph {
+  text-transform: none;
+}
+
 .xwing-icon {
   font-family: 'xwing-miniatures';
   font-style: normal;
