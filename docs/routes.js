@@ -37,7 +37,7 @@ const XWingRoutes = (() => {
       const from = data.releaseTags[Math.min(fromIndex, toIndex)];
       const to = data.releaseTags[Math.max(fromIndex, toIndex)];
       Object.assign(state, { from, to, find: params.get('find') || '',
-        filter: pick('filter', ['all', 'cost', 'params', 'added', 'removed']) });
+        filter: pick('filter', ['all', 'cost', 'params', 'moved', 'added', 'removed']) });
     } else if (card && [...data.pilots, ...data.upgrades].some(item => item.key === card)) {
       state.card = card;
     } else if (ship && Object.hasOwn(data.ships, ship)) {

@@ -21,6 +21,514 @@
     ],
     "totalCards": 1229
   },
+  "formatMoves": {
+    "upgrade:autoblasters": [
+      {
+        "from": "3.1.0",
+        "to": "3.1.1",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "79abec5",
+              "fullSha": "79abec5e5a604ff947ee5eff79b0705069b76e4d",
+              "message": "fix autoblasters cost and format legality from 2.5 to 2.0",
+              "date": "2023-11-22",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/79abec5e5a604ff947ee5eff79b0705069b76e4d"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:neradantels-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:tarfful-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:antocmerrick-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:riodurant-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:januskasmir-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:blacksunbodyguard-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:captainyorr-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:carnorjax-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:captainsaxton-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:jannah-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:dj-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:torradoza-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:fn2187-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:strife-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:enricpryde-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:00muplinkprototype-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:dfs420-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:halliobas-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:depabillaba-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:rhysdallows-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ],
+    "pilot:essaratill-wat1": [
+      {
+        "from": "3.10.0",
+        "to": "3.11.0",
+        "before": [
+          "Wild Space",
+          "Epic"
+        ],
+        "changes": [
+          {
+            "label": "Standard",
+            "added": true,
+            "commit": {
+              "sha": "13438c0",
+              "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
+              "message": "feat: apply September 2026 points and balance update",
+              "date": "2026-09-26",
+              "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
+            }
+          }
+        ]
+      }
+    ]
+  },
   "fallbackMonths": {
     "pilot:adonfox-battleoverendor": [
       "2024-03"

@@ -244,6 +244,7 @@
     fallbackMonths = bundle.fallbackMonths || {};
     for (const card of [...appData.pilots, ...appData.upgrades]) {
       card.history = bundle.history[card.key] || {};
+      card.formatMoves = bundle.formatMoves?.[card.key];
     }
     historyLoaded = true;
   }
@@ -474,7 +475,7 @@
       setupHeader();
       setupTabs();
       setupFilters();
-      comparison = setupComparison(appData, updateRoute);
+      comparison = setupComparison(appData, updateRoute, renderFormatTimeline);
       document.querySelectorAll('.copy-link').forEach(button => button.addEventListener('click', copyLink));
       window.addEventListener('hashchange', restoreRoute);
       await restoreRoute();
@@ -1613,6 +1614,50 @@
     `;
   }
 
+  function renderFormatTimeline(item) {
+    const moves = item.formatMoves;
+    const formats = XWingCatalog.availableFormats(item);
+    if (!formats.length) formats.push(XWingCatalog.formatFor(item));
+    const initial = moves.at(-1);
+    const rows = moves.map(move => `
+      <li>
+        <code>${move.to === 'HEAD' ? 'Unreleased' : escapeHtml(move.to)}</code>
+        <div>
+          ${move.changes.map(change => `
+            <div class="format-edit">
+              <strong class="${change.added ? 'format-added' : 'format-removed'}">
+                ${change.added ? '+' : '−'} ${escapeHtml(change.label)}
+              </strong>
+              ${change.commit ? renderCommitChips([change]) : '<small>Source unavailable</small>'}
+            </div>`).join('')}
+        </div>
+      </li>`).join('');
+
+    return `
+      <div class="format-now">
+        Now
+        ${formats.map(format => `<span class="format-${format.id}">${format.label}</span>`).join('')}
+      </div>
+      <ol class="format-timeline">
+        ${rows}
+        <li><code>${escapeHtml(initial.from)}</code>
+          <span>${escapeHtml(initial.before.join(' · ') || 'No Legacy format')}</span>
+        </li>
+      </ol>`;
+  }
+
+  function renderFormatHistory(item) {
+    if (!item.formatMoves?.length) return '';
+    return `
+      <section class="detail-section format-history" aria-labelledby="formatHistoryTitle">
+        <div class="detail-section-title">
+          <span id="formatHistoryTitle">Format history</span>
+          <span class="param-changed-badge">Moved</span>
+        </div>
+        ${renderFormatTimeline(item)}
+      </section>`;
+  }
+
   function renderCardHistory(item) {
     const currentHist = item.history || {};
     const timeline = XWingCatalog.priceTimeline(appData.cycles, currentHist, fallbackMonths[item.key]);
@@ -1722,6 +1767,7 @@
       ${restrictionsHtml}
       ${changesSectionHtml}
       ${historySectionHtml}
+      ${renderFormatHistory(item)}
     `;
 
   }

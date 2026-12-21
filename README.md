@@ -23,6 +23,8 @@ The table includes independently priced upgrades, even at zero points. Upgrades 
 | Question | Where to look |
 | --- | --- |
 | What changed in this minor release series? | **Recent Changes** compares the current catalog with the last patch of the previous minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. Open a row for the commit behind each field. |
+| When did a card change formats? | Open a card with a recorded move, such as [Nera Dantels](https://sogemoge.github.io/xwing-data2-legacy/#tab=rebelalliance&card=pilot%3Aneradantels-wat1). **Format history** shows all current formats, each addition (+) or removal (−) by release, and the formats before the first change. |
+| Which cards have ever changed formats? | In **Compare releases**, switch **All changes** to **Moved**. Search across all releases and expand a card to see its timeline. Choose any other filter to return to the selected release pair. |
 | When did this price change? | Choose **Show History** for dated columns or open the card for a timeline. A signed difference compares adjacent cycles with numeric prices. An empty cell means the price is unknown. |
 | How do two releases differ? | **Compare releases** opens with the last patch of the previous minor series in **From** and the latest release in **To**. Choose any earlier tag in **From** to compare a different pair. Search by name or XWS ID and filter by change type across all formats. |
 

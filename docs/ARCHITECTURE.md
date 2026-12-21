@@ -114,6 +114,8 @@ For each changed field the generator follows parents with the same value through
 
 The archive stores an initial record and chronological patches for each card that changed. [releases.js](releases.js) reconstructs the two selected endpoints in chronological order and removes net-zero changes. Links with reversed versions open with the older release first. Commit links point to the historical edits. The live catalog only contains cards still present. The comparison includes removed cards and all formats.
 
+The card drawer uses the same format changes as **Moved**. During the coverage check, `collectReleaseHistory` compares consecutive releases, including patches, so a later reversal preserves both moves. The 2.x records lack Legacy flags. Version 3.0.0 establishes the first baseline. New cards, removals and transitions involving bundled-only upgrades do not count as moves. The history bundle stores changes newest first by typed key with the preceding formats and the source commit for each changed flag.
+
 ### 3.3 Static files and loading
 
 The generator writes matching JSON and script versions. The script fallback keeps local previews working over `file://`. [bundles.js](bundles.js) shares in-flight requests and retries on a later open after failure. The app ignores a stale drawer response if the user closed it or selected another card.
@@ -122,8 +124,8 @@ The generator writes matching JSON and script versions. The script fallback keep
 | --- | --- | --- |
 | `data.*` | Initial page | Searchable catalog, stat summaries, release tags, latest changes and calendar |
 | `details.*` | First card or ship drawer | Images, ship abilities, actions and maneuver dials |
-| `history.*` | Show History or a separately priced card | Prices and stored-value provenance |
-| `releases-archive.*` | First comparison | Release patches and source commits |
+| `history.*` | Show History, a separately priced card or the Moved filter | Prices, stored-value provenance and format moves |
+| `releases-archive.*` | First two-release comparison | Release patches and source commits |
 
 Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry point from it. Neither the comparison nor the history requires a runtime API token.
 
@@ -183,6 +185,7 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
 - `#tab=galacticempire&card=pilot%3Amajorvynder` opens a specific pilot.
 - `#tab=galacticempire&type=Crew&type=Gunner&format=standard` selects two upgrade types.
 - `#tab=changes&from=3.9.1&to=3.10.0&filter=cost` shows March points changes.
+- `#tab=changes&from=3.12.0&to=3.13.1&filter=moved` lists each current card with a recorded format change once across all releases. The URL retains the two versions for switching back to a pairwise comparison.
 
 ---
 

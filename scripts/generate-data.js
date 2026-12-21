@@ -3,7 +3,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { buildArchive } = require('./analyze-release');
 const { compare, formatCostVal } = require('../docs/releases');
-const { isLoadoutOnly } = require('../docs/catalog');
+const { availableFormats, isLoadoutOnly } = require('../docs/catalog');
 const { getReleasePlan, createPointsReader } = require('./points-calendar');
 const { releaseTags: getReleaseTags, createSnapshotReader } = require('./release-snapshots');
 
@@ -69,22 +69,36 @@ const SLOT_TO_ICON_KEY = {
   'turret': 'turret'
 };
 
-function reportCoverage(dataset, archive, history, fallbackMonths, upgradeIds) {
+function collectReleaseHistory(archive) {
+  const untraced = [];
+  const formatMoves = {};
+  for (let i = 1; i < archive.tags.length; i++) {
+    const from = archive.tags[i - 1];
+    const to = archive.tags[i];
+    for (const { key, before, after, changes } of Object.values(compare(archive, from, to))) {
+      for (const change of changes) {
+        if (!change.commit) untraced.push(to + '/' + key + '/' + change.field);
+      }
+      // Upstream 2.x had no Legacy flags. The first 3.x snapshot establishes eligibility.
+      if (from.startsWith('2.') || !before || !after || isLoadoutOnly(before) || isLoadoutOnly(after)) continue;
+      const edits = changes.filter(change => change.type === 'format');
+      if (!edits.length) continue;
+      (formatMoves[key] ||= []).unshift({
+        from, to, before: availableFormats(before).map(format => format.label),
+        changes: edits.map(({ field, label, commit }) => ({ label, added: after[field], commit }))
+      });
+    }
+  }
+  return { formatMoves, untraced };
+}
+
+function reportCoverage(dataset, untraced, history, fallbackMonths, upgradeIds) {
   const { pilots, upgrades, releaseTags, summaryChanges } = dataset;
   const cards = [...pilots, ...upgrades];
   const missing = cards.filter(c => c.cost == null).map(c => c.key);
   const noHistory = cards.filter(c => !history[c.key]).map(c => c.key);
   const unresolved = new Set(pilots.flatMap(p => p.standardLoadout || []).filter(id => !upgradeIds.has(id)));
   const stored = Object.values(fallbackMonths).flat().length;
-  const untraced = [];
-  for (let i = 1; i < archive.tags.length; i++) {
-    const changes = compare(archive, archive.tags[i - 1], archive.tags[i]);
-    for (const card of Object.values(changes)) {
-      for (const change of card.changes) {
-        if (!change.commit) untraced.push(archive.tags[i] + '/' + card.key + '/' + change.field);
-      }
-    }
-  }
   console.log('Release tags:', releaseTags.length, '· Prices attributed to a cycle instead of its tag or baseline:', stored);
   for (const [label, ids] of [
     ['Missing current prices', missing], ['Priced cards without history', noHistory],
@@ -359,7 +373,7 @@ function getUpgradeFactions(upgrade) {
       {
         id: 'upgrades',
         name: 'Generic Upgrades',
-        color: (colors.attributes && colors.attributes.charge ? colors.attributes.charge : '#fdbf10'),
+        color: '#38bdf8',
         fontGlyph: iconsMap['modification'] || 'm'
       }
     ],
@@ -391,6 +405,7 @@ function getUpgradeFactions(upgrade) {
     if (months.length) fallbackMonths[key] = months;
   }
 
+  const { formatMoves, untraced } = collectReleaseHistory(archive);
   const historyDataset = {
     meta: {
       title: 'X-Wing 2.0 Legacy Retrospective Points History',
@@ -399,18 +414,17 @@ function getUpgradeFactions(upgrade) {
       cycles: standardCycleOrder,
       totalCards: Object.keys(historyMap).length
     },
+    formatMoves,
     fallbackMonths,
     history: historyMap
   };
 
   writeBundle('history', 'XWING_HISTORY', historyDataset);
-  reportCoverage(dataset, archive, historyMap, fallbackMonths, upgradeIds);
+  reportCoverage(dataset, untraced, historyMap, fallbackMonths, upgradeIds);
   return dataset;
 }
 
-module.exports = {
-  buildData
-};
+module.exports = { buildData, collectReleaseHistory };
 
 if (require.main === module) {
   buildData();

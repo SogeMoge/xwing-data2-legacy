@@ -36,6 +36,19 @@ const XWingCatalog = (() => {
     return rows;
   }
 
+  function availableFormats(card) {
+    return formats.filter(format => card[format.id]);
+  }
+
+  function movedCards(data, formatMoves) {
+    return [...data.pilots, ...data.upgrades]
+      .filter(card => formatMoves[card.key]?.length)
+      .map(card => ({
+        ...card, kind: card.key.split(':')[0], type: card.shipName || card.type,
+        formatMoves: formatMoves[card.key]
+      }));
+  }
+
   function formatFor(card) {
     return formats.find(format => card[format.id]) || unavailable;
   }
@@ -52,7 +65,7 @@ const XWingCatalog = (() => {
     const changesByKey = new Map(data.summaryChanges.map(change => [change.key, change.changes]));
     for (const card of cards.values()) card.recentChanges = changesByKey.get(card.key) || [];
     const changes = {
-      id: 'changes', name: 'Recent Changes', fontGlyph: '⚡',
+      id: 'changes', name: 'Recent Changes', fontGlyph: 'g',
       items: data.summaryChanges.map(change => cards.get(change.key))
     };
     const generic = {
@@ -91,7 +104,7 @@ const XWingCatalog = (() => {
     });
   }
 
-  return { createTabs, formatFor, matchesFormat, filterCards, priceSource, priceTimeline, isLoadoutOnly, isListedChange };
+  return { createTabs, availableFormats, movedCards, formatFor, matchesFormat, filterCards, priceSource, priceTimeline, isLoadoutOnly, isListedChange };
 })();
 
 if (typeof module !== 'undefined') module.exports = XWingCatalog;
