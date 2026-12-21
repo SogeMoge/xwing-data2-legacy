@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
-    "version": "3.13.0",
-    "generatedAt": "2026-12-21T09:51:48.870Z",
+    "version": "3.13.1",
+    "generatedAt": "2026-12-21T09:58:25.511Z",
     "commit": {
-      "sha": "90bf05c",
-      "fullSha": "90bf05cd4cc5da7678a556a031e3cf20b6e56625",
+      "sha": "1451dac",
+      "fullSha": "1451dac29675f3de94705c3aaf9d0bd7a059a650",
       "date": "2026-12-21"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
-    "latestTag": "3.13.0",
-    "previousTag": "3.12.0",
+    "latestTag": "HEAD",
+    "previousTag": "3.13.0",
     "pointsCycleTag": "3.11.0",
     "balanceFrom": "3.10.0"
   },
@@ -626,223 +626,19 @@
       "diff": null,
       "changes": [
         {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
+          "field": "name",
+          "type": "name",
+          "label": "Name",
           "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "pilot:themandalorian-customizedn1starfighter",
-      "name": "The Mandalorian",
-      "xws": "themandalorian-customizedn1starfighter",
-      "kind": "pilot",
-      "type": "Customized N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "pilot:leemakai-customizedn1starfighter",
-      "name": "Leema Kai",
-      "xws": "leemakai-customizedn1starfighter",
-      "kind": "pilot",
-      "type": "Customized N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "pilot:thetwins",
-      "name": "The Twins",
-      "xws": "thetwins",
-      "kind": "pilot",
-      "type": "Customized N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "pilot:sectorwarlord",
-      "name": "Sector Warlord",
-      "xws": "sectorwarlord",
-      "kind": "pilot",
-      "type": "Customized N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "upgrade:r5d4",
-      "name": "R5-D4",
-      "xws": "r5d4",
-      "kind": "upgrade",
-      "type": "Astromech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "upgrade:r3agromech",
-      "name": "R3 Agromech",
-      "xws": "r3agromech",
-      "kind": "upgrade",
-      "type": "Astromech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "upgrade:thetwins",
-      "name": "The Twins",
-      "xws": "thetwins",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "upgrade:thearmorer",
-      "name": "The Armorer",
-      "xws": "thearmorer",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
-        }
-      ]
-    },
-    {
-      "key": "upgrade:pelismasterpiece",
-      "name": "Peli's Masterpiece",
-      "xws": "pelismasterpiece",
-      "kind": "upgrade",
-      "type": "Title",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "type": "added",
-          "field": "card",
-          "summary": "Card added",
-          "commit": {
-            "sha": "f9cad13",
-            "fullSha": "f9cad139808288532e2b91e395ac16a221ee6b1f",
-            "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
-            "date": "2026-12-18",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
-          }
+            "sha": "90bf05c",
+            "fullSha": "90bf05cd4cc5da7678a556a031e3cf20b6e56625",
+            "message": "fix: typo in R5-D4 display name",
+            "date": "2026-12-21",
+            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/90bf05cd4cc5da7678a556a031e3cf20b6e56625"
+          },
+          "oldFormatted": "R5D4",
+          "newFormatted": "R5-D4",
+          "summary": "Name updated"
         }
       ]
     }
