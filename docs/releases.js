@@ -1,5 +1,13 @@
 // Shared by the static comparison view and the Pages generator.
 const XWingReleases = (() => {
+  // Tags are sorted oldest first and capped at the requested version.
+  function previousMinorTag(tags, version = tags.at(-1)) {
+    if (!version) return;
+    const series = version.slice(0, version.lastIndexOf('.') + 1);
+    return tags.findLast(tag => !tag.startsWith(series))
+      || tags.at(tags.at(-1) === version ? -2 : -1);
+  }
+
   function formatCostVal(cost) {
     if (typeof cost === 'number') return String(cost);
     if (!cost) return '-';
@@ -98,7 +106,7 @@ const XWingReleases = (() => {
     return result;
   }
 
-  return { compare, formatCostVal };
+  return { compare, formatCostVal, previousMinorTag };
 })();
 
 if (typeof module !== 'undefined') module.exports = XWingReleases;

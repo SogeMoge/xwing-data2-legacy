@@ -1,3 +1,5 @@
+const { previousMinorTag } = require('../docs/releases');
+
 // Newest first. Unversioned columns survive only in the repository's retrospective.
 function cycle(month, tag = null, baselineTag) {
   const date = new Date(month + '-01T00:00:00Z');
@@ -33,7 +35,7 @@ function getReleasePlan(tags, version, calendar = cycles) {
     byVersion(t, calendar.at(-1).tag) >= 0 && byVersion(t, version) <= 0).sort(byVersion);
   const tagged = releaseTags.at(-1) === version;
   const currTag = tagged ? version : 'HEAD';
-  const prevTag = releaseTags.at(tagged ? -2 : -1) || currTag;
+  const prevTag = previousMinorTag(releaseTags, version) || currTag;
   const visible = calendar.filter(c => !c.tag || byVersion(c.tag, version) <= 0)
     .map(c => c.tag === version ? { ...c, tag: currTag } : c);
   const active = visible.filter(c => c.tag);

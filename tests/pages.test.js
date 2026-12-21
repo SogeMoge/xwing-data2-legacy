@@ -165,12 +165,14 @@ describe('GitHub Pages & Data Generator Validation', () => {
     expect(data.summaryChanges.filter(c => !cards.has(c.key))).toEqual([]);
   });
 
-  test('Recent Changes contains only listed cards changed since the preceding release', () => {
+  test('Recent Changes contains all listed cards changed since the previous minor release', () => {
     const data = require('../docs/data.json');
     const archive = require('../docs/releases-archive.json');
     const { compare } = require('../docs/releases');
     const { isLoadoutOnly } = require('../docs/catalog');
-    const [previous, current] = archive.tags.slice(-2);
+    const { getReleasePlan } = require('../scripts/points-calendar');
+    const { prevTag: previous } = getReleasePlan(archive.tags, data.meta.version);
+    const current = archive.tags.at(-1);
     expect(data.meta.previousTag).toBe(previous);
     expect(data.meta.latestTag).toBe(current);
     const expected = Object.values(compare(archive, previous, current))

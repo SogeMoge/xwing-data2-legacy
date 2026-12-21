@@ -85,7 +85,9 @@ flowchart TD
 
 [points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry.
 
-Recent Changes, card deltas and CSV exports compare the immediately preceding release to the catalog version. If the manifest version has no tag yet, the build compares the latest tag to committed HEAD. The comparison dialog lists reachable numerical tags through the manifest version, newest first. It defaults to the previous tag in From and the latest tag in To. Each selector disables choices that would make From equal to or newer than To.
+Recent Changes, card deltas and CSV exports use the newest reachable tag before the manifest's major.minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. If no earlier series exists, the build falls back to the preceding tag when available. Untagged previews use committed HEAD as the newer endpoint.
+
+The comparison dialog lists reachable numerical tags through the manifest version, newest first. It defaults to the latest published tag in To and uses the same previous minor series rule as Recent Changes for From. Explicit links preserve the selected pair. Each selector disables choices that would make From equal to or newer than To.
 
 Both [generate-data.js](../scripts/generate-data.js) and [build-retrospective-baseline.js](../scripts/build-retrospective-baseline.js) read the same calendar. The latter rewrites the repository baseline explicitly. The normal Pages build reads it without modifying it.
 

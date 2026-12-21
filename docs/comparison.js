@@ -117,7 +117,7 @@ function setupComparison(data, onChange) {
   }
 
   async function open(route = {}) {
-    from.value = route.from || tags[1];
+    from.value = route.from || XWingReleases.previousMinorTag(data.releaseTags);
     to.value = route.to || tags[0];
     restrictVersions();
     filter.value = route.filter || 'all';
