@@ -7,6 +7,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
 
 :root {
+  --crt-opacity: 0.50;
+  --crt-card-opacity: 0.10;
+
   /* Terminal Phosphor Palettes */
   --term-amber: #f59e0b;
   --term-amber-glow: rgba(245, 158, 11, 0.45);
@@ -50,8 +53,10 @@ body.terminal-theme {
   overflow-x: hidden;
 }
 
-/* Subtle CRT Raster Scanlines */
-body.terminal-theme::before {
+/* Keep the raster in the active stacking context so the card can sit above it. */
+body.terminal-theme:not(:has(#modalBackdrop.open))::before,
+body.terminal-theme #modalBackdrop.open::before,
+body.terminal-theme .card-image-frame::after {
   content: " ";
   display: block;
   position: fixed;
@@ -61,7 +66,18 @@ body.terminal-theme::before {
   z-index: 999;
   background-size: 100% 3px, 6px 100%;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: var(--crt-opacity);
+}
+
+body.terminal-theme .card-image-frame {
+  position: relative;
+  z-index: 1000;
+}
+
+body.terminal-theme .card-image-frame::after {
+  position: absolute;
+  border-radius: inherit;
+  opacity: var(--crt-card-opacity);
 }
 
 /* CRT Screen Vignette */
@@ -70,7 +86,7 @@ body.terminal-theme::after {
   display: block;
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 70%, rgba(2, 6, 12, 0.8) 100%);
+  background: radial-gradient(ellipse at center, transparent 92%, rgba(2, 6, 12, 0.8) 100%);
   z-index: 998;
   pointer-events: none;
 }
@@ -474,7 +490,15 @@ body.terminal-theme .commit-chip:hover {
 /* --------------------------------------------------------------------------
    8. Slide-Out Diagnostic & Targeting Drawer
    -------------------------------------------------------------------------- */
+/* A transform would trap the card below the screen raster during slide-in. */
+@keyframes terminalDrawerSlide {
+  from { left: min(100%, var(--drawer-max-width)); }
+  to { left: 0; }
+}
+
 body.terminal-theme .drawer {
+  position: relative;
+  animation-name: terminalDrawerSlide;
   background: #050a12;
   border-left: 2px solid var(--term-cyan);
   box-shadow: -10px 0 35px rgba(0, 240, 255, 0.15), -20px 0 50px rgba(0, 0, 0, 0.8);

@@ -104,14 +104,22 @@ function setupComparison(data, onChange) {
     render();
   }
 
+  function restrictVersions() {
+    // Both lists are newest first, so the older release has the larger index.
+    for (const option of from.options) option.disabled = option.index <= to.selectedIndex;
+    for (const option of to.options) option.disabled = option.index >= from.selectedIndex;
+  }
+
   function update() {
+    restrictVersions();
     onChange();
     compare();
   }
 
   async function open(route = {}) {
-    from.value = route.from || data.meta.balanceFrom;
+    from.value = route.from || tags[1];
     to.value = route.to || tags[0];
+    restrictVersions();
     filter.value = route.filter || 'all';
     find.value = route.find || '';
     if (!dialog.open) dialog.showModal();
@@ -132,11 +140,9 @@ function setupComparison(data, onChange) {
     onChange();
     render();
   });
-  document.getElementById('compareSwap').addEventListener('click', () => {
-    [from.value, to.value] = [to.value, from.value];
-    update();
-  });
-  document.getElementById('compareBtn').addEventListener('click', () => open());
+  const button = document.getElementById('compareBtn');
+  button.disabled = tags.length < 2;
+  button.addEventListener('click', () => open());
   document.getElementById('compareClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (!dialog.open) {

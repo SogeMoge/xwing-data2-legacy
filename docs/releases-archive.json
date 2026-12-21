@@ -32,7 +32,8 @@
     "3.10.0",
     "3.11.0",
     "3.12.0",
-    "3.13.0"
+    "3.13.0",
+    "HEAD"
   ],
   "cards": {
     "pilot:captainnym": [
@@ -66886,6 +66887,15 @@
         "sources": {
           "card": "f9cad139808288532e2b91e395ac16a221ee6b1f"
         }
+      },
+      {
+        "at": 33,
+        "set": {
+          "name": "R5-D4"
+        },
+        "sources": {
+          "name": "90bf05cd4cc5da7678a556a031e3cf20b6e56625"
+        }
       }
     ],
     "pilot:themandalorian-customizedn1starfighter": [
@@ -67703,6 +67713,13 @@
       "message": "Add the Customized N-1 Starfighter, five Scum pilots, and five CN1 upgrades (#46)",
       "date": "2026-12-18",
       "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
+    },
+    "90bf05cd4cc5da7678a556a031e3cf20b6e56625": {
+      "sha": "90bf05c",
+      "fullSha": "90bf05cd4cc5da7678a556a031e3cf20b6e56625",
+      "message": "fix: typo in R5-D4 display name",
+      "date": "2026-12-21",
+      "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/90bf05cd4cc5da7678a556a031e3cf20b6e56625"
     }
   }
 }
