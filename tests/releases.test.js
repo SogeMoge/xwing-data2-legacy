@@ -157,6 +157,81 @@ test('Price changes belong to their update month and do not bridge missing or va
   expect(sample.map(row => row.diff)).toEqual([-1, null, null, null]);
 });
 
+test('Format moves keep the previous release, all eligible formats and the source of each change', () => {
+  const { formatMoves } = require('../docs/history.json');
+  const nera = formatMoves['pilot:neradantels-wat1'];
+  expect(nera).toContainEqual(expect.objectContaining({
+    from: '3.10.0', to: '3.11.0', before: ['Wild Space', 'Epic'],
+    changes: [expect.objectContaining({
+      label: 'Standard', added: true, commit: expect.objectContaining({ sha: '13438c0' })
+    })]
+  }));
+  const cannon = formatMoves['upgrade:autoblasters'];
+  expect(cannon.find(move => move.to === '3.1.1')).toMatchObject({
+    from: '3.1.0', before: ['Wild Space', 'Epic'],
+    changes: [{ label: 'Standard', added: true, commit: { sha: '79abec5' } }]
+  });
+  expect(Object.values(formatMoves).flat().some(move => move.to === '3.0.0')).toBe(false);
+});
+
+test('Moved lists each current card once across all releases, independently of Recent Changes', () => {
+  const { movedCards } = require('../docs/catalog');
+  const { formatMoves } = require('../docs/history.json');
+  const rows = movedCards(data, formatMoves);
+  const keys = [...data.pilots, ...data.upgrades].map(card => card.key);
+  expect(rows.map(card => card.key)).toEqual(keys.filter(key => formatMoves[key]?.length));
+  expect(rows.find(card => card.key === 'pilot:neradantels-wat1')).toMatchObject({
+    type: 'A/SF-01 B-wing', kind: 'pilot', formatMoves: formatMoves['pilot:neradantels-wat1']
+  });
+  expect(rows.find(card => card.key === 'upgrade:autoblasters')).toMatchObject({
+    type: 'Cannon', kind: 'upgrade'
+  });
+
+  const catalog = {
+    pilots: [{ key: 'pilot:same', shipName: 'X-wing' }],
+    upgrades: [{ key: 'upgrade:same', type: 'Crew' }], summaryChanges: []
+  };
+  const moves = { 'pilot:same': [{ to: '3.2.0' }, { to: '3.1.0' }], 'upgrade:gone': [{ to: '3.2.0' }] };
+  expect(movedCards(catalog, moves).map(card => card.key)).toEqual(['pilot:same']);
+});
+
+test('Moved links preserve search and the release pair for switching back to comparisons', () => {
+  const { parseRoute, buildRoute } = require('../docs/routes');
+  const state = parseRoute('#tab=changes&headers=0&from=3.12.0&to=3.13.1&filter=moved&find=autoblasters', data);
+  expect(state).toMatchObject({ filter: 'moved', find: 'autoblasters', from: '3.12.0', to: '3.13.1' });
+  expect(parseRoute(buildRoute(state), data)).toEqual(state);
+});
+
+test('Format history preserves reversals and simultaneous changes but skips initial flags and re-additions', () => {
+  const { collectReleaseHistory } = require('../scripts/generate-data');
+  const card = { standard: true, wildspace: true, epic: false };
+  const archive = {
+    tags: ['2.5.3', '3.0.0', '3.0.1', '3.1.0', '3.1.1', '3.2.0', '3.3.0'],
+    commits: { a: { sha: 'a' }, b: { sha: 'b' } },
+    cards: {
+      'pilot:same': [
+        { at: 0, set: { standard: false, wildspace: false, epic: false } },
+        { at: 1, set: card },
+        { at: 2, set: { standard: false, epic: true }, sources: { standard: 'a', epic: 'b' } },
+        { at: 3, set: { cost: 10 } },
+        { at: 4, set: { standard: true, epic: false } },
+        { at: 5, set: null },
+        { at: 6, set: card }
+      ],
+      'upgrade:same': [{ at: 2, set: card }, { at: 4, set: { cost: 0 } }]
+    }
+  };
+  const { formatMoves } = collectReleaseHistory(archive);
+  expect(Object.keys(formatMoves)).toEqual(['pilot:same']);
+  expect(formatMoves['pilot:same']).toMatchObject([
+    { from: '3.1.0', to: '3.1.1', before: ['Wild Space', 'Epic'],
+      changes: [{ label: 'Standard', added: true }, { label: 'Epic', added: false }] },
+    { from: '3.0.0', to: '3.0.1', before: ['Standard', 'Wild Space'],
+      changes: [{ label: 'Standard', added: false, commit: { sha: 'a' } },
+        { label: 'Epic', added: true, commit: { sha: 'b' } }] }
+  ]);
+});
+
 test('Size-based prices keep the small-to-huge order in retrospective columns', () => {
   const { createPointsReader } = require('../scripts/points-calendar');
   const cost = { variable: 'size', values: { Huge: 12, Large: 7, Small: 0 } };

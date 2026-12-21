@@ -56,8 +56,8 @@ Each faction features a canonical accent color and corresponding glyph code from
 | **First Order** | `#b42828` | `+` | First Order Crest | `.tab-firstorder` |
 | **Galactic Republic** | `#4faddd` | `/` | Republic Cog | `.tab-republic` |
 | **Separatist Alliance**| `#337ab7` | `.` | CIS Hexagon | `.tab-separatist` |
-| **Generic Upgrades** | `#fdbf10` | `m` | Modification Wrench | `.tab-upgrades` |
-| **Recent Changes** | `#38bdf8` | `⚡` | Lightning Bolt | `.tab-changes` |
+| **Generic Upgrades** | `#38bdf8` | `m` | Modification Wrench | `.tab-upgrades` |
+| **Recent Changes** | `#fdbf10` | `g` | Charge | `.tab-changes` |
 
 ### 2.4 Official X-Wing 2.0 Stat & Attribute Tokens
 
@@ -144,7 +144,7 @@ The application viewport is split into five functional vertical tiers:
 +-----------------------------------------------------------------------+
 | 1. App Header: Brand Title, Subtitle, Release Badge, Commit, Sheet Link|
 +-----------------------------------------------------------------------+
-| 2. Faction Tabs Nav: [⚡ Recent] [Rebel] [Empire] [Scum] ... [Upgrades] |
+| 2. Faction Tabs Nav: [Recent] [Upgrades] [Rebel] [Empire] [Scum] ...  |
 +-----------------------------------------------------------------------+
 | 3. Controls Toolbar: [🔍 Search] [Format ▼] [Change ▼] [Chassis ▼]    |
 |                      [🏷️ Headers] [📜 History] [📥 Export CSV]        |
@@ -224,6 +224,7 @@ The application viewport is split into five functional vertical tiers:
      * The drawer loads details and history on demand. The source column distinguishes Git tags, baseline values and dated updates. Signed price changes sit next to the price for the newer cycle.
      * Clean fallback for variable-cost upgrades.
   9. Retrospective Points History Table.
+  10. **Format history** appears only on cards with recorded moves. The current formats retain their table colors. A vertical timeline shows additions (+) and removals (−) by release, newest first, with links to the source commits. The last row shows eligibility immediately before the first move. The **Moved** filter in **Compare releases** uses the same timeline and hides the release selectors while showing all releases.
 
 ---
 
