@@ -340,6 +340,7 @@ body {
   font-family: 'xwing-miniatures';
   font-size: 1.2rem;
   line-height: 1;
+  padding-bottom: 5px;
 }
 
 .tab-count {
