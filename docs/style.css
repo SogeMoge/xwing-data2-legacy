@@ -1147,7 +1147,6 @@ body {
   gap: 0.35rem;
   padding: 0.25rem 0.55rem;
   border-radius: 4px;
-  font-size: 0.78rem;
   font-weight: 600;
   border: 1px solid var(--border-color);
   background-color: rgba(255, 255, 255, 0.04);
@@ -1158,7 +1157,9 @@ body {
 .action-pill.action-difficulty-white .xwing-icon {
   color: var(--xwing-neutral) !important;
   border-color: rgba(255, 255, 255, 0.25);
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.0);
+  font-size: 20px;
+  padding-bottom: 5px;
 }
 
 .action-pill.action-difficulty-red,
@@ -1166,7 +1167,9 @@ body {
 .action-pill.action-difficulty-red .xwing-icon {
   color: var(--xwing-stress) !important;
   border-color: rgba(236, 31, 33, 0.4);
-  background-color: rgba(236, 31, 33, 0.12);
+  background-color: rgba(236, 31, 33, 0.0);
+    font-size: 20px;
+    padding-bottom: 5px;
 }
 
 .action-pill.action-difficulty-purple,
@@ -1174,8 +1177,10 @@ body {
 .action-pill.action-difficulty-purple .xwing-icon {
   color: var(--xwing-force-action) !important;
   border-color: rgba(196, 160, 202, 0.4);
-  background-color: rgba(196, 160, 202, 0.12);
-}
+  background-color: rgba(196, 160, 202, 0.0);
+    font-size: 20px;
+    padding-bottom: 5px;
+  }
 
 /* Maneuver Dial Matrix Table */
 .maneuver-dial-table {
