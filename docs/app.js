@@ -1220,7 +1220,8 @@
         <div class="card-name-container">
           <span class="card-title">
             ${isPilot && item.initiative !== undefined && item.initiative !== null ? `<span class="pilot-init-badge init-${item.initiative}" title="Initiative ${item.initiative}">${item.initiative}</span>` : ''}
-            ${bullets} ${item.name} ${extraTag}
+            <span>${bullets ? `${bullets}&nbsp;` : ''}${item.name}</span>
+            ${extraTag}
           </span>
           ${item.caption ? `<span class="card-caption">${item.caption}</span>` : ''}
         </div>
