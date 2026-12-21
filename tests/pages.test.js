@@ -110,6 +110,19 @@ describe('GitHub Pages & Data Generator Validation', () => {
     }
   });
 
+  test('Pilot details preserve action overrides separately from the chassis', () => {
+    const { cards, ships } = require('../docs/details.json');
+    const actions = cards['pilot:r5d4'].shipActions;
+    expect(actions).toEqual([
+      { type: 'Calculate', difficulty: 'White' },
+      { type: 'Lock', difficulty: 'White' },
+      { type: 'Boost', difficulty: 'White', linked: { type: 'Evade', difficulty: 'Red' } },
+      { type: 'Barrel Roll', difficulty: 'White', linked: { type: 'Evade', difficulty: 'Red' } }
+    ]);
+    expect(ships.customizedn1starfighter.actions[0].type).toBe('Focus');
+    expect(cards['pilot:themandalorian-customizedn1starfighter'].shipActions).toBeUndefined();
+  });
+
   test('history.json and history.js contain valid partitioned retrospective matrix', () => {
     const historyJsonPath = path.join(docsDir, 'history.json');
     const historyJsPath = path.join(docsDir, 'history.js');

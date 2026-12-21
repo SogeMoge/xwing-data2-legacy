@@ -1305,7 +1305,7 @@
     `;
   }
 
-  function renderShipStatsAndActions(ship) {
+  function renderShipStatsAndActions(ship, pilot) {
     if (!ship) return '';
 
     // Stats
@@ -1332,8 +1332,9 @@
 
     // Actions
     let actionsHtml = '';
-    if (ship.actions && Array.isArray(ship.actions)) {
-      actionsHtml = `<div class="ship-actions-bar">${ship.actions.map(a => {
+    const actions = pilot?.shipActions ?? ship.actions;
+    if (Array.isArray(actions)) {
+      actionsHtml = `<div class="ship-actions-bar">${actions.map(a => {
         const actKey = a.type.toLowerCase().replace(/[^a-z]/g, '');
         const meta = SYMBOL_MAP[actKey] || { glyph: a.type[0] };
         const diffCls = a.difficulty === 'Red' ? 'action-difficulty-red' : (a.difficulty === 'Purple' ? 'action-difficulty-purple' : 'action-difficulty-white');
@@ -1658,7 +1659,7 @@
         <img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
       </div>` : '';
 
-    const statsActionsHtml = ship ? renderShipStatsAndActions(ship) : '';
+    const statsActionsHtml = ship ? renderShipStatsAndActions(ship, item) : '';
     const dialHtml = ship ? renderManeuverDial(ship.dial) : '';
 
     const abilityHtml = item.ability ? `

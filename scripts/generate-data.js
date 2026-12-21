@@ -180,7 +180,11 @@ function buildData() {
           }
         }
 
-        details.cards[key] = { image: p.image || p.artwork || '', shipAbility: p.shipAbility || null };
+        details.cards[key] = {
+          image: p.image || p.artwork || '',
+          shipAbility: p.shipAbility || null,
+          shipActions: p.shipActions
+        };
         pilots.push({
           key,
           xws: p.xws,
