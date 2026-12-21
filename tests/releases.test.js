@@ -60,6 +60,13 @@ test('The balance calendar distinguishes release tags from stored columns', () =
   expect(data.releaseTags).not.toContain('xwing-2.0');
 });
 
+test('The default comparison uses the latest published tag and the previous minor series', () => {
+  const { previousMinorTag } = require('../docs/releases');
+  expect(previousMinorTag(['3.12.0', '3.13.0', '3.13.1'])).toBe('3.12.0');
+  expect(previousMinorTag(['3.9.0', '3.9.1', '3.10.0', '3.10.1'])).toBe('3.9.1');
+  expect(previousMinorTag(['3.13.0', '3.13.1'])).toBe('3.13.0');
+});
+
 test('Recent Changes keeps the previous minor baseline across tagged and pending patches', () => {
   const { getReleasePlan } = require('../scripts/points-calendar');
   const tags = ['3.13.1', '3.12.0', '3.13.0', '3.11.0'];

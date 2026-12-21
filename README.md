@@ -24,7 +24,7 @@ The table includes independently priced upgrades, even at zero points. Upgrades 
 | --- | --- |
 | What changed in this minor release series? | **Recent Changes** compares the current catalog with the last patch of the previous minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. Open a row for the commit behind each field. |
 | When did this price change? | Choose **Show History** for dated columns or open the card for a timeline. A signed difference compares adjacent cycles with numeric prices. An empty cell means the price is unknown. |
-| How do two releases differ? | **Compare releases** opens with the previous release in **From** and the latest release in **To**. To compare older releases, choose the earlier version in **From** first, then a later version in **To**. Search by name or XWS ID and filter by change type across all formats. |
+| How do two releases differ? | **Compare releases** opens with the last patch of the previous minor series in **From** and the latest release in **To**. Choose any earlier tag in **From** to compare a different pair. Search by name or XWS ID and filter by change type across all formats. |
 
 The timeline identifies the source of each price. A version is a release tag. A month such as **Mar 2024 update** identifies a price without a matching tagged value. The **Dec 22** column uses **2.5.3 baseline** where available. Only tagged versions appear in the release selectors.
 
