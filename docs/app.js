@@ -1653,7 +1653,10 @@
 
     drawerTitle.innerHTML = `${titleGlyph} ${escapeHtml(item.name)}`;
 
-    const imgHtml = item.image ? `<img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />` : '';
+    const imgHtml = item.image ? `
+      <div class="card-image-frame">
+        <img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+      </div>` : '';
 
     const statsActionsHtml = ship ? renderShipStatsAndActions(ship) : '';
     const dialHtml = ship ? renderManeuverDial(ship.dial) : '';

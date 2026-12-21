@@ -1013,8 +1013,9 @@ body {
 }
 
 .drawer {
+  --drawer-max-width: 600px;
   width: 100%;
-  max-width: 600px;
+  max-width: var(--drawer-max-width);
   background-color: var(--bg-secondary);
   height: 100%;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.6);
@@ -1077,11 +1078,16 @@ body {
   gap: 1.25rem;
 }
 
-.card-image-preview {
+.card-image-frame {
   width: 100%;
   max-width: 320px;
   margin: 0 auto;
   border-radius: 8px;
+}
+
+.card-image-preview {
+  width: 100%;
+  border-radius: inherit;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   display: block;
 }
