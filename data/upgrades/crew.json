@@ -3880,7 +3880,8 @@
     },
     "restrictions": [
       {
-        "names": ["The Mandalorian"]
+        "names": ["The Mandalorian"],
+        "keywords": ["Mandalorian"]
       }
     ],
     "standard": false,
