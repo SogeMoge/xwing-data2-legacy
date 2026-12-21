@@ -16,7 +16,7 @@ Historically, balance changes and points cycles for Star Wars: X-Wing (Second Ed
 3. **Ergonomic Limitations**: Cumbersome on mobile devices, no integrated card artwork or ship maneuver dials, and raw text representations instead of canonical X-Wing typography.
 4. **Formatting & Data Typos**: Manual naming mismatches and typos (`Depa Billoba`, `Essara Rill`, incorrect `-lsl` vs `standardLoadout` variants).
 
-The **Web-Interpretation Reference** hosted on GitHub Pages ([https://sogemoge.github.io/xwing-data2-legacy/](https://sogemoge.github.io/xwing-data2-legacy/)) solves these challenges by establishing an automated, zero-infrastructure, static single-page application (SPA) compiled directly from the canonical data and Git history upon each release.
+The [points reference on GitHub Pages](https://sogemoge.github.io/xwing-data2-legacy/) is a static single-page application built from the canonical data and Git history on pushes to `master` and publication of stable releases.
 
 ---
 
@@ -166,8 +166,8 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
 * **Design Specification Reference**: For exhaustive token tables, color mappings, font glyph charts, and interaction states, see [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ### 3.5 CI/CD & Automated Quality Gates (`.github/workflows/deploy-pages.yml`, `tests/pages.test.js`)
-* The Pages workflow runs on `release.published` and skips prereleases. It checks out the release SHA with full history, rebuilds the site and tests it before uploading `docs/`. Only the deployment job has Pages write and OIDC permissions.
-* Keep the Pages publishing source set to **GitHub Actions**. The `github-pages` environment accepts tag refs. Push and pull request workflows build and test the catalog without deploying it.
+* The Pages workflow runs on pushes to `master` and on `release.published` for stable releases. It checks out the triggering SHA with full history, rebuilds the site and tests it before uploading `docs/`. Both triggers share one concurrency group for the entire workflow. Only the deployment job has Pages write and OIDC permissions.
+* Keep the Pages publishing source set to **GitHub Actions**. The `github-pages` environment allows the `master` branch and release tags. Pull requests and pushes to other branches run the test workflow only.
 * **Jest Test Suite**:
   * Asserts all static files (`data.json`, `data.js`, `style.css`, font TTFs) exist and are non-empty.
   * Checks the rebuilt catalog version, typed change keys, format filtering, silhouette mappings and history cycles.
