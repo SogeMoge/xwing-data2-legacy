@@ -8,7 +8,7 @@
 
 :root {
   --crt-opacity: 0.70и;
-  --crt-card-opacity: 0.40;
+  --crt-card-opacity: 0.10;
 
   /* Terminal Phosphor Palettes */
   --term-amber: #f59e0b;
