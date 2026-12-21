@@ -29,11 +29,13 @@ const XWingRoutes = (() => {
       history: params.get('history') === '1',
       headers: params.has('headers') ? params.get('headers') === '1' : undefined
     };
-    const from = params.get('from');
-    const to = params.get('to');
+    const fromIndex = data.releaseTags.indexOf(params.get('from'));
+    const toIndex = data.releaseTags.indexOf(params.get('to'));
     const card = params.get('card');
     const ship = params.get('ship');
-    if (data.releaseTags.includes(from) && data.releaseTags.includes(to)) {
+    if (fromIndex >= 0 && toIndex >= 0 && fromIndex !== toIndex) {
+      const from = data.releaseTags[Math.min(fromIndex, toIndex)];
+      const to = data.releaseTags[Math.max(fromIndex, toIndex)];
       Object.assign(state, { from, to, find: params.get('find') || '',
         filter: pick('filter', ['all', 'cost', 'params', 'added', 'removed']) });
     } else if (card && [...data.pilots, ...data.upgrades].some(item => item.key === card)) {

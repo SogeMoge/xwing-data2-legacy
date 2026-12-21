@@ -130,7 +130,7 @@ function buildData() {
   }
 
   const archive = buildArchive(currTag === 'HEAD' ? [...releaseTags, 'HEAD'] : releaseTags);
-  const mergedChangesMap = compare(archive, balanceFrom, currTag);
+  const releaseChanges = compare(archive, prevTag, currTag);
   const details = { cards: {}, ships: {} };
 
   // Load Retrospective points history baseline
@@ -165,7 +165,7 @@ function buildData() {
 
       shipData.pilots.forEach(p => {
         const key = `pilot:${p.xws}`;
-        const cardChanges = mergedChangesMap[key];
+        const cardChanges = releaseChanges[key];
 
         const currentPointsStr = formatCostVal(p.cost);
 
@@ -180,7 +180,11 @@ function buildData() {
           }
         }
 
-        details.cards[key] = { image: p.image || p.artwork || '', shipAbility: p.shipAbility || null };
+        details.cards[key] = {
+          image: p.image || p.artwork || '',
+          shipAbility: p.shipAbility || null,
+          shipActions: p.shipActions
+        };
         pilots.push({
           key,
           xws: p.xws,
@@ -237,7 +241,7 @@ function getUpgradeFactions(upgrade) {
       upgradeIds.add(u.xws);
       if (isLoadoutOnly(u)) return;
       const key = `upgrade:${u.xws}`;
-      const cardChanges = mergedChangesMap[key];
+      const cardChanges = releaseChanges[key];
 
       const currentPointsStr = formatCostVal(u.cost);
 
@@ -287,12 +291,12 @@ function getUpgradeFactions(upgrade) {
   const standardCycleOrder = cycles.map(c => c.label);
   const cardsByKey = new Map([...pilots, ...upgrades].map(card => [card.key, card]));
   // The live catalog only lists existing cards. Removed cards remain in release comparisons.
-  const allChangedCards = Object.values(mergedChangesMap)
+  const allChangedCards = Object.values(releaseChanges)
     .filter(change => change.after && !isLoadoutOnly(change.after))
-    .map(({ key, name, xws, kind, type, changes }) => {
+    .map(({ key, xws, kind, type, changes }) => {
       const card = cardsByKey.get(key);
       if (!card) throw new Error('Missing changed card ' + key + ' in ' + manifest.version);
-      return { key, name, xws, kind, type, prevPoints: card.prevPoints, diff: card.diff, changes };
+      return { key, name: card.name, xws, kind, type, prevPoints: card.prevPoints, diff: card.diff, changes };
     });
 
   const dataset = {

@@ -16,7 +16,7 @@ Historically, balance changes and points cycles for Star Wars: X-Wing (Second Ed
 3. **Ergonomic Limitations**: Cumbersome on mobile devices, no integrated card artwork or ship maneuver dials, and raw text representations instead of canonical X-Wing typography.
 4. **Formatting & Data Typos**: Manual naming mismatches and typos (`Depa Billoba`, `Essara Rill`, incorrect `-lsl` vs `standardLoadout` variants).
 
-The **Web-Interpretation Reference** hosted on GitHub Pages ([https://sogemoge.github.io/xwing-data2-legacy/](https://sogemoge.github.io/xwing-data2-legacy/)) solves these challenges by establishing an automated, zero-infrastructure, static single-page application (SPA) compiled directly from the canonical data and Git history upon each release.
+The [points reference on GitHub Pages](https://sogemoge.github.io/xwing-data2-legacy/) is a static single-page application built from the canonical data and Git history on pushes to `master` and publication of stable releases.
 
 ---
 
@@ -83,7 +83,9 @@ flowchart TD
 
 ### 3.1 Balance calendar and prices
 
-[points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry. Recent Changes compares the preceding balance tag to the catalog version, so a later wording or restriction change keeps the earlier points change visible. If the manifest version has no tag yet, the build uses committed HEAD for that endpoint. The comparison dropdown only includes reachable numerical tags from the first supported cycle through the manifest version.
+[points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry.
+
+Recent Changes, card deltas and CSV exports compare the immediately preceding release to the catalog version. If the manifest version has no tag yet, the build compares the latest tag to committed HEAD. The comparison dialog lists reachable numerical tags through the manifest version, newest first. It defaults to the previous tag in From and the latest tag in To. Each selector disables choices that would make From equal to or newer than To.
 
 Both [generate-data.js](../scripts/generate-data.js) and [build-retrospective-baseline.js](../scripts/build-retrospective-baseline.js) read the same calendar. The latter rewrites the repository baseline explicitly. The normal Pages build reads it without modifying it.
 
@@ -108,7 +110,7 @@ Tagged snapshots must parse strictly. For intermediate revisions only, the reade
 
 For each changed field the generator follows parents with the same value through formatting commits and merges. It records the commit that introduced the value. If multiple parents have the same value, Git parent order breaks the tie. When evidence is incomplete the UI says the source is unavailable. An XWS rename appears as removal and addition.
 
-The archive stores an initial record and chronological patches for each card that changed. [releases.js](releases.js) reconstructs the two selected endpoints and removes net-zero changes. Swapping the versions reverses the price delta and additions/removals. Commit links still point to the historical edits. The live catalog only contains cards still present. The comparison includes removed cards and all formats.
+The archive stores an initial record and chronological patches for each card that changed. [releases.js](releases.js) reconstructs the two selected endpoints in chronological order and removes net-zero changes. Links with reversed versions open with the older release first. Commit links point to the historical edits. The live catalog only contains cards still present. The comparison includes removed cards and all formats.
 
 ### 3.3 Static files and loading
 
@@ -164,8 +166,8 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
 * **Design Specification Reference**: For exhaustive token tables, color mappings, font glyph charts, and interaction states, see [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ### 3.5 CI/CD & Automated Quality Gates (`.github/workflows/deploy-pages.yml`, `tests/pages.test.js`)
-* The Pages workflow runs on `release.published` and skips prereleases. It checks out the release SHA with full history, rebuilds the site and tests it before uploading `docs/`. Only the deployment job has Pages write and OIDC permissions.
-* Keep the Pages publishing source set to **GitHub Actions**. The `github-pages` environment accepts tag refs. Push and pull request workflows build and test the catalog without deploying it.
+* The Pages workflow runs on pushes to `master` and on `release.published` for stable releases. It checks out the triggering SHA with full history, rebuilds the site and tests it before uploading `docs/`. Both triggers share one concurrency group for the entire workflow. Only the deployment job has Pages write and OIDC permissions.
+* Keep the Pages publishing source set to **GitHub Actions**. The `github-pages` environment allows the `master` branch and release tags. Pull requests and pushes to other branches run the test workflow only.
 * **Jest Test Suite**:
   * Asserts all static files (`data.json`, `data.js`, `style.css`, font TTFs) exist and are non-empty.
   * Checks the rebuilt catalog version, typed change keys, format filtering, silhouette mappings and history cycles.
@@ -218,4 +220,4 @@ node scripts/generate-pages.js
 node node_modules/jest/bin/jest.js tests --ci --runInBand
 ```
 
-Open the HTML directly and over HTTP. Check that the first load skips the three optional bundles. Test a shared multi-select filter, open and close a card while loading, swap a release comparison and verify its links. On mobile, check both themes and the browser Back button.
+Open the HTML directly and over HTTP. Check that the first load skips the three optional bundles. Test a shared multi-select filter, open and close a card while loading, and verify that reversed comparison links open in chronological order. On mobile, check both themes and the browser Back button.

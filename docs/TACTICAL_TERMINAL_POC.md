@@ -63,7 +63,7 @@ Each visual element in the PoC directly maps to the seven reference images provi
 ## 3. Core Visual Elements of the PoC Architecture
 
 ### 3.1 CRT Cathode-Ray Screen Glass & Raster Scanlines
-* **Scanline Texture**: Implemented via a dual-layer CSS background on `body.terminal-theme::before` with a 3px vertical raster and faint RGB chromatic subpixel separation:
+* **Scanline Texture**: In `terminal.css`, `--crt-opacity` controls the interface (0.75) and `--crt-card-opacity` controls the card image (0.15). Opening the drawer moves the screen raster from `body::before` to `#modalBackdrop::before`. The image sits above it with its own raster on `.card-image-frame::after`. Both use the same texture:
   ```css
   background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
               linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));

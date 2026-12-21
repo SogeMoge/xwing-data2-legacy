@@ -207,7 +207,7 @@ npm run validate:tests -- --ci --runInBand
 git diff --check
 ```
 
-Use `npm run serve:pages` for a local preview. The public site updates when a stable GitHub Release is published. See [the release checklist](.agents/github-pages.md#4-publish-and-verify-a-release).
+Use `npm run serve:pages` for a local preview. The public site updates on pushes to `master` and publication of stable GitHub Releases. Site-only changes need no dataset version bump. See [the release checklist](.agents/github-pages.md#4-publish-and-verify-a-release).
 
 ### 6.3 Release & Versioning
 - This repository adheres to **Semantic Versioning (SemVer)**:

@@ -761,7 +761,7 @@
         { id: 'type', label: 'Type / Chassis', compact: 'Type', sortable: true },
         { id: 'cost', label: 'Current Points', compact: 'Points', sortable: true },
         { id: 'diff', label: 'Diff', sortable: true },
-        { id: 'prevPoints', label: 'Points in ' + appData.meta.balanceFrom, compact: appData.meta.balanceFrom, sortable: false },
+        { id: 'prevPoints', label: 'Points in ' + appData.meta.previousTag, compact: appData.meta.previousTag, sortable: false },
         { id: 'paramChanges', label: 'Parameter Changes', compact: 'Changes', sortable: false },
         { id: 'commit', label: 'Commit in Repo', compact: 'Commit', sortable: false }
       ];
@@ -1220,7 +1220,8 @@
         <div class="card-name-container">
           <span class="card-title">
             ${isPilot && item.initiative !== undefined && item.initiative !== null ? `<span class="pilot-init-badge init-${item.initiative}" title="Initiative ${item.initiative}">${item.initiative}</span>` : ''}
-            ${bullets} ${item.name} ${extraTag}
+            <span>${bullets ? `${bullets}&nbsp;` : ''}${item.name}</span>
+            ${extraTag}
           </span>
           ${item.caption ? `<span class="card-caption">${item.caption}</span>` : ''}
         </div>
@@ -1304,7 +1305,7 @@
     `;
   }
 
-  function renderShipStatsAndActions(ship) {
+  function renderShipStatsAndActions(ship, pilot) {
     if (!ship) return '';
 
     // Stats
@@ -1331,8 +1332,9 @@
 
     // Actions
     let actionsHtml = '';
-    if (ship.actions && Array.isArray(ship.actions)) {
-      actionsHtml = `<div class="ship-actions-bar">${ship.actions.map(a => {
+    const actions = pilot?.shipActions ?? ship.actions;
+    if (Array.isArray(actions)) {
+      actionsHtml = `<div class="ship-actions-bar">${actions.map(a => {
         const actKey = a.type.toLowerCase().replace(/[^a-z]/g, '');
         const meta = SYMBOL_MAP[actKey] || { glyph: a.type[0] };
         const diffCls = a.difficulty === 'Red' ? 'action-difficulty-red' : (a.difficulty === 'Purple' ? 'action-difficulty-purple' : 'action-difficulty-white');
@@ -1652,9 +1654,12 @@
 
     drawerTitle.innerHTML = `${titleGlyph} ${escapeHtml(item.name)}`;
 
-    const imgHtml = item.image ? `<img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />` : '';
+    const imgHtml = item.image ? `
+      <div class="card-image-frame">
+        <img class="card-image-preview" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+      </div>` : '';
 
-    const statsActionsHtml = ship ? renderShipStatsAndActions(ship) : '';
+    const statsActionsHtml = ship ? renderShipStatsAndActions(ship, item) : '';
     const dialHtml = ship ? renderManeuverDial(ship.dial) : '';
 
     const abilityHtml = item.ability ? `
@@ -1749,7 +1754,7 @@
     }
 
     const headers = ['Format', 'Type', 'Name', 'UpgradeBar', 'Restrictions', 'Keywords',
-      'CurrentPoints', 'ChangeVs' + appData.meta.balanceFrom, ...historyColumns().map(c => c.month)];
+      'CurrentPoints', 'ChangeVs' + appData.meta.previousTag, ...historyColumns().map(c => c.month)];
 
     const rows = items.map(item => {
       const isPilot = isPilotCard(item);
