@@ -2167,7 +2167,6 @@ body:has(#compareDialog[open]) { overflow: hidden; }
   height: 2.45rem;
 }
 #compareDialog label select { width: 100%; margin-top: 0.25rem; }
-#compareSwap { font-size: 1.15rem; padding: 0 0.7rem; height: 2.45rem; }
 #compareCount, #compareList small {
   display: block;
   font-size: 0.8rem;
@@ -2211,7 +2210,6 @@ body:has(#compareDialog[open]) { overflow: hidden; }
   #compareDialog[open] { gap: 0.55rem; }
   .compare-heading h2 { font-size: 1rem; }
   #compareDialog select, #compareFind { padding: 0 0.25rem; font-size: 0.8rem; }
-  #compareDialog #compareSwap { padding: 0 0.5rem; }
   .copy-link, #compareBtn { font-size: 0.72rem; padding: 0.4rem; }
   #compareList summary { font-size: 0.85rem; gap: 0.4rem; }
 }

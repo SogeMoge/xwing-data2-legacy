@@ -2,10 +2,10 @@
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
     "version": "3.13.0",
-    "generatedAt": "2026-12-20T21:17:04.291Z",
+    "generatedAt": "2026-12-21T09:51:48.870Z",
     "commit": {
-      "sha": "9c0cf0e",
-      "fullSha": "9c0cf0eaebfaa80648e0092e1c42a5a12ae38324",
+      "sha": "90bf05c",
+      "fullSha": "90bf05cd4cc5da7678a556a031e3cf20b6e56625",
       "date": "2026-12-21"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
@@ -617,2018 +617,8 @@
   ],
   "summaryChanges": [
     {
-      "key": "upgrade:q7astromech",
-      "name": "Q7 Astromech",
-      "xws": "q7astromech",
-      "kind": "upgrade",
-      "type": "Astromech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:passivesensors",
-      "name": "Passive Sensors",
-      "xws": "passivesensors",
-      "kind": "upgrade",
-      "type": "Sensor",
-      "prevPoints": "Initiative (0:4, 1:4, 2:4, 3:4, 4:5, 5:6, 6:7, 7:4, 8:4)",
-      "diff": null,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "Initiative (0:4, 1:4, 2:4, 3:4, 4:5, 5:6, 6:7, 7:4, 8:4)",
-          "newFormatted": "Initiative (0:3, 1:3, 2:3, 3:3, 4:4, 5:5, 6:5, 7:3, 8:3)",
-          "summary": "Points Initiative (0:4, 1:4, 2:4, 3:4, 4:5, 5:6, 6:7, 7:4, 8:4) → Initiative (0:3, 1:3, 2:3, 3:3, 4:4, 5:5, 6:5, 7:3, 8:3)",
-          "diff": null
-        }
-      ]
-    },
-    {
-      "key": "pilot:breach",
-      "name": "“Breach”",
-      "xws": "breach",
-      "kind": "pilot",
-      "type": "TIE/se Bomber",
-      "prevPoints": "37",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "37",
-          "newFormatted": "36",
-          "summary": "Points 37 → 36",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "upgrade:k2so",
-      "name": "K-2SO",
-      "xws": "k2so",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: rebelalliance",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "pilot:zeborrelios",
-      "name": "“Zeb” Orrelios",
-      "xws": "zeborrelios",
-      "kind": "pilot",
-      "type": "Attack Shuttle",
-      "prevPoints": "33",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "33",
-          "newFormatted": "32",
-          "summary": "Points 33 → 32",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:garvendreis-t65xwing",
-      "name": "Garven Dreis",
-      "xws": "garvendreis-t65xwing",
-      "kind": "pilot",
-      "type": "T-65 X-wing",
-      "prevPoints": "46",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "46",
-          "newFormatted": "45",
-          "summary": "Points 46 → 45",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:idenversio",
-      "name": "Iden Versio",
-      "xws": "idenversio",
-      "kind": "pilot",
-      "type": "TIE/ln Fighter",
-      "prevPoints": "42",
-      "diff": -2,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "42",
-          "newFormatted": "40",
-          "summary": "Points 42 → 40",
-          "diff": -2
-        }
-      ]
-    },
-    {
-      "key": "pilot:phlacarphoccprototype",
-      "name": "Phlac-Arphocc Prototype",
-      "xws": "phlacarphoccprototype",
-      "kind": "pilot",
-      "type": "Droid Tri-Fighter",
-      "prevPoints": "38",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "38",
-          "newFormatted": "37",
-          "summary": "Points 38 → 37",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:wilhufftarkin",
-      "name": "Wilhuff Tarkin",
-      "xws": "wilhufftarkin",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "29",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "29",
-          "newFormatted": "28",
-          "summary": "Points 29 → 28",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:contrail",
-      "name": "“Contrail”",
-      "xws": "contrail",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "31",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "31",
-          "newFormatted": "30",
-          "summary": "Points 31 → 30",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:klick",
-      "name": "“Klick”",
-      "xws": "klick",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "30",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "30",
-          "newFormatted": "29",
-          "summary": "Points 30 → 29",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "upgrade:r7a7",
-      "name": "R7-A7",
-      "xws": "r7a7",
-      "kind": "upgrade",
-      "type": "Astromech",
-      "prevPoints": "Agility (0:3, 1:3, 2:3, 3:5)",
-      "diff": null,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "Agility (0:3, 1:3, 2:3, 3:5)",
-          "newFormatted": "3",
-          "summary": "Points Agility (0:3, 1:3, 2:3, 3:5) → 3",
-          "diff": null
-        }
-      ]
-    },
-    {
-      "key": "upgrade:underslungblastercannon",
-      "name": "Underslung Blaster Cannon",
-      "xws": "underslungblastercannon",
-      "kind": "upgrade",
-      "type": "Cannon",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: resistance, keywords: X-wing",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:stabilizedsfoils",
-      "name": "Stabilized S-foils",
-      "xws": "stabilizedsfoils",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: asf01bwing",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:repulsorliftstabilizers",
-      "name": "Repulsorlift Stabilizers",
-      "xws": "repulsorliftstabilizers",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: hmpdroidgunship",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:alpha3bbesh",
-      "name": "Alpha-3B “Besh”",
-      "xws": "alpha3bbesh",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "0",
-      "diff": 1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "0",
-          "newFormatted": "1",
-          "summary": "Points 0 → 1",
-          "diff": 1
-        },
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: nimbusclassvwing",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:alpha3eesk",
-      "name": "Alpha-3E “Esk”",
-      "xws": "alpha3eesk",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: nimbusclassvwing",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:interceptbooster",
-      "name": "Intercept Booster",
-      "xws": "interceptbooster",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: droidtrifighter",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:maneuverassistmgk300",
-      "name": "Maneuver-Assist MGK-300",
-      "xws": "maneuverassistmgk300",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: tierbheavy",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:targetassistmgk300",
-      "name": "Target-Assist MGK-300",
-      "xws": "targetassistmgk300",
-      "kind": "upgrade",
-      "type": "Configuration",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "ships: tierbheavy",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:aaylasecura",
-      "name": "Aayla Secura",
-      "xws": "aaylasecura",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:agentterex",
-      "name": "Agent Terex",
-      "xws": "agentterex",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: firstorder",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:plokoon",
-      "name": "Plo Koon",
-      "xws": "plokoon",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:kitfisto",
-      "name": "Kit Fisto",
-      "xws": "kitfisto",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:yoda",
-      "name": "Yoda",
-      "xws": "yoda",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:fives",
-      "name": "“Fives”",
-      "xws": "fives",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:wolfpack",
-      "name": "Wolfpack",
-      "xws": "wolfpack",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:commandermalarus",
-      "name": "Commander Malarus",
-      "xws": "commandermalarus",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: firstorder",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:ghostcompany",
-      "name": "Ghost Company",
-      "xws": "ghostcompany",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic, action: type: Rotate Arc",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:commanderpyre",
-      "name": "Commander Pyre",
-      "xws": "commanderpyre",
-      "kind": "upgrade",
-      "type": "Crew",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: firstorder",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:clustermines",
-      "name": "Cluster Mines",
-      "xws": "clustermines",
-      "kind": "upgrade",
-      "type": "Device",
-      "prevPoints": "6",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "6",
-          "newFormatted": "5",
-          "summary": "Points 6 → 5",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "upgrade:sense",
-      "name": "Sense",
-      "xws": "sense",
-      "kind": "upgrade",
-      "type": "Force Power",
-      "prevPoints": "7",
-      "diff": -2,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "7",
-          "newFormatted": "5",
-          "summary": "Points 7 → 5",
-          "diff": -2
-        }
-      ]
-    },
-    {
-      "key": "upgrade:extrememaneuvers",
-      "name": "Extreme Maneuvers",
-      "xws": "extrememaneuvers",
-      "kind": "upgrade",
-      "type": "Force Power",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "sizes: Small, action: type: Boost",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:ahsokatano",
-      "name": "Ahsoka Tano",
-      "xws": "ahsokatano",
-      "kind": "upgrade",
-      "type": "Gunner",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:clonecaptainrex",
-      "name": "Clone Captain Rex",
-      "xws": "clonecaptainrex",
-      "kind": "upgrade",
-      "type": "Gunner",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: galacticrepublic",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:bobafett-gunner",
-      "name": "Boba Fett",
-      "xws": "bobafett-gunner",
-      "kind": "upgrade",
-      "type": "Gunner",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: separatistalliance, scumandvillainy",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:sabinewren-gunner",
-      "name": "Sabine Wren",
-      "xws": "sabinewren-gunner",
-      "kind": "upgrade",
-      "type": "Gunner",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: rebelalliance",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:coaxiumhyperfuel",
-      "name": "Coaxium Hyperfuel",
-      "xws": "coaxiumhyperfuel",
-      "kind": "upgrade",
-      "type": "Illicit",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "action: type: SLAM",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:falsetranspondercodes",
-      "name": "False Transponder Codes",
-      "xws": "falsetranspondercodes",
-      "kind": "upgrade",
-      "type": "Illicit",
-      "prevPoints": "3",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "3",
-          "newFormatted": "2",
-          "summary": "Points 3 → 2",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "upgrade:advancedsensors",
-      "name": "Advanced Sensors",
-      "xws": "advancedsensors",
-      "kind": "upgrade",
-      "type": "Sensor",
-      "prevPoints": "Base Size (S:13, M:11, L:9, H:0)",
-      "diff": null,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "Base Size (S:13, M:11, L:9, H:0)",
-          "newFormatted": "10",
-          "summary": "Points Base Size (S:13, M:11, L:9, H:0) → 10",
-          "diff": null
-        }
-      ]
-    },
-    {
-      "key": "upgrade:kalani",
-      "name": "Kalani",
-      "xws": "kalani",
-      "kind": "upgrade",
-      "type": "Tactical Relay",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: separatistalliance, solitary: Yes",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:crackshot",
-      "name": "Crack Shot",
-      "xws": "crackshot",
-      "kind": "upgrade",
-      "type": "Talent",
-      "prevPoints": "3",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "3",
-          "newFormatted": "2",
-          "summary": "Points 3 → 2",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "upgrade:targetingsynchronizer",
-      "name": "Targeting Synchronizer",
-      "xws": "targetingsynchronizer",
-      "kind": "upgrade",
-      "type": "Tech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "action: type: Lock",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:deuteriumpowercells",
-      "name": "Deuterium Power Cells",
-      "xws": "deuteriumpowercells",
-      "kind": "upgrade",
-      "type": "Tech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "factions: firstorder",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "upgrade:automatedtargetpriority",
-      "name": "Automated Target Priority",
-      "xws": "automatedtargetpriority",
-      "kind": "upgrade",
-      "type": "Tech",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "restrictions",
-          "type": "restrictions",
-          "label": "Restrictions",
-          "commit": {
-            "sha": "7d7f2b7",
-            "fullSha": "7d7f2b7c9504d0af7dfc55e2ea2daea3445755de",
-            "message": "feat: add missing upgrade card restrictions and support initiative restriction schema",
-            "date": "2026-09-27",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7d7f2b7c9504d0af7dfc55e2ea2daea3445755de"
-          },
-          "oldFormatted": "—",
-          "newFormatted": "initiative: max: 3",
-          "summary": "Restrictions updated"
-        }
-      ]
-    },
-    {
-      "key": "pilot:guildbountyhunter",
-      "name": "Guild Bounty Hunter",
-      "xws": "guildbountyhunter",
-      "kind": "pilot",
-      "type": "ST-70 Assault Ship",
-      "prevPoints": "46",
-      "diff": 1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "46",
-          "newFormatted": "47",
-          "summary": "Points 46 → 47",
-          "diff": 1
-        }
-      ]
-    },
-    {
-      "key": "pilot:idenversio-battleofyavin-lsl",
-      "name": "Iden Versio",
-      "xws": "idenversio-battleofyavin-lsl",
-      "kind": "pilot",
-      "type": "TIE/in Interceptor",
-      "prevPoints": "64",
-      "diff": -10,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "64",
-          "newFormatted": "54",
-          "summary": "Points 64 → 54",
-          "diff": -10
-        }
-      ]
-    },
-    {
-      "key": "pilot:lingaava",
-      "name": "Lin Gaava",
-      "xws": "lingaava",
-      "kind": "pilot",
-      "type": "TIE/fo Fighter",
-      "prevPoints": "30",
-      "diff": -2,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "30",
-          "newFormatted": "28",
-          "summary": "Points 30 → 28",
-          "diff": -2
-        }
-      ]
-    },
-    {
-      "key": "pilot:aurrasing",
-      "name": "Aurra Sing",
-      "xws": "aurrasing",
-      "kind": "pilot",
-      "type": "Firespray-class Patrol Craft",
-      "prevPoints": "75",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "75",
-          "newFormatted": "74",
-          "summary": "Points 75 → 74",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:klick-siegeofcoruscant",
-      "name": "“Klick”",
-      "xws": "klick-siegeofcoruscant",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "keywords",
-          "type": "keywords",
-          "label": "Keywords",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "Clone",
-          "newFormatted": "Clone, TIE",
-          "summary": "Keywords updated"
-        }
-      ]
-    },
-    {
-      "key": "pilot:klick-siegeofcoruscant-lsl",
-      "name": "“Klick”",
-      "xws": "klick-siegeofcoruscant-lsl",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "36",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "36",
-          "newFormatted": "35",
-          "summary": "Points 36 → 35",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:contrail-siegeofcoruscant-lsl",
-      "name": "“Contrail”",
-      "xws": "contrail-siegeofcoruscant-lsl",
-      "kind": "pilot",
-      "type": "Nimbus-class V-wing",
-      "prevPoints": "32",
-      "diff": -1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "32",
-          "newFormatted": "31",
-          "summary": "Points 32 → 31",
-          "diff": -1
-        }
-      ]
-    },
-    {
-      "key": "pilot:scythe6-battleoverendor-lsl",
-      "name": "Scythe 6",
-      "xws": "scythe6-battleoverendor-lsl",
-      "kind": "pilot",
-      "type": "TIE/ln Fighter",
-      "prevPoints": "42",
-      "diff": -8,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "42",
-          "newFormatted": "34",
-          "summary": "Points 42 → 34",
-          "diff": -8
-        }
-      ]
-    },
-    {
-      "key": "pilot:neradantels-wat1",
-      "name": "Nera Dantels",
-      "xws": "neradantels-wat1",
-      "kind": "pilot",
-      "type": "A/SF-01 B-wing",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:tarfful-wat1",
-      "name": "Tarfful",
-      "xws": "tarfful-wat1",
-      "kind": "pilot",
-      "type": "Auzituck Gunship",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:antocmerrick-wat1",
-      "name": "Antoc Merrick",
-      "xws": "antocmerrick-wat1",
-      "kind": "pilot",
-      "type": "T-65 X-wing",
-      "prevPoints": "45",
-      "diff": 2,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "45",
-          "newFormatted": "47",
-          "summary": "Points 45 → 47",
-          "diff": 2
-        },
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:riodurant-wat1",
-      "name": "Rio Durant",
-      "xws": "riodurant-wat1",
-      "kind": "pilot",
-      "type": "Customized YT-1300 Light Freighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:januskasmir-wat1",
-      "name": "Janus Kasmir",
-      "xws": "januskasmir-wat1",
-      "kind": "pilot",
-      "type": "HWK-290 Light Freighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:blacksunbodyguard-wat1",
-      "name": "Black Sun Bodyguard",
-      "xws": "blacksunbodyguard-wat1",
-      "kind": "pilot",
-      "type": "Kihraxz Fighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:captainyorr-wat1",
-      "name": "Captain Yorr",
-      "xws": "captainyorr-wat1",
-      "kind": "pilot",
-      "type": "Lambda-class T-4a Shuttle",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:carnorjax-wat1",
-      "name": "Carnor Jax",
-      "xws": "carnorjax-wat1",
-      "kind": "pilot",
-      "type": "TIE/in Interceptor",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:captainsaxton-wat1",
-      "name": "Captain Saxton",
-      "xws": "captainsaxton-wat1",
-      "kind": "pilot",
-      "type": "TIE/ph Phantom",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:jannah-wat1",
-      "name": "Jannah",
-      "xws": "jannah-wat1",
-      "kind": "pilot",
-      "type": "Resistance Transport",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:dj-wat1",
-      "name": "DJ",
-      "xws": "dj-wat1",
-      "kind": "pilot",
-      "type": "Resistance Transport Pod",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:torradoza-wat1",
-      "name": "Torra Doza",
-      "xws": "torradoza-wat1",
-      "kind": "pilot",
-      "type": "Fireball",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:fn2187-wat1",
-      "name": "FN-2187",
-      "xws": "fn2187-wat1",
-      "kind": "pilot",
-      "type": "TIE/fo Fighter",
-      "prevPoints": "28",
-      "diff": 1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "28",
-          "newFormatted": "29",
-          "summary": "Points 28 → 29",
-          "diff": 1
-        },
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:strife-wat1",
-      "name": "“Strife”",
-      "xws": "strife-wat1",
-      "kind": "pilot",
-      "type": "TIE/sf Fighter",
-      "prevPoints": "34",
-      "diff": 1,
-      "changes": [
-        {
-          "field": "cost",
-          "type": "cost",
-          "label": "Points",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "34",
-          "newFormatted": "35",
-          "summary": "Points 34 → 35",
-          "diff": 1
-        },
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:enricpryde-wat1",
-      "name": "Enric Pryde",
-      "xws": "enricpryde-wat1",
-      "kind": "pilot",
-      "type": "Upsilon-class command shuttle",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:00muplinkprototype-wat1",
-      "name": "00M Uplink Prototype",
-      "xws": "00muplinkprototype-wat1",
-      "kind": "pilot",
-      "type": "Vulture-class Droid Fighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:dfs420-wat1",
-      "name": "DFS-420",
-      "xws": "dfs420-wat1",
-      "kind": "pilot",
-      "type": "Vulture-class Droid Fighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:halliobas-wat1",
-      "name": "Hallio Bas",
-      "xws": "halliobas-wat1",
-      "kind": "pilot",
-      "type": "Belbullab-22 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:depabillaba-wat1",
-      "name": "Depa Billaba",
-      "xws": "depabillaba-wat1",
-      "kind": "pilot",
-      "type": "Delta-7 Aethersprite",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:rhysdallows-wat1",
-      "name": "Rhys Dallows",
-      "xws": "rhysdallows-wat1",
-      "kind": "pilot",
-      "type": "Naboo Royal N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
-      "key": "pilot:essaratill-wat1",
-      "name": "Essara Till",
-      "xws": "essaratill-wat1",
-      "kind": "pilot",
-      "type": "Naboo Royal N-1 Starfighter",
-      "prevPoints": "-",
-      "diff": null,
-      "changes": [
-        {
-          "field": "standard",
-          "type": "format",
-          "label": "Standard",
-          "commit": {
-            "sha": "13438c0",
-            "fullSha": "13438c0a6e20bf6187d5a92d762fada1dbc7ace0",
-            "message": "feat: apply September 2026 points and balance update",
-            "date": "2026-09-26",
-            "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/13438c0a6e20bf6187d5a92d762fada1dbc7ace0"
-          },
-          "oldFormatted": "No",
-          "newFormatted": "Yes",
-          "summary": "Added to Standard"
-        }
-      ]
-    },
-    {
       "key": "pilot:r5d4",
-      "name": "R5D4",
+      "name": "R5-D4",
       "xws": "r5d4",
       "kind": "pilot",
       "type": "Customized N-1 Starfighter",
@@ -3484,8 +1474,8 @@
       "limited": 1,
       "cost": 32,
       "pointsFormatted": "32",
-      "prevPoints": "33",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Turret",
@@ -6229,8 +4219,8 @@
       "limited": 1,
       "cost": 45,
       "pointsFormatted": "45",
-      "prevPoints": "46",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Torpedo",
@@ -7134,8 +5124,8 @@
       "limited": 1,
       "cost": 47,
       "pointsFormatted": "47",
-      "prevPoints": "45",
-      "diff": 2,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Torpedo",
@@ -8700,7 +6690,7 @@
     {
       "key": "pilot:r5d4",
       "xws": "r5d4",
-      "name": "R5D4",
+      "name": "R5-D4",
       "caption": "Frightened Astromech",
       "initiative": 0,
       "limited": 1,
@@ -11710,8 +9700,8 @@
       "limited": 2,
       "cost": 47,
       "pointsFormatted": "47",
-      "prevPoints": "46",
-      "diff": 1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Crew",
         "Crew",
@@ -13924,8 +11914,8 @@
       "limited": 1,
       "cost": 54,
       "pointsFormatted": "54",
-      "prevPoints": "64",
-      "diff": -10,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Modification"
@@ -15469,8 +13459,8 @@
       "limited": 1,
       "cost": 40,
       "pointsFormatted": "40",
-      "prevPoints": "42",
-      "diff": -2,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Modification"
@@ -16127,8 +14117,8 @@
       "limited": 1,
       "cost": 34,
       "pointsFormatted": "34",
-      "prevPoints": "42",
-      "diff": -8,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [],
       "standardLoadout": null,
       "standard": true,
@@ -20658,8 +18648,8 @@
       "limited": 1,
       "cost": 28,
       "pointsFormatted": "28",
-      "prevPoints": "30",
-      "diff": -2,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Modification",
@@ -20689,8 +18679,8 @@
       "limited": 1,
       "cost": 29,
       "pointsFormatted": "29",
-      "prevPoints": "28",
-      "diff": 1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Modification",
         "Tech"
@@ -20922,8 +18912,8 @@
       "limited": 1,
       "cost": 35,
       "pointsFormatted": "35",
-      "prevPoints": "34",
-      "diff": 1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Sensor",
@@ -21586,8 +19576,8 @@
       "limited": 1,
       "cost": 36,
       "pointsFormatted": "36",
-      "prevPoints": "37",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Tech",
@@ -23556,8 +21546,8 @@
       "limited": 2,
       "cost": 37,
       "pointsFormatted": "37",
-      "prevPoints": "38",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Sensor",
@@ -24332,8 +22322,8 @@
       "limited": 1,
       "cost": 74,
       "pointsFormatted": "74",
-      "prevPoints": "75",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Force Power",
         "Cannon",
@@ -27114,8 +25104,8 @@
       "limited": 1,
       "cost": 28,
       "pointsFormatted": "28",
-      "prevPoints": "29",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Astromech",
@@ -27179,8 +25169,8 @@
       "limited": 1,
       "cost": 30,
       "pointsFormatted": "30",
-      "prevPoints": "31",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Astromech",
@@ -27212,8 +25202,8 @@
       "limited": 1,
       "cost": 29,
       "pointsFormatted": "29",
-      "prevPoints": "30",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Astromech",
@@ -27341,8 +25331,8 @@
       "limited": 1,
       "cost": 35,
       "pointsFormatted": "35",
-      "prevPoints": "36",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Astromech",
@@ -27407,8 +25397,8 @@
       "limited": 1,
       "cost": 31,
       "pointsFormatted": "31",
-      "prevPoints": "32",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "slots": [
         "Talent",
         "Astromech",
@@ -28698,7 +26688,7 @@
         "value": 3
       },
       "pointsFormatted": "3",
-      "prevPoints": "Agility (0:3, 1:3, 2:3, 3:5)",
+      "prevPoints": "-",
       "diff": null,
       "type": "Astromech",
       "slotFontGlyph": "A",
@@ -30478,8 +28468,8 @@
         "value": 1
       },
       "pointsFormatted": "1",
-      "prevPoints": "0",
-      "diff": 1,
+      "prevPoints": "-",
+      "diff": null,
       "type": "Configuration",
       "slotFontGlyph": "n",
       "slots": [
@@ -35227,8 +33217,8 @@
         "value": 5
       },
       "pointsFormatted": "5",
-      "prevPoints": "6",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "type": "Device",
       "slotFontGlyph": "B",
       "slots": [
@@ -35383,8 +33373,8 @@
         "value": 5
       },
       "pointsFormatted": "5",
-      "prevPoints": "7",
-      "diff": -2,
+      "prevPoints": "-",
+      "diff": null,
       "type": "Force Power",
       "slotFontGlyph": "F",
       "slots": [
@@ -37556,8 +35546,8 @@
         "value": 2
       },
       "pointsFormatted": "2",
-      "prevPoints": "3",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "type": "Illicit",
       "slotFontGlyph": "I",
       "slots": [
@@ -39026,7 +37016,7 @@
         "value": 10
       },
       "pointsFormatted": "10",
-      "prevPoints": "Base Size (S:13, M:11, L:9, H:0)",
+      "prevPoints": "-",
       "diff": null,
       "type": "Sensor",
       "slotFontGlyph": "S",
@@ -39147,7 +37137,7 @@
         }
       },
       "pointsFormatted": "Initiative (0:3, 1:3, 2:3, 3:3, 4:4, 5:5, 6:5, 7:3, 8:3)",
-      "prevPoints": "Initiative (0:4, 1:4, 2:4, 3:4, 4:5, 5:6, 6:7, 7:4, 8:4)",
+      "prevPoints": "-",
       "diff": null,
       "type": "Sensor",
       "slotFontGlyph": "S",
@@ -39390,8 +37380,8 @@
         "value": 2
       },
       "pointsFormatted": "2",
-      "prevPoints": "3",
-      "diff": -1,
+      "prevPoints": "-",
+      "diff": null,
       "type": "Talent",
       "slotFontGlyph": "E",
       "slots": [

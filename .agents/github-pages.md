@@ -10,7 +10,7 @@ Use this guide for changes to the points catalog, historical prices, comparison 
 | Start a balance cycle | Card data, [points calendar](../scripts/points-calendar.js), version files and [change report](../changelog/) | Newest month, previous balance tag and expected deltas |
 | Restore a historical price without a matching tag | [Retrospective](../data/retrospective/points_history.json) and the calendar if the month is missing | Correct card type, source month and evidence for the value |
 | Change table behavior | [Catalog and filters](../docs/catalog.js), [app](../docs/app.js), [routes](../docs/routes.js) or [bundle loader](../docs/bundles.js) | Search, counts, links and CSV agree |
-| Change release comparisons | [Snapshot reader](../scripts/release-snapshots.js), [commit tracing](../scripts/analyze-release.js), [comparison logic](../docs/releases.js) or [dialog](../docs/comparison.js) | Additions, removals, reverse comparisons and per-field commits |
+| Change release comparisons | [Snapshot reader](../scripts/release-snapshots.js), [commit tracing](../scripts/analyze-release.js), [comparison logic](../docs/releases.js) or [dialog](../docs/comparison.js) | Additions, removals, chronological order and per-field commits |
 | Change the UI | [HTML](../docs/index.html), [base CSS](../docs/style.css), [HUD CSS](../docs/terminal.css) and [design system](../docs/DESIGN_SYSTEM.md) | Both themes at phone and desktop widths |
 
 Work on the requested feature branch. Preserve existing edits and submit changes to `master` through a pull request. Run commands from the repository root.
@@ -44,7 +44,7 @@ If the checkout is shallow, run `git fetch --unshallow origin --tags`. The build
 node .agents/skills/update-xwing-data2-legacy/scripts/validate_points_update.js path/to/points-manifest.json changelog/YYYY-MM-points-update.md
 ```
 
-For example, `cycle('2026-09', '3.11.0')` follows the March balance tag `3.10.0`. At release `3.12.0`, **Recent Changes** still compares `3.10.0` with `3.12.0`. The **Compare releases** dialog can isolate `3.11.0` to `3.12.0`.
+For example, `cycle('2026-09', '3.11.0')` follows the March balance tag `3.10.0`. At release `3.13.0`, **Recent Changes** shows changes since `3.12.0`. **Compare releases** opens with **From** set to `3.12.0` and **To** set to `3.13.0`. The balance calendar still controls the history columns.
 
 ### Historical corrections
 
@@ -81,7 +81,7 @@ Run `npm run serve:pages` or open `docs/index.html` directly. Exercise both path
 | `#tab=upgrades&q=roiling+anger` | One standalone card. Export CSV and confirm the same row. |
 | `#tab=galacticempire&card=pilot%3Amajorvynder` | The pilot drawer opens. Copy the link, reload and verify the same card. |
 | `#tab=rebelalliance&card=pilot%3Aadonfox-battleoverendor` | The March 2024 price is attributed to the dated update. |
-| `#tab=changes&from=3.10.0&to=3.12.0&find=alpha3bbesh` | Expanding the card shows separate price and restriction commits. Swapping versions reverses the price delta. |
+| `#tab=changes&from=3.12.0&to=3.10.0&find=alpha3bbesh` | The URL and selectors show 3.10.0 to 3.12.0. Expanding the card shows the price rise from 0 to 1 and separate price and restriction commits. |
 
 Check the active section, multi-select filters, **Clear filters** and **Show History** in both themes. Export the filtered table with history enabled and check the `YYYY-MM` columns. The direct file preview's **Copy link** uses the public host. Keep the local address when testing unpublished changes.
 

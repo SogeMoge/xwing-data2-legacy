@@ -83,7 +83,9 @@ flowchart TD
 
 ### 3.1 Balance calendar and prices
 
-[points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry. Recent Changes compares the preceding balance tag to the catalog version, so a later wording or restriction change keeps the earlier points change visible. If the manifest version has no tag yet, the build uses committed HEAD for that endpoint. The comparison dropdown only includes reachable numerical tags from the first supported cycle through the manifest version.
+[points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry.
+
+Recent Changes, card deltas and CSV exports compare the immediately preceding release to the catalog version. If the manifest version has no tag yet, the build compares the latest tag to committed HEAD. The comparison dialog lists reachable numerical tags through the manifest version, newest first. It defaults to the previous tag in From and the latest tag in To. Each selector disables choices that would make From equal to or newer than To.
 
 Both [generate-data.js](../scripts/generate-data.js) and [build-retrospective-baseline.js](../scripts/build-retrospective-baseline.js) read the same calendar. The latter rewrites the repository baseline explicitly. The normal Pages build reads it without modifying it.
 
@@ -108,7 +110,7 @@ Tagged snapshots must parse strictly. For intermediate revisions only, the reade
 
 For each changed field the generator follows parents with the same value through formatting commits and merges. It records the commit that introduced the value. If multiple parents have the same value, Git parent order breaks the tie. When evidence is incomplete the UI says the source is unavailable. An XWS rename appears as removal and addition.
 
-The archive stores an initial record and chronological patches for each card that changed. [releases.js](releases.js) reconstructs the two selected endpoints and removes net-zero changes. Swapping the versions reverses the price delta and additions/removals. Commit links still point to the historical edits. The live catalog only contains cards still present. The comparison includes removed cards and all formats.
+The archive stores an initial record and chronological patches for each card that changed. [releases.js](releases.js) reconstructs the two selected endpoints in chronological order and removes net-zero changes. Links with reversed versions open with the older release first. Commit links point to the historical edits. The live catalog only contains cards still present. The comparison includes removed cards and all formats.
 
 ### 3.3 Static files and loading
 
@@ -218,4 +220,4 @@ node scripts/generate-pages.js
 node node_modules/jest/bin/jest.js tests --ci --runInBand
 ```
 
-Open the HTML directly and over HTTP. Check that the first load skips the three optional bundles. Test a shared multi-select filter, open and close a card while loading, swap a release comparison and verify its links. On mobile, check both themes and the browser Back button.
+Open the HTML directly and over HTTP. Check that the first load skips the three optional bundles. Test a shared multi-select filter, open and close a card while loading, and verify that reversed comparison links open in chronological order. On mobile, check both themes and the browser Back button.

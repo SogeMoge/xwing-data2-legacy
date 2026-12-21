@@ -102,6 +102,14 @@ describe('GitHub Pages & Data Generator Validation', () => {
     }
   });
 
+  test('R5-D4 keeps its pilot ID and hyphenated display name', () => {
+    const { pilots, summaryChanges } = require('../docs/data.json');
+    expect(pilots.find(p => p.key === 'pilot:r5d4')).toMatchObject({ name: 'R5-D4', xws: 'r5d4' });
+    for (const change of summaryChanges.filter(c => c.key === 'pilot:r5d4')) {
+      expect(change.name).toBe('R5-D4');
+    }
+  });
+
   test('history.json and history.js contain valid partitioned retrospective matrix', () => {
     const historyJsonPath = path.join(docsDir, 'history.json');
     const historyJsPath = path.join(docsDir, 'history.js');
@@ -144,13 +152,33 @@ describe('GitHub Pages & Data Generator Validation', () => {
     expect(data.summaryChanges.filter(c => !cards.has(c.key))).toEqual([]);
   });
 
-  test('A later restriction edit preserves the balance cycle cost change', () => {
+  test('Recent Changes contains only listed cards changed since the preceding release', () => {
     const data = require('../docs/data.json');
-    if (data.meta.latestTag !== '3.12.0') return;
-    const besh = data.summaryChanges.find(c => c.key === 'upgrade:alpha3bbesh');
-    expect(besh.changes.map(c => c.type)).toEqual(expect.arrayContaining(['cost', 'restrictions']));
-    expect(besh.prevPoints).toBe('0');
-    expect(besh.diff).toBe(1);
+    const archive = require('../docs/releases-archive.json');
+    const { compare } = require('../docs/releases');
+    const { isLoadoutOnly } = require('../docs/catalog');
+    const [previous, current] = archive.tags.slice(-2);
+    expect(data.meta.previousTag).toBe(previous);
+    expect(data.meta.latestTag).toBe(current);
+    const expected = Object.values(compare(archive, previous, current))
+      .filter(change => change.after && !isLoadoutOnly(change.after));
+    expect(data.summaryChanges.map(c => c.key).sort()).toEqual(expected.map(c => c.key).sort());
+    const byKey = new Map(expected.map(c => [c.key, c.changes]));
+    for (const card of [...data.pilots, ...data.upgrades]) {
+      const cost = byKey.get(card.key)?.find(c => c.type === 'cost');
+      expect(card.prevPoints).toBe(cost?.oldFormatted ?? '-');
+      expect(card.diff).toBe(cost?.diff ?? null);
+    }
+  });
+
+  test('A custom comparison can span a price change and a later restriction edit', () => {
+    const { compare } = require('../docs/releases');
+    const archive = require('../docs/releases-archive.json');
+    const besh = compare(archive, '3.10.0', '3.12.0')['upgrade:alpha3bbesh'];
+    expect(besh.changes).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'cost', oldFormatted: '0', diff: 1 }),
+      expect.objectContaining({ type: 'restrictions' })
+    ]));
   });
 
   test('Ship mappings use the actual silhouettes in the bundled font', () => {

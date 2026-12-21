@@ -181,7 +181,15 @@ test('Changing the same file later leaves each field linked to its own commit', 
     sha => sha === 'base' ? 0 : 1)).toBe('topic');
 });
 
-test('Comparisons handle reverts, removals, new cards and variable costs in both directions', () => {
+test('Comparison links always open in release order and preserve search and filters', () => {
+  const { parseRoute, buildRoute } = require('../docs/routes');
+  const route = parseRoute('#from=3.10.0&to=3.9.1&find=ace&filter=cost', data);
+  expect(route).toMatchObject({ from: '3.9.1', to: '3.10.0', find: 'ace', filter: 'cost' });
+  expect(parseRoute(buildRoute(route), data)).toMatchObject({ from: '3.9.1', to: '3.10.0' });
+  expect(parseRoute('#from=3.10.0&to=3.10.0', data).from).toBeUndefined();
+});
+
+test('Comparisons always show changes from the older release to the newer one', () => {
   const { compare } = require('../docs/releases');
   const card = { name: 'Ace', type: 'X-wing', cost: 0, slots: [] };
   const archive = {
@@ -204,8 +212,9 @@ test('Comparisons handle reverts, removals, new cards and variable costs in both
   expect(diff['upgrade:ace'].changes[0].type).toBe('removed');
   expect(diff['pilot:new'].changes[0].type).toBe('added');
   expect(diff['upgrade:var'].changes[0].newFormatted).toContain('H:2');
-  expect(compare(archive, 'b', 'a')['pilot:ace'].changes.find(c => c.type === 'cost').diff).toBe(-5);
-  expect(compare(archive, 'c', 'a')['upgrade:ace'].changes[0].type).toBe('added');
+  expect(compare(archive, 'b', 'a')['pilot:ace'].changes.find(c => c.type === 'cost').diff).toBe(5);
+  expect(compare(archive, 'b', 'c')['pilot:ace'].changes.find(c => c.type === 'cost').diff).toBe(-5);
+  expect(compare(archive, 'c', 'a')).toEqual(diff);
   expect(compare(archive, 'b', 'b')).toEqual({});
   expect(() => compare(archive, 'bad', 'c')).toThrow();
 });

@@ -761,7 +761,7 @@
         { id: 'type', label: 'Type / Chassis', compact: 'Type', sortable: true },
         { id: 'cost', label: 'Current Points', compact: 'Points', sortable: true },
         { id: 'diff', label: 'Diff', sortable: true },
-        { id: 'prevPoints', label: 'Points in ' + appData.meta.balanceFrom, compact: appData.meta.balanceFrom, sortable: false },
+        { id: 'prevPoints', label: 'Points in ' + appData.meta.previousTag, compact: appData.meta.previousTag, sortable: false },
         { id: 'paramChanges', label: 'Parameter Changes', compact: 'Changes', sortable: false },
         { id: 'commit', label: 'Commit in Repo', compact: 'Commit', sortable: false }
       ];
@@ -1753,7 +1753,7 @@
     }
 
     const headers = ['Format', 'Type', 'Name', 'UpgradeBar', 'Restrictions', 'Keywords',
-      'CurrentPoints', 'ChangeVs' + appData.meta.balanceFrom, ...historyColumns().map(c => c.month)];
+      'CurrentPoints', 'ChangeVs' + appData.meta.previousTag, ...historyColumns().map(c => c.month)];
 
     const rows = items.map(item => {
       const isPilot = isPilotCard(item);

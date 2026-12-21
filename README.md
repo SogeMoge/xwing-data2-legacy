@@ -22,13 +22,13 @@ The table includes independently priced upgrades, even at zero points. Upgrades 
 
 | Question | Where to look |
 | --- | --- |
-| What changed in the current balance cycle? | **Recent Changes** compares the current catalog with the preceding balance tag. Later rules edits stay visible alongside points changes. Open a row for the commit behind each field. |
+| What changed in the latest release? | **Recent Changes** shows cards added or updated since the immediately preceding release. Open a row for the commit behind each field. |
 | When did this price change? | Choose **Show History** for dated columns or open the card for a timeline. A signed difference compares adjacent cycles with numeric prices. An empty cell means the price is unknown. |
-| How do two releases differ? | Choose **Compare releases**, set **From** and **To**, then search by name or XWS ID. Filter for points, parameters, additions or removals. Expand a row for old and new values. The comparison covers all formats. |
+| How do two releases differ? | **Compare releases** opens with the previous release in **From** and the latest release in **To**. To compare older releases, choose the earlier version in **From** first, then a later version in **To**. Search by name or XWS ID and filter by change type across all formats. |
 
 The timeline identifies the source of each price. A version is a release tag. A month such as **Mar 2024 update** identifies a price without a matching tagged value. The **Dec 22** column uses **2.5.3 baseline** where available. Only tagged versions appear in the release selectors.
 
-For example, [compare Alpha-3B “Besh” from 3.10.0 to 3.12.0](https://sogemoge.github.io/xwing-data2-legacy/#tab=changes&from=3.10.0&to=3.12.0&find=alpha3bbesh). Expand the row to see the price rise from 0 to 1 and the separate restriction change. Swap the versions to reverse the comparison.
+For example, [compare Alpha-3B “Besh” from 3.10.0 to 3.12.0](https://sogemoge.github.io/xwing-data2-legacy/#tab=changes&from=3.10.0&to=3.12.0&find=alpha3bbesh). Expand the row to see the price rise from 0 to 1 and the separate restriction change.
 
 ### Share or export
 

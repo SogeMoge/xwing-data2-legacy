@@ -60,7 +60,7 @@ const XWingReleases = (() => {
     return change;
   }
 
-  // Events are chronological patches. Compare endpoints, including for reverse comparisons.
+  // Always report changes introduced by the newer release, even for legacy links.
   function compare(archive, from, to) {
     const start = archive.tags.indexOf(from);
     const end = archive.tags.indexOf(to);
@@ -70,13 +70,13 @@ const XWingReleases = (() => {
     const lo = Math.min(start, end);
     const hi = Math.max(start, end);
     for (const [key, events] of Object.entries(archive.cards)) {
-      let left = null;
-      let right = null;
+      let before = null;
+      let after = null;
       const sources = {};
       for (const { at, set, sources: edits } of events) {
         if (at > hi) break;
-        right = set ? { ...right, ...set } : null;
-        if (at <= lo) left = right;
+        after = set ? { ...after, ...set } : null;
+        if (at <= lo) before = after;
         else {
           if (edits?.card) {
             for (const field of Object.keys(sources)) delete sources[field];
@@ -84,8 +84,7 @@ const XWingReleases = (() => {
           Object.assign(sources, edits);
         }
       }
-      if (left === right) continue;
-      const [before, after] = start < end ? [left, right] : [right, left];
+      if (before === after) continue;
       const fields = !before || !after ? ['card'] :
         [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(field =>
           JSON.stringify(before[field] ?? null) !== JSON.stringify(after[field] ?? null));
