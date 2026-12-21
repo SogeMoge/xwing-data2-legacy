@@ -44,7 +44,7 @@ If the checkout is shallow, run `git fetch --unshallow origin --tags`. The build
 node .agents/skills/update-xwing-data2-legacy/scripts/validate_points_update.js path/to/points-manifest.json changelog/YYYY-MM-points-update.md
 ```
 
-For example, `cycle('2026-09', '3.11.0')` follows the March balance tag `3.10.0`. At release `3.13.0`, **Recent Changes** shows changes since `3.12.0`. **Compare releases** opens with **From** set to `3.12.0` and **To** set to `3.13.0`. The balance calendar still controls the history columns.
+**Recent Changes** uses the latest tag of the previous minor series. Both `3.13.0` and `3.13.1` compare against `3.12.0`. For `3.10.0` the baseline is `3.9.1`. **Compare releases** still opens with the two latest tags. The balance calendar controls the history columns.
 
 ### Historical corrections
 

@@ -33,7 +33,7 @@
     "3.11.0",
     "3.12.0",
     "3.13.0",
-    "HEAD"
+    "3.13.1"
   ],
   "cards": {
     "pilot:captainnym": [
@@ -66894,7 +66894,7 @@
           "name": "R5-D4"
         },
         "sources": {
-          "name": "90bf05cd4cc5da7678a556a031e3cf20b6e56625"
+          "name": "7c3764f7191ddf7929a94cae5c97c3a3209806a5"
         }
       }
     ],
@@ -67714,12 +67714,12 @@
       "date": "2026-12-18",
       "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/f9cad139808288532e2b91e395ac16a221ee6b1f"
     },
-    "90bf05cd4cc5da7678a556a031e3cf20b6e56625": {
-      "sha": "90bf05c",
-      "fullSha": "90bf05cd4cc5da7678a556a031e3cf20b6e56625",
-      "message": "fix: typo in R5-D4 display name",
+    "7c3764f7191ddf7929a94cae5c97c3a3209806a5": {
+      "sha": "7c3764f",
+      "fullSha": "7c3764f7191ddf7929a94cae5c97c3a3209806a5",
+      "message": "3.13.1 — Correct R5-D4’s name, show pilot actions and fix release comparisons (#47)",
       "date": "2026-12-21",
-      "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/90bf05cd4cc5da7678a556a031e3cf20b6e56625"
+      "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7c3764f7191ddf7929a94cae5c97c3a3209806a5"
     }
   }
 }

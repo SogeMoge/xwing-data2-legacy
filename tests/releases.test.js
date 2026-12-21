@@ -60,6 +60,22 @@ test('The balance calendar distinguishes release tags from stored columns', () =
   expect(data.releaseTags).not.toContain('xwing-2.0');
 });
 
+test('Recent Changes keeps the previous minor baseline across tagged and pending patches', () => {
+  const { getReleasePlan } = require('../scripts/points-calendar');
+  const tags = ['3.13.1', '3.12.0', '3.13.0', '3.11.0'];
+  expect(getReleasePlan(tags, '3.13.0').prevTag).toBe('3.12.0');
+  expect(getReleasePlan(tags, '3.13.1').prevTag).toBe('3.12.0');
+  expect(getReleasePlan(tags, '3.13.2')).toMatchObject({ currTag: 'HEAD', prevTag: '3.12.0' });
+  expect(getReleasePlan(tags, '3.14.0').prevTag).toBe('3.13.1');
+});
+
+test('Recent Changes uses the last available patch even across gaps in minor versions', () => {
+  const { getReleasePlan } = require('../scripts/points-calendar');
+  const tags = ['3.9.0', '3.9.1', '3.10.0', '3.10.2', '3.10.10', '3.12.0', '3.12.1'];
+  expect(getReleasePlan(tags, '3.10.0').prevTag).toBe('3.9.1');
+  expect(getReleasePlan(tags, '3.12.1').prevTag).toBe('3.10.10');
+});
+
 test('Release windows follow the calendar across hotfixes and new balance cycles', () => {
   const { getReleasePlan } = require('../scripts/points-calendar');
   const tags = ['3.10.0', '3.11.0', '3.12.0', '3.13.0'];

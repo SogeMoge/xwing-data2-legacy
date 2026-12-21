@@ -22,7 +22,7 @@ The table includes independently priced upgrades, even at zero points. Upgrades 
 
 | Question | Where to look |
 | --- | --- |
-| What changed in the latest release? | **Recent Changes** shows cards added or updated since the immediately preceding release. Open a row for the commit behind each field. |
+| What changed in this minor release series? | **Recent Changes** compares the current catalog with the last patch of the previous minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. Open a row for the commit behind each field. |
 | When did this price change? | Choose **Show History** for dated columns or open the card for a timeline. A signed difference compares adjacent cycles with numeric prices. An empty cell means the price is unknown. |
 | How do two releases differ? | **Compare releases** opens with the previous release in **From** and the latest release in **To**. To compare older releases, choose the earlier version in **From** first, then a later version in **To**. Search by name or XWS ID and filter by change type across all formats. |
 

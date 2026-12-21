@@ -33,7 +33,10 @@ function getReleasePlan(tags, version, calendar = cycles) {
     byVersion(t, calendar.at(-1).tag) >= 0 && byVersion(t, version) <= 0).sort(byVersion);
   const tagged = releaseTags.at(-1) === version;
   const currTag = tagged ? version : 'HEAD';
-  const prevTag = releaseTags.at(tagged ? -2 : -1) || currTag;
+  // Keep the entire current minor series visible, including in an untagged preview.
+  const series = version.slice(0, version.lastIndexOf('.') + 1);
+  const prevTag = releaseTags.findLast(tag => !tag.startsWith(series))
+    || releaseTags.at(tagged ? -2 : -1) || currTag;
   const visible = calendar.filter(c => !c.tag || byVersion(c.tag, version) <= 0)
     .map(c => c.tag === version ? { ...c, tag: currTag } : c);
   const active = visible.filter(c => c.tag);
