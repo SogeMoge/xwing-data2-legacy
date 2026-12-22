@@ -83,7 +83,11 @@ flowchart TD
 
 ### 3.1 Balance calendar and prices
 
-[points-calendar.js](../scripts/points-calendar.js) defines the balance cycles in descending date order. Prepend one entry when a new balance cycle starts. A patch release needs no calendar entry.
+[points-calendar.js](../scripts/points-calendar.js) preserves the historical calendar through December 2025 (3.9.0). For each subsequent reachable `X.Y.0` release through the manifest version, it compares the release with the immediately preceding numeric tag, including patches. A pending `X.Y.0` uses committed HEAD. Patch releases never create columns.
+
+* One newly added `changelog/YYYY-MM-points-update.md` defines the effective month, even for an update limited to parameters. For example, 3.10.0 shipped in September with a March 2026 report. Editing an existing report has no effect. Multiple new reports in one release fail the build because the snapshot cannot distinguish their prices.
+* Without a report, the build uses the release commit's month if an existing typed card has a price in both snapshots and its price changed. This includes zero and variable prices. Additions, removals and wording changes alone do not start a cycle.
+* The calendar sorts months newest first. If two balance releases share a month, the later version supplies that column. The comparison dialog keeps both tags.
 
 Recent Changes, card deltas and CSV exports use the newest reachable tag before the manifest's major.minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. If no earlier series exists, the build falls back to the preceding tag when available. Untagged previews use committed HEAD as the newer endpoint.
 

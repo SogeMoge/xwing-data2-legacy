@@ -170,8 +170,8 @@ describe('GitHub Pages & Data Generator Validation', () => {
     const archive = require('../docs/releases-archive.json');
     const { compare } = require('../docs/releases');
     const { isLoadoutOnly } = require('../docs/catalog');
-    const { getReleasePlan } = require('../scripts/points-calendar');
-    const { prevTag: previous } = getReleasePlan(archive.tags, data.meta.version);
+    const { getReleaseWindow } = require('../scripts/points-calendar');
+    const { prevTag: previous } = getReleaseWindow(archive.tags, data.meta.version);
     const current = archive.tags.at(-1);
     expect(data.meta.previousTag).toBe(previous);
     expect(data.meta.latestTag).toBe(current);

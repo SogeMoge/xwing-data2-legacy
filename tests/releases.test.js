@@ -56,6 +56,8 @@ test('The balance calendar distinguishes release tags from stored columns', () =
   expect(data.cycles.map(c => c.label)).toEqual(data.historyCycles);
   expect(data.cycles.find(c => c.label === 'Mar 23').tag).toBeNull();
   expect(data.cycles.find(c => c.label === 'Sep 26').tag).toBe('3.11.0');
+  expect(data.cycles.find(c => c.label === 'Mar 26').tag).toBe('3.10.0');
+  expect(data.cycles.some(c => ['3.12.0', '3.13.0', '3.13.1'].includes(c.tag))).toBe(false);
   expect(data.releaseTags).toContain('3.9.1');
   expect(data.releaseTags).not.toContain('xwing-2.0');
 });
@@ -68,35 +70,63 @@ test('The default comparison uses the latest published tag and the previous mino
 });
 
 test('Recent Changes keeps the previous minor baseline across tagged and pending patches', () => {
-  const { getReleasePlan } = require('../scripts/points-calendar');
+  const { getReleaseWindow } = require('../scripts/points-calendar');
   const tags = ['3.13.1', '3.12.0', '3.13.0', '3.11.0'];
-  expect(getReleasePlan(tags, '3.13.0').prevTag).toBe('3.12.0');
-  expect(getReleasePlan(tags, '3.13.1').prevTag).toBe('3.12.0');
-  expect(getReleasePlan(tags, '3.13.2')).toMatchObject({ currTag: 'HEAD', prevTag: '3.12.0' });
-  expect(getReleasePlan(tags, '3.14.0').prevTag).toBe('3.13.1');
+  expect(getReleaseWindow(tags, '3.13.0').prevTag).toBe('3.12.0');
+  expect(getReleaseWindow(tags, '3.13.1').prevTag).toBe('3.12.0');
+  expect(getReleaseWindow(tags, '3.13.2')).toMatchObject({ currTag: 'HEAD', prevTag: '3.12.0' });
+  expect(getReleaseWindow(tags, '3.14.0').prevTag).toBe('3.13.1');
 });
 
 test('Recent Changes uses the last available patch even across gaps in minor versions', () => {
-  const { getReleasePlan } = require('../scripts/points-calendar');
+  const { getReleaseWindow } = require('../scripts/points-calendar');
   const tags = ['3.9.0', '3.9.1', '3.10.0', '3.10.2', '3.10.10', '3.12.0', '3.12.1'];
-  expect(getReleasePlan(tags, '3.10.0').prevTag).toBe('3.9.1');
-  expect(getReleasePlan(tags, '3.12.1').prevTag).toBe('3.10.10');
+  expect(getReleaseWindow(tags, '3.10.0').prevTag).toBe('3.9.1');
+  expect(getReleaseWindow(tags, '3.12.1').prevTag).toBe('3.10.10');
 });
 
-test('Release windows follow the calendar across hotfixes and new balance cycles', () => {
+test('A dated report overrides the commit month and follows the preview through publication', () => {
   const { getReleasePlan } = require('../scripts/points-calendar');
-  const tags = ['3.10.0', '3.11.0', '3.12.0', '3.13.0'];
-  expect(getReleasePlan(tags, '3.12.0').releaseTags).toEqual(tags.slice(0, 3));
-  expect(getReleasePlan(tags, '3.13.0').balanceFrom).toBe('3.10.0');
-  expect(getReleasePlan(tags, '3.14.0').currTag).toBe('HEAD');
-  const cycles = [{ label: 'Mar 27', tag: '3.14.0' }, { label: 'Sep 26', tag: '3.11.0' }];
-  const preview = getReleasePlan(tags, '3.14.0', cycles);
-  expect(preview.cycles[0]).toEqual({ label: 'Mar 27', tag: 'HEAD' });
-  expect(preview.balanceFrom).toBe('3.11.0');
-  expect(getReleasePlan(tags, '3.13.0', cycles).cycles.map(c => c.label)).toEqual(['Sep 26']);
-  const plan = getReleasePlan([...tags, '3.14.0'], '3.14.0', cycles);
-  expect(plan.balanceFrom).toBe('3.11.0');
+  const tags = ['3.9.0', '3.9.1', '3.14.0-rc.1', '3.15.0'];
+  const sources = {
+    snapshot: () => new Map(),
+    git: command => command === 'diff' ? 'changelog/2027-03-points-update.md' : '2027-04-01'
+  };
+  const preview = getReleasePlan(tags, '3.14.0', sources);
+  expect(preview.releaseTags).toEqual(['3.9.0', '3.9.1']);
+  expect(preview.cycles[0]).toEqual({ month: '2027-03', label: 'Mar 27', tag: 'HEAD' });
+  expect(preview.balanceFrom).toBe('3.9.0');
+  const plan = getReleasePlan([...tags, '3.14.0'], '3.14.0', sources);
+  expect(plan.cycles[0]).toEqual({ ...preview.cycles[0], tag: '3.14.0' });
   expect(plan.pointsCycleTag).toBe('3.14.0');
+  expect(() => getReleasePlan(tags, '3.14.0', {
+    git: () => 'changelog/2027-03-points-update.md\nchangelog/2027-04-points-update.md'
+  })).toThrow(/Multiple points reports/);
+});
+
+test('Only repricing existing cards starts an undated cycle, using the last patch as baseline', () => {
+  const { getReleasePlan, createPointsReader } = require('../scripts/points-calendar');
+  const cards = (pilot, small, extra = []) => new Map([
+    ['pilot:same', { cost: pilot }],
+    ['upgrade:same', { cost: { variable: 'size', values: { Small: small, Large: 5 } } }],
+    ...extra
+  ]);
+  const releases = {
+    '3.9.0': cards(1, 2),
+    '3.9.1': cards(2, 2, [['pilot:removed', { cost: 5 }]]),
+    '3.10.0': cards(2, 2, [['pilot:new', { cost: 3 }]]),
+    '3.11.0': cards(0, 2),
+    '3.12.0': cards(0, 3),
+    '3.12.1': cards(1, 3)
+  };
+  const snapshot = tag => releases[tag];
+  const sources = { snapshot, git: command => command === 'diff' ? '' : '2027-04-07' };
+  const plan = getReleasePlan(Object.keys(releases).reverse(), '3.12.1', sources);
+  expect(plan.cycles.slice(0, 2).map(c => c.tag)).toEqual(['3.12.0', '3.9.0']);
+  expect(plan.cycles[0].month).toBe('2027-04');
+  expect(createPointsReader(snapshot, plan.cycles.slice(0, 1))('pilot:same').points).toEqual({ 'Apr 27': '0' });
+  expect(getReleasePlan(Object.keys(releases), '3.10.0', sources).pointsCycleTag).toBe('3.9.0');
+  expect(getReleasePlan(Object.keys(releases), '3.11.0', sources).pointsCycleTag).toBe('3.11.0');
 });
 
 test('A missing tag entry keeps its stored price and an included card clears a stale price', () => {
@@ -104,7 +134,7 @@ test('A missing tag entry keeps its stored price and an included card clears a s
   const read = createPointsReader(tag => new Map([
     ['upgrade:same', { standardLoadoutOnly: true }],
     ['pilot:same', { cost: 0 }]
-  ]));
+  ]), data.cycles);
   const stored = { 'Sep 26': '4', 'Mar 23': '7' };
   expect(read('upgrade:same', stored).points).toEqual({ 'Mar 23': '7' });
   expect(read('pilot:same', stored).points['Sep 26']).toBe('0');
@@ -138,7 +168,7 @@ test('A dated cycle supplies the source when the tag or its card price is missin
 
 test('Date-only history ignores placeholder values, preserves free cards and rejects unknown cycles', () => {
   const { createPointsReader } = require('../scripts/points-calendar');
-  const read = createPointsReader(() => new Map());
+  const read = createPointsReader(() => new Map(), data.cycles);
   const result = read('upgrade:test', { 'Mar 24': 0, 'Mar 23': '-', 'Sep 21': ' ' });
   expect(result.points).toEqual({ 'Mar 24': 0 });
   expect(result.fallbackMonths).toEqual(['2024-03']);
@@ -235,7 +265,7 @@ test('Format history preserves reversals and simultaneous changes but skips init
 test('Size-based prices keep the small-to-huge order in retrospective columns', () => {
   const { createPointsReader } = require('../scripts/points-calendar');
   const cost = { variable: 'size', values: { Huge: 12, Large: 7, Small: 0 } };
-  const read = createPointsReader(() => new Map([['upgrade:example', { cost }]]));
+  const read = createPointsReader(() => new Map([['upgrade:example', { cost }]]), data.cycles);
   expect(read('upgrade:example').points['Sep 26']).toBe('size Small=0 / Large=7 / Huge=12');
 });
 

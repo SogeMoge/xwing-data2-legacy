@@ -7,7 +7,7 @@ Use this guide for changes to the points catalog, historical prices, comparison 
 | Task | Edit | Check |
 | --- | --- | --- |
 | Correct a card or add content | [Pilots](../data/pilots/), [upgrades](../data/upgrades/) and [manifest](../data/manifest.json) for new files | Typed XWS ID, cost, format flags, slots and restrictions |
-| Start a balance cycle | Card data, [points calendar](../scripts/points-calendar.js), version files and [change report](../changelog/) | Newest month, previous balance tag and expected deltas |
+| Start a balance cycle | Card data, version files and [change report](../changelog/) | Automatically detected month, previous balance tag and expected deltas |
 | Restore a historical price without a matching tag | [Retrospective](../data/retrospective/points_history.json) and the calendar if the month is missing | Correct card type, source month and evidence for the value |
 | Change table behavior | [Catalog and filters](../docs/catalog.js), [app](../docs/app.js), [routes](../docs/routes.js) or [bundle loader](../docs/bundles.js) | Search, counts, links and CSV agree |
 | Change release comparisons | [Snapshot reader](../scripts/release-snapshots.js), [commit tracing](../scripts/analyze-release.js), [comparison logic](../docs/releases.js) or [dialog](../docs/comparison.js) | Additions, removals, chronological order and per-field commits |
@@ -37,12 +37,13 @@ If the checkout is shallow, run `git fetch --unshallow origin --tags`. The build
 
 1. Apply the approved changes to the source records. Preserve the distinction between fixed costs and costs that vary by size, agility or initiative.
 2. For a points release, increment the minor version in [package.json](../package.json) and [data/manifest.json](../data/manifest.json) together. Use the same numeric version for the release tag, without a `v` prefix.
-3. Prepend one `cycle('YYYY-MM', 'MAJOR.MINOR.PATCH')` entry in [points-calendar.js](../scripts/points-calendar.js). Use the effective update month. A later rules fix or content release in the same cycle keeps the existing entry.
-4. Record the update in `changelog/YYYY-MM-points-update.md`. When given a [points change manifest](skills/update-xwing-data2-legacy/scripts/september_2026_points_manifest.json), run the [points validator](skills/update-xwing-data2-legacy/scripts/validate_points_update.js) with the actual manifest path and effective month. The script writes the report even if a check fails. Verify the exit status and review the [report](../changelog/2026-09-points-update.md) before committing.
+3. Record the update in `changelog/YYYY-MM-points-update.md`. When given a [points change manifest](skills/update-xwing-data2-legacy/scripts/september_2026_points_manifest.json), run the [points validator](skills/update-xwing-data2-legacy/scripts/validate_points_update.js) with the actual manifest path and effective month. The script writes the report even if a check fails. Verify the exit status and review the [report](../changelog/2026-09-points-update.md) before committing.
 
 ```sh
 node .agents/skills/update-xwing-data2-legacy/scripts/validate_points_update.js path/to/points-manifest.json changelog/YYYY-MM-points-update.md
 ```
+
+4. After committing, rebuild and check **Latest balance** in the output. The [calendar](../scripts/points-calendar.js) updates automatically. Each new `X.Y.0` release uses the month of its newly added report, including for a parameter-only balance update. Without a report, a change to an existing price uses the release commit month. Adding cards or publishing a patch alone leaves the calendar unchanged. Committed previews use `HEAD` until the numeric tag becomes available.
 
 **Recent Changes** and **Compare releases** default to the latest tag of the previous minor series. Both `3.13.0` and `3.13.1` compare against `3.12.0`. For `3.10.0` the baseline is `3.9.1`. The dialog only offers published tags. The balance calendar controls the history columns.
 
