@@ -170,7 +170,8 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
 * **Design Specification Reference**: For exhaustive token tables, color mappings, font glyph charts, and interaction states, see [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ### 3.5 CI/CD & Automated Quality Gates (`.github/workflows/deploy-pages.yml`, `tests/pages.test.js`)
-* The Pages workflow runs on pushes to `master` and on `release.published` for stable releases. It checks out the triggering SHA with full history, rebuilds the site and tests it before uploading `docs/`. Both triggers share one concurrency group for the entire workflow. Only the deployment job has Pages write and OIDC permissions.
+* Pushes and manual runs on `master` share one Pages concurrency group. A stable `release.published` event queues a `workflow_dispatch` run on `master` with the published tag. This avoids [stale Pages content after a release on the same SHA](https://github.com/actions/deploy-pages/issues/383) and preserves site changes made since the tagged commit. Only the dispatch job has Actions write access.
+* The build checks out the selected `master` SHA with full history, rebuilds the site, tests it and verifies that the requested tag appears in the catalog and archive. Only the deployment job has Pages write and OIDC permissions. It compares the public `data.js` and `releases-archive.json` with the uploaded build before reporting success.
 * Keep the Pages publishing source set to **GitHub Actions**. The `github-pages` environment allows the `master` branch and release tags. Pull requests and pushes to other branches run the test workflow only.
 * **Jest Test Suite**:
   * Asserts all static files (`data.json`, `data.js`, `style.css`, font TTFs) exist and are non-empty.

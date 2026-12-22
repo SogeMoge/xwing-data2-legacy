@@ -5,10 +5,17 @@ on:
     branches: [master]
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Stable tag to verify in the rebuilt catalog (optional for manual deploys)
+        type: string
+        required: false
 
-# Keep a slower master build from deploying after the release that follows it.
+# Serialize builds and deployments. An event that only queues a build must
+# never replace a pending deployment in the Pages concurrency group.
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/master' && 'pages' || format('pages-trigger-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -16,9 +23,27 @@ permissions:
   pages: read
 
 jobs:
-  build:
-    if: github.event_name == 'push' || (github.event_name == 'release' && github.event.release.prerelease == false)
+  # A release deployment can report success while Pages still serves the
+  # push artifact for the same SHA. See actions/deploy-pages#383.
+  dispatch:
+    if: github.event_name == 'release' && !github.event.release.prerelease
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Rebuild master with the published tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" \
+            --ref master -f "release_tag=$RELEASE_TAG"
+
+  build:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.bundles.outputs.digest }}
     steps:
       - name: Check out the triggering commit
         uses: actions/checkout@v7
@@ -42,6 +67,25 @@ jobs:
       - name: Run Pages Tests
         run: npx jest tests/pages.test.js tests/releases.test.js --runInBand
 
+      - name: Check release metadata and hash the public bundles
+        id: bundles
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { meta, releaseTags } = require('./docs/data.json');
+          const { tags } = require('./docs/releases-archive.json');
+          const tag = process.env.RELEASE_TAG;
+          if (tag) {
+            assert(releaseTags.includes(tag) && tags.includes(tag), `Missing release ${tag} in Compare releases`);
+            if (tag === meta.version) assert.equal(meta.latestTag, tag);
+          }
+          NODE
+          digest=$(cat docs/data.js docs/releases-archive.json | sha256sum | cut -d' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
@@ -63,3 +107,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Verify the public catalog and comparison archive
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        shell: bash
+        run: |
+          for attempt in {1..40}; do
+            if actual=$(curl --fail-early --fail --silent --show-error --location --compressed --max-time 20 \
+              "${SITE%/}/data.js" "${SITE%/}/releases-archive.json" | sha256sum | cut -d' ' -f1) &&
+              [[ "$actual" == "$EXPECTED" ]]; then
+              echo "Public data matches the uploaded build."
+              exit 0
+            fi
+            echo "Waiting for Pages to serve both current files ($attempt/40)"
+            sleep 15
+          done
+          echo "::error::Public data.js or releases-archive.json differs from the uploaded build"
+          exit 1
