@@ -15,15 +15,16 @@ const XWingCatalog = (() => {
     return [before, after].some(card => card && !isLoadoutOnly(card));
   }
 
-  function priceSource(cycle, fallbackMonths = []) {
+  function priceSource(cycle, fallbackMonths = [], key) {
     if (!fallbackMonths.includes(cycle.month)) {
-      if (cycle.tag && cycle.tag !== 'HEAD') return cycle.tag;
+      const tag = cycle.corrections?.[key] || cycle.tag;
+      if (tag && tag !== 'HEAD') return tag;
       if (cycle.baselineTag) return cycle.baselineTag + ' baseline';
     }
     return cycle.label.split(' ')[0] + ' ' + cycle.month.slice(0, 4) + ' update';
   }
 
-  function priceTimeline(cycles, history, fallbackMonths) {
+  function priceTimeline(cycles, history, fallbackMonths, key) {
     const rows = [];
     const numeric = value => value != null && String(value).trim() !== '' && Number.isFinite(Number(value));
     for (const [index, cycle] of cycles.entries()) {
@@ -31,7 +32,7 @@ const XWingCatalog = (() => {
       if (price == null) continue;
       const previous = history[cycles[index + 1]?.label];
       const diff = numeric(price) && numeric(previous) ? Number(price) - Number(previous) : null;
-      rows.push({ ...cycle, price, diff, source: priceSource(cycle, fallbackMonths) });
+      rows.push({ ...cycle, price, diff, source: priceSource(cycle, fallbackMonths, key) });
     }
     return rows;
   }

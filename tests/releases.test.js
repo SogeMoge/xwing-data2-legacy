@@ -85,7 +85,7 @@ test('Recent Changes uses the last available patch even across gaps in minor ver
   expect(getReleaseWindow(tags, '3.12.1').prevTag).toBe('3.10.10');
 });
 
-test('A dated report overrides the commit month and follows the preview through publication', () => {
+test('A dated report opens a balance month and follows the preview through publication', () => {
   const { getReleasePlan } = require('../scripts/points-calendar');
   const tags = ['3.9.0', '3.9.1', '3.14.0-rc.1', '3.15.0'];
   const sources = {
@@ -104,8 +104,9 @@ test('A dated report overrides the commit month and follows the preview through 
   })).toThrow(/Multiple points reports/);
 });
 
-test('Only repricing existing cards starts an undated cycle, using the last patch as baseline', () => {
+test('Minor releases without reports correct only the affected prices in the last balance month', () => {
   const { getReleasePlan, createPointsReader } = require('../scripts/points-calendar');
+  const { priceTimeline, priceSource } = require('../docs/catalog');
   const cards = (pilot, small, extra = []) => new Map([
     ['pilot:same', { cost: pilot }],
     ['upgrade:same', { cost: { variable: 'size', values: { Small: small, Large: 5 } } }],
@@ -113,20 +114,41 @@ test('Only repricing existing cards starts an undated cycle, using the last patc
   ]);
   const releases = {
     '3.9.0': cards(1, 2),
-    '3.9.1': cards(2, 2, [['pilot:removed', { cost: 5 }]]),
-    '3.10.0': cards(2, 2, [['pilot:new', { cost: 3 }]]),
-    '3.11.0': cards(0, 2),
-    '3.12.0': cards(0, 3),
-    '3.12.1': cards(1, 3)
+    '3.10.0': cards(2, 2, [['pilot:removed', { cost: 5 }]]),
+    '3.10.1': cards(2, 4),
+    '3.11.0': cards(0, 4, [['pilot:new', { cost: 3 }]]),
+    '3.12.0': cards(0, 3, [['pilot:new', { cost: 4 }]]),
+    '3.12.1': cards(1, 3),
+    '3.13.0': cards(1, 3),
+    '3.14.0': cards(6, 8)
   };
   const snapshot = tag => releases[tag];
-  const sources = { snapshot, git: command => command === 'diff' ? '' : '2027-04-07' };
-  const plan = getReleasePlan(Object.keys(releases).reverse(), '3.12.1', sources);
-  expect(plan.cycles.slice(0, 2).map(c => c.tag)).toEqual(['3.12.0', '3.9.0']);
-  expect(plan.cycles[0].month).toBe('2027-04');
-  expect(createPointsReader(snapshot, plan.cycles.slice(0, 1))('pilot:same').points).toEqual({ 'Apr 27': '0' });
-  expect(getReleasePlan(Object.keys(releases), '3.10.0', sources).pointsCycleTag).toBe('3.9.0');
-  expect(getReleasePlan(Object.keys(releases), '3.11.0', sources).pointsCycleTag).toBe('3.11.0');
+  const reports = { '3.10.0': '2026-03', '3.14.0': '2026-09' };
+  const git = (command, ...args) => {
+    expect(command).toBe('diff');
+    const month = reports[args.at(-3)];
+    return month ? 'changelog/' + month + '-points-update.md' : '';
+  };
+  const tags = Object.keys(releases).reverse();
+  const plan = version => getReleasePlan(tags, version, { snapshot, git });
+  const first = plan('3.11.0').cycles[0];
+  expect(priceSource(first, [], 'upgrade:same')).toBe('3.10.0');
+  const corrected = plan('3.13.0');
+  expect(corrected.pointsCycleTag).toBe('3.10.0');
+  expect(corrected.balanceFrom).toBe('3.9.0');
+  const next = plan('3.14.0');
+  expect(next.balanceFrom).toBe('3.10.0');
+  const cycles = next.cycles.slice(0, 3);
+  expect(cycles.map(c => c.month)).toEqual(['2026-09', '2026-03', '2025-12']);
+  const read = createPointsReader(snapshot, cycles);
+  const pilot = read('pilot:same').points;
+  expect(pilot).toEqual({ 'Sep 26': '6', 'Mar 26': '0', 'Dec 25': '1' });
+  expect(priceTimeline(cycles, pilot, [], 'pilot:same')[1]).toMatchObject({ source: '3.11.0', diff: -1 });
+  expect(read('upgrade:same').points['Mar 26']).toBe('size Small=3 / Large=5');
+  expect(priceSource(cycles[1], [], 'upgrade:same')).toBe('3.12.0');
+  expect(read('pilot:new').points['Mar 26']).toBeUndefined();
+  expect(read('pilot:removed').points['Mar 26']).toBe('5');
+  expect(plan('3.10.0').cycles[0].corrections).toBeUndefined();
 });
 
 test('A missing tag entry keeps its stored price and an included card clears a stale price', () => {
