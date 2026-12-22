@@ -118,13 +118,16 @@ function buildData() {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 
   const tags = getReleaseTags();
-  const { currTag, prevTag, pointsCycleTag, balanceFrom, releaseTags, cycles } = getReleasePlan(tags, manifest.version);
+  const snapshot = createSnapshotReader({ forCalendar: true });
+  const { currTag, prevTag, pointsCycleTag, balanceFrom, releaseTags, cycles } =
+    getReleasePlan(tags, manifest.version, { snapshot });
   if (!releaseTags.includes(balanceFrom) || !releaseTags.includes(cycles.at(-1).tag)) {
     throw new Error('Missing balance tags. Fetch the full history and tags before generating Pages.');
   }
   const commitInfo = getCurrentCommitInfo();
 
   console.log(`Current version: ${pkg.version}, Latest tag: ${currTag}, Previous tag: ${prevTag}`);
+  console.log('Latest balance:', cycles[0].month, pointsCycleTag, '· Previous balance:', balanceFrom);
 
   // Load font mappings
   const shipsMapPath = path.join(repoRoot, 'data', 'fonts', 'ships-map.json');
@@ -397,7 +400,7 @@ function getUpgradeFactions(upgrade) {
   // Build partitioned retrospective history dataset
   const historyMap = {};
   const fallbackMonths = {};
-  const readPoints = createPointsReader(createSnapshotReader(), cycles);
+  const readPoints = createPointsReader(snapshot, cycles);
   for (const key of cardsByKey.keys()) {
     const previous = pointsHistory[key]?.pointsHistory || {};
     const { points, fallbackMonths: months } = readPoints(key, previous);

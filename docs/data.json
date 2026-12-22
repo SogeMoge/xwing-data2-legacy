@@ -2,17 +2,17 @@
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
     "version": "3.13.2",
-    "generatedAt": "2026-12-22T09:47:44.506Z",
+    "generatedAt": "2026-12-22T10:23:01.789Z",
     "commit": {
-      "sha": "c93b023",
-      "fullSha": "c93b02342b351609f1adf9351e2687bbe91e71e4",
+      "sha": "5730804",
+      "fullSha": "5730804981b661d90e21d55eaeac4a6809d084fe",
       "date": "2026-12-22"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
-    "latestTag": "HEAD",
+    "latestTag": "3.13.2",
     "previousTag": "3.12.0",
-    "pointsCycleTag": "3.11.0",
-    "balanceFrom": "3.10.0"
+    "pointsCycleTag": "3.13.0",
+    "balanceFrom": "3.12.0"
   },
   "colors": {
     "source": "https://xhud.sirjorj.com/xwing.cgi/colors2",
@@ -492,6 +492,7 @@
     }
   },
   "historyCycles": [
+    "Dec 26",
     "Sep 26",
     "Mar 26",
     "Dec 25",
@@ -509,9 +510,14 @@
   ],
   "cycles": [
     {
+      "month": "2026-12",
+      "label": "Dec 26",
+      "tag": "3.13.0"
+    },
+    {
       "month": "2026-09",
       "label": "Sep 26",
-      "tag": "3.11.0"
+      "tag": "3.12.0"
     },
     {
       "month": "2026-03",
@@ -614,7 +620,8 @@
     "3.11.0",
     "3.12.0",
     "3.13.0",
-    "3.13.1"
+    "3.13.1",
+    "3.13.2"
   ],
   "summaryChanges": [
     {

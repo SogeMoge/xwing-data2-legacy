@@ -20,8 +20,9 @@ const currentHistory = fs.existsSync(currentHistoryPath)
 // Load active database manifest
 const activeManifestPath = path.join(repoRoot, 'data', 'manifest.json');
 const activeManifest = JSON.parse(fs.readFileSync(activeManifestPath, 'utf8'));
-const { cycles } = getReleasePlan(releaseTags(), activeManifest.version);
-const readPoints = createPointsReader(createSnapshotReader(), cycles);
+const snapshot = createSnapshotReader({ forCalendar: true });
+const { cycles } = getReleasePlan(releaseTags(), activeManifest.version, { snapshot });
+const readPoints = createPointsReader(snapshot, cycles);
 
 const finalHistory = {};
 

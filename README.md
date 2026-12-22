@@ -84,7 +84,7 @@ The equivalent `yarn run` commands are also available.
 
 ## Contributing and releasing
 
-1. Work on a separate branch. Edit the source JSON or site code, rebuild the reference and run the checks above. For a new balance cycle, also update the [points calendar](scripts/points-calendar.js) and add a [change report](changelog/).
+1. Work on a separate branch. Edit the source JSON or site code, rebuild the reference and run the checks above. Pages [detects balance months automatically](.agents/github-pages.md#new-balance-cycle). A minor release with new cards or changes to prices or parameters uses its commit month unless a new [report](changelog/) named `YYYY-MM-points-update.md` specifies the effective month. A patch corrects prices in the latest month.
 2. Open a pull request against `master`. Describe the affected cards, formats and site behavior. Include the checks you ran and resolve any conflicts before merging through the PR.
 3. For a release, include the same version in [package.json](package.json) and [data/manifest.json](data/manifest.json) in the reviewed changes. After merge, [publish a GitHub Release](https://github.com/SogeMoge/xwing-data2-legacy/releases/new) for the intended `master` commit. Use a numeric tag such as `3.12.0` without a `v` prefix. Include the PR and applicable change report in the release notes.
 4. Check the [Pages deployment](https://github.com/SogeMoge/xwing-data2-legacy/actions/workflows/deploy-pages.yml) and the version badge on the live site.

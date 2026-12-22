@@ -83,7 +83,7 @@ function parseIntermediate(text) {
 }
 
 // Read each unique Git blob once. Batch lengths are bytes, including for non-ASCII names.
-function loadBlobs(ids, cache, nonstandard) {
+function loadBlobs(ids, cache, nonstandard, forCalendar) {
   if (!ids.length) return;
   const bytes = execFileSync('git', ['cat-file', '--batch'], { ...options, input: ids.join('\n') + '\n' });
   let pos = 0;
@@ -110,16 +110,26 @@ function loadBlobs(ids, cache, nonstandard) {
       }
     }
     if (Array.isArray(raw)) {
-      cache.set(id, raw.map(u => ['upgrade:' + u.xws, normalize(u)]));
+      cache.set(id, raw.map(u => {
+        const card = normalize(u);
+        if (forCalendar) card.faceRestrictions = u.sides[0].restrictions || [];
+        return ['upgrade:' + u.xws, card];
+      }));
     } else if (raw.upgrades && raw.pilots) {
       cache.set(id, [...raw.pilots.flatMap(f => f.ships), ...raw.upgrades]);
     } else {
-      cache.set(id, raw.pilots.map(p => ['pilot:' + p.xws, normalize(p, raw)]));
+      const entries = raw.pilots.map(p => ['pilot:' + p.xws, normalize(p, raw)]);
+      // Check chassis changes once per ship without adding ship rows to the card archive.
+      if (forCalendar) {
+        const { faction, xws, size, stats, dial, actions } = raw;
+        entries.push(['ship:' + faction + ':' + xws, { size, stats, dial, actions }]);
+      }
+      cache.set(id, entries);
     }
   }
 }
 
-function createSnapshotReader() {
+function createSnapshotReader({ forCalendar = false } = {}) {
   const blobs = new Map();
   const nonstandard = new Set();
   const snapshots = new Map();
@@ -138,7 +148,7 @@ function createSnapshotReader() {
       if (!files[file]) throw new Error('Missing ' + file + ' in ' + ref);
       ids.add(files[file]);
     }
-    loadBlobs([...ids].filter(id => !blobs.has(id)), blobs, nonstandard);
+    loadBlobs([...ids].filter(id => !blobs.has(id)), blobs, nonstandard, forCalendar);
     const cards = new Map();
     const invalidFiles = paths.filter(file => nonstandard.has(files[file]));
     const unreadable = new Set();

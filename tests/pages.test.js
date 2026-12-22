@@ -83,7 +83,7 @@ describe('GitHub Pages & Data Generator Validation', () => {
 
     // Retrospective history columns
     expect(Array.isArray(data.historyCycles)).toBe(true);
-    expect(data.historyCycles.length).toBeGreaterThanOrEqual(14);
+    expect(data.historyCycles.length).toBeGreaterThanOrEqual(15);
 
     // Summary changes
     expect(Array.isArray(data.summaryChanges)).toBe(true);
@@ -132,7 +132,7 @@ describe('GitHub Pages & Data Generator Validation', () => {
     const historyData = JSON.parse(fs.readFileSync(historyJsonPath, 'utf8'));
     expect(historyData.meta).toBeDefined();
     expect(Array.isArray(historyData.meta.cycles)).toBe(true);
-    expect(historyData.meta.cycles.length).toBeGreaterThanOrEqual(14);
+    expect(historyData.meta.cycles.length).toBeGreaterThanOrEqual(15);
 
     expect(typeof historyData.history).toBe('object');
     const cardKeys = Object.keys(historyData.history);
@@ -150,7 +150,7 @@ describe('GitHub Pages & Data Generator Validation', () => {
       ['seekermissiles-swz103', 'seekermissiles-rsl'],
       ['contingencyprotocol-siegeofcoruscant', 'contingencyprotocol-rsl']
     ]) {
-      for (const cycle of ['Dec 25', 'Mar 26', 'Sep 26']) {
+      for (const cycle of ['Dec 25', 'Mar 26', 'Sep 26', 'Dec 26']) {
         expect(history[`upgrade:${bundled}`]?.[cycle]).toBeUndefined();
         expect(history[`upgrade:${standalone}`][cycle]).toBeDefined();
       }
@@ -170,8 +170,8 @@ describe('GitHub Pages & Data Generator Validation', () => {
     const archive = require('../docs/releases-archive.json');
     const { compare } = require('../docs/releases');
     const { isLoadoutOnly } = require('../docs/catalog');
-    const { getReleasePlan } = require('../scripts/points-calendar');
-    const { prevTag: previous } = getReleasePlan(archive.tags, data.meta.version);
+    const { getReleaseWindow } = require('../scripts/points-calendar');
+    const { prevTag: previous } = getReleaseWindow(archive.tags, data.meta.version);
     const current = archive.tags.at(-1);
     expect(data.meta.previousTag).toBe(previous);
     expect(data.meta.latestTag).toBe(current);
