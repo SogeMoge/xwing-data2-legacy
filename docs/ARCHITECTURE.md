@@ -86,8 +86,9 @@ flowchart TD
 [points-calendar.js](../scripts/points-calendar.js) preserves the historical calendar through December 2025 (3.9.0). For each subsequent reachable `X.Y.0` release through the manifest version, it compares the release with the immediately preceding numeric tag, including patches. A pending `X.Y.0` uses committed HEAD. Patch releases never create columns.
 
 * One newly added `changelog/YYYY-MM-points-update.md` defines the effective month, even for an update limited to parameters. For example, 3.10.0 shipped in September with a March 2026 report. Editing an existing report has no effect. Multiple new reports in one release fail the build because the snapshot cannot distinguish their prices.
-* Without a report, the build uses the release commit's month if an existing typed card has a price in both snapshots and its price changed. This includes zero and variable prices. Additions, removals and wording changes alone do not start a cycle.
-* The calendar sorts months newest first. If two balance releases share a month, the later version supplies that column. The comparison dialog keeps both tags.
+* Without a report, new pilots, upgrades or ships and changes to normalized card parameters or prices use the release commit month. Calendar snapshots also include ship size, stats, dial and actions. Image replacements, file formatting, removals alone and site-only changes leave the calendar unchanged.
+* The calendar sorts months newest first. If two balance releases share a month, the later version supplies that column. For example, 3.12.0 changed restrictions in September 2026 after 3.11.0. The comparison dialog keeps both tags. New cards in 3.13.0 started the December 2026 column.
+* A patch compares prices with the preceding numeric tag. For cards already priced in the latest balance, `cycle.corrections` records the latest patch tag per typed XWS key. The price reader uses that snapshot only for those cards, including zero and variable prices. The balance tag, other sources and earlier months stay intact. Committed patch previews use HEAD.
 
 Recent Changes, card deltas and CSV exports use the newest reachable tag before the manifest's major.minor series. For example, 3.13.1 compares with 3.12.0 and 3.10.0 compares with 3.9.1. If no earlier series exists, the build falls back to the preceding tag when available. Untagged previews use committed HEAD as the newer endpoint.
 
@@ -97,7 +98,7 @@ Both [generate-data.js](../scripts/generate-data.js) and [build-retrospective-ba
 
 | Source in the drawer | Meaning |
 | --- | --- |
-| Release tag | The price belongs to this typed card in the tag's manifest. |
+| Release tag | The price comes from the card's latest correction in this cycle or the original balance tag. |
 | Baseline | The historical column uses a proxy. The Dec 22 column uses 2.5.3, which predates that month. |
 | Month and year, e.g. Mar 2024 update | The checked-in retrospective supplies the value for a cycle without a tag or for an ID missing from that cycle's tag. An unpublished cycle is also identified by month. |
 | Empty | No price is available. The generator never carries a price across dates or between a pilot and an upgrade. |
@@ -167,7 +168,7 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
   * Ability text with dynamic game symbols.
   * Each changed field links to the commit that introduced its value.
   * **Retrospective Points Timeline & SVG Trend Graph (`renderPointsTrendGraph`)**:
-    * Responsive vector sparkline displaying historical points progression from the earliest cycle (`Sep 21`) to `Sep 26`.
+    * Responsive vector sparkline displaying historical points progression from the earliest cycle (`Sep 21`) to the latest balance month.
     * Net points delta badges (Buff: `-X pts`, Nerf: `+X pts`, Stable: `0 pts`, Initial release).
     * Avionics HUD styling: glowing curve, gradient fill beneath, min/mid/max gridlines, data dot tooltips, and abbreviated X-axis cycle labels.
     * Asynchronous re-rendering when retrospective history loads on demand, with robust fallback for variable-cost and single-cycle cards.

@@ -55,9 +55,15 @@ test('The balance calendar distinguishes release tags from stored columns', () =
   expect(data.meta.balanceFrom).toBe(data.cycles.filter(c => c.tag)[1].tag);
   expect(data.cycles.map(c => c.label)).toEqual(data.historyCycles);
   expect(data.cycles.find(c => c.label === 'Mar 23').tag).toBeNull();
-  expect(data.cycles.find(c => c.label === 'Sep 26').tag).toBe('3.11.0');
+  expect(data.cycles.filter(c => c.label === 'Sep 26').map(c => c.tag)).toEqual(['3.12.0']);
   expect(data.cycles.find(c => c.label === 'Mar 26').tag).toBe('3.10.0');
-  expect(data.cycles.some(c => ['3.12.0', '3.13.0', '3.13.1'].includes(c.tag))).toBe(false);
+  expect(data.cycles.some(c => c.label === 'Dec 26')).toBe(true);
+  expect(data.cycles.some(c => ['3.13.1', '3.13.2'].includes(c.tag))).toBe(false);
+  const { history } = require('../docs/history.json');
+  for (const key of ['pilot:r5d4', 'upgrade:r5d4']) {
+    expect(history[key]['Dec 26']).toBeDefined();
+    expect(history[key]['Sep 26']).toBeUndefined();
+  }
   expect(data.releaseTags).toContain('3.9.1');
   expect(data.releaseTags).not.toContain('xwing-2.0');
 });
@@ -89,7 +95,7 @@ test('A dated report overrides the commit month and follows the preview through 
   const { getReleasePlan } = require('../scripts/points-calendar');
   const tags = ['3.9.0', '3.9.1', '3.14.0-rc.1', '3.15.0'];
   const sources = {
-    snapshot: () => new Map(),
+    snapshot: ref => ref === 'HEAD' || ref === '3.14.0' ? new Map([['pilot:new', { cost: 5 }]]) : new Map(),
     git: command => command === 'diff' ? 'changelog/2027-03-points-update.md' : '2027-04-01'
   };
   const preview = getReleasePlan(tags, '3.14.0', sources);
@@ -104,8 +110,37 @@ test('A dated report overrides the commit month and follows the preview through 
   })).toThrow(/Multiple points reports/);
 });
 
-test('Only repricing existing cards starts an undated cycle, using the last patch as baseline', () => {
+test('Calendar snapshots include chassis parameters without adding ships to release comparisons', () => {
+  const { createSnapshotReader } = require('../scripts/release-snapshots');
+  const key = 'ship:rebelalliance:t65xwing';
+  const snapshot = createSnapshotReader({ forCalendar: true });
+  expect(snapshot('3.13.0').get(key)).toMatchObject({
+    size: 'Small', stats: expect.any(Array), actions: expect.any(Array), dial: expect.any(Array)
+  });
+  expect(createSnapshotReader()('3.13.0').has(key)).toBe(false);
+});
+
+test.each([
+  ['a new pilot', undefined, { cost: 0 }],
+  ['an upgrade slot', { slots: [] }, { slots: ['Crew'] }],
+  ['a format', { standard: false }, { standard: true }],
+  ['ability text', { ability: 'Before' }, { ability: 'After' }],
+  ['a ship dial', { dial: ['1FB'] }, { dial: ['1FW'] }],
+  ['a price', { cost: 2 }, { cost: 0 }]
+])('A minor release changing %s uses the commit month without a report', (_, before, after) => {
+  const { getReleasePlan } = require('../scripts/points-calendar');
+  const snapshot = ref => {
+    const card = ref === '3.9.0' ? before : after;
+    return new Map(card ? [['pilot:test', card]] : []);
+  };
+  const git = command => command === 'diff' ? '' : '2027-01-05';
+  const plan = getReleasePlan(['3.9.0', '3.10.0'], '3.10.0', { snapshot, git });
+  expect(plan.cycles[0]).toEqual({ label: 'Jan 27', month: '2027-01', tag: '3.10.0' });
+});
+
+test('Patches correct individual prices in the last month while preserving its roster and balance tag', () => {
   const { getReleasePlan, createPointsReader } = require('../scripts/points-calendar');
+  const { priceSource, priceTimeline } = require('../docs/catalog');
   const cards = (pilot, small, extra = []) => new Map([
     ['pilot:same', { cost: pilot }],
     ['upgrade:same', { cost: { variable: 'size', values: { Small: small, Large: 5 } } }],
@@ -113,20 +148,39 @@ test('Only repricing existing cards starts an undated cycle, using the last patc
   ]);
   const releases = {
     '3.9.0': cards(1, 2),
-    '3.9.1': cards(2, 2, [['pilot:removed', { cost: 5 }]]),
-    '3.10.0': cards(2, 2, [['pilot:new', { cost: 3 }]]),
-    '3.11.0': cards(0, 2),
-    '3.12.0': cards(0, 3),
-    '3.12.1': cards(1, 3)
+    '3.10.0': cards(2, 2, [['pilot:removed', { cost: 5 }]]),
+    '3.10.1': cards(0, 2, [['pilot:new', { cost: 3 }]]),
+    '3.10.2': cards(0, 3, [['pilot:new', { cost: 4 }]]),
+    '3.11.0': cards(0, 3, [['pilot:new', { cost: 4 }]]),
+    '3.12.0': cards(6, 8),
+    HEAD: cards(5, 8)
   };
   const snapshot = tag => releases[tag];
-  const sources = { snapshot, git: command => command === 'diff' ? '' : '2027-04-07' };
-  const plan = getReleasePlan(Object.keys(releases).reverse(), '3.12.1', sources);
-  expect(plan.cycles.slice(0, 2).map(c => c.tag)).toEqual(['3.12.0', '3.9.0']);
-  expect(plan.cycles[0].month).toBe('2027-04');
-  expect(createPointsReader(snapshot, plan.cycles.slice(0, 1))('pilot:same').points).toEqual({ 'Apr 27': '0' });
-  expect(getReleasePlan(Object.keys(releases), '3.10.0', sources).pointsCycleTag).toBe('3.9.0');
-  expect(getReleasePlan(Object.keys(releases), '3.11.0', sources).pointsCycleTag).toBe('3.11.0');
+  const git = (command, ...args) => {
+    if (command === 'diff') return args.at(-3) === '3.10.0' ? 'changelog/2026-03-points-update.md' : '';
+    return '2026-09-10';
+  };
+  const plan = version => getReleasePlan(Object.keys(releases).reverse(), version, { snapshot, git });
+  const corrected = plan('3.11.0');
+  expect(corrected.pointsCycleTag).toBe('3.10.0');
+  expect(corrected.balanceFrom).toBe('3.9.0');
+  expect(priceSource(plan('3.10.1').cycles[0], [], 'upgrade:same')).toBe('3.10.0');
+  const cycles = plan('3.12.0').cycles.slice(0, 3);
+  expect(cycles.map(c => c.month)).toEqual(['2026-09', '2026-03', '2025-12']);
+  const read = createPointsReader(snapshot, cycles);
+  const pilot = read('pilot:same').points;
+  expect(pilot).toEqual({ 'Sep 26': '6', 'Mar 26': '0', 'Dec 25': '1' });
+  expect(priceTimeline(cycles, pilot, [], 'pilot:same')[1]).toMatchObject({ source: '3.10.1', diff: -1 });
+  expect(read('upgrade:same').points['Mar 26']).toBe('size Small=3 / Large=5');
+  expect(priceSource(cycles[1], [], 'upgrade:same')).toBe('3.10.2');
+  expect(read('pilot:new').points['Mar 26']).toBeUndefined();
+  expect(read('pilot:removed').points['Mar 26']).toBe('5');
+  const preview = plan('3.12.1').cycles.slice(0, 3);
+  expect(preview[0].tag).toBe('3.12.0');
+  expect(createPointsReader(snapshot, preview)('pilot:same').points['Sep 26']).toBe('5');
+  expect(priceSource(preview[0], [], 'pilot:same')).toBe('Sep 2026 update');
+  expect(priceSource(preview[0], [], 'upgrade:same')).toBe('3.12.0');
+  expect(plan('3.10.0').cycles[0].corrections).toBeUndefined();
 });
 
 test('A missing tag entry keeps its stored price and an included card clears a stale price', () => {

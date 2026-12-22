@@ -43,7 +43,9 @@ If the checkout is shallow, run `git fetch --unshallow origin --tags`. The build
 node .agents/skills/update-xwing-data2-legacy/scripts/validate_points_update.js path/to/points-manifest.json changelog/YYYY-MM-points-update.md
 ```
 
-4. After committing, rebuild and check **Latest balance** in the output. The [calendar](../scripts/points-calendar.js) updates automatically. Each new `X.Y.0` release uses the month of its newly added report, including for a parameter-only balance update. Without a report, a change to an existing price uses the release commit month. Adding cards or publishing a patch alone leaves the calendar unchanged. Committed previews use `HEAD` until the numeric tag becomes available.
+4. After committing, rebuild and check **Latest balance** in the output. The [calendar](../scripts/points-calendar.js) updates automatically. A new `X.Y.0` release uses the effective month of its newly added report for all changes, including new cards. Without a report, new content and changes to prices, card parameters or ship characteristics use the release commit month. The latest qualifying release in a month supplies its column. Committed previews use `HEAD` until the numeric tag becomes available.
+
+For a patch, check that the latest month stays in place. Each corrected price should appear in that month, with the patch tag in the card timeline and table tooltip after publication. Unchanged cards keep their original price sources. A patch that only edits parameters leaves price history untouched.
 
 **Recent Changes** and **Compare releases** default to the latest tag of the previous minor series. Both `3.13.0` and `3.13.1` compare against `3.12.0`. For `3.10.0` the baseline is `3.9.1`. The dialog only offers published tags. The balance calendar controls the history columns.
 

@@ -154,7 +154,7 @@ The application viewport is split into five functional vertical tiers:
 | 5. Sticky Data Table Wrapper:                                         |
 |    - Chassis Header Rows (Stats, size, dial button, count)            |
 |    - Card Rows (Format, Chassis, Pilot/Upgrade, Slots, Points, Diff)  |
-|    - Historical Columns (Sep 26, Mar 26, Dec 25... when enabled)     |
+|    - Historical Columns (Dec 26, Sep 26, Mar 26... when enabled)     |
 +-----------------------------------------------------------------------+
 | [Slide-out Drawer]: Card Art, Dial Matrix, Stats Bar, Errata, Timeline |
 +-----------------------------------------------------------------------+
@@ -218,7 +218,7 @@ The application viewport is split into five functional vertical tiers:
   6. Restrictions & Keyword Chips.
   7. Errata & Parameter change breakdown with commit links.
   8. **Retrospective Points Timeline & Points Trend Graph (`renderPointsTrendGraph`)**:
-     * Visual SVG sparkline illustrating points progression chronologically from `Sep 21` to `Sep 26`.
+     * Visual SVG sparkline illustrating points progression chronologically from `Sep 21` to the latest balance month.
      * Trend status badge: Net Buff (`▼ Buff: -X pts`), Net Nerf (`▲ Nerf: +X pts`), Stable (`■ Stable`), or Initial Release (`★ Introduced: X pts`).
      * Tactical HUD aesthetic: Glowing neon curve, gradient fill beneath, min/mid/max gridlines, data dot tooltips, and abbreviated X-axis cycle labels.
      * The drawer loads details and history on demand. The source column distinguishes Git tags, baseline values and dated updates. Signed price changes sit next to the price for the newer cycle.

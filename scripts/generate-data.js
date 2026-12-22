@@ -118,7 +118,7 @@ function buildData() {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
 
   const tags = getReleaseTags();
-  const snapshot = createSnapshotReader();
+  const snapshot = createSnapshotReader({ forCalendar: true });
   const { currTag, prevTag, pointsCycleTag, balanceFrom, releaseTags, cycles } =
     getReleasePlan(tags, manifest.version, { snapshot });
   if (!releaseTags.includes(balanceFrom) || !releaseTags.includes(cycles.at(-1).tag)) {
