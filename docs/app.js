@@ -811,7 +811,7 @@
     return historyColumns().map(cycle => {
       const value = item.history?.[cycle.label];
       if (value == null) return '<td class="td-history"></td>';
-      const source = XWingCatalog.priceSource(cycle, fallbackMonths[item.key], item.key);
+      const source = XWingCatalog.priceSource(cycle, fallbackMonths[item.key]);
       return `<td class="td-history"><time class="points-hist" datetime="${cycle.month}" title="${source}">${escapeHtml(value)}</time></td>`;
     }).join('');
   }
@@ -1660,7 +1660,7 @@
 
   function renderCardHistory(item) {
     const currentHist = item.history || {};
-    const timeline = XWingCatalog.priceTimeline(appData.cycles, currentHist, fallbackMonths[item.key], item.key);
+    const timeline = XWingCatalog.priceTimeline(appData.cycles, currentHist, fallbackMonths[item.key]);
     const historyRowsHtml = timeline.map(({ label, month, price, diff, source }) => {
       const badge = diff ? renderDiffBadge(diff, true, false) : '';
       return `<tr>

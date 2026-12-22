@@ -39,45 +39,35 @@ function getReleaseWindow(tags, version) {
   return { releaseTags, currTag, prevTag };
 }
 
-function balanceMonth(from, to, git) {
+function balanceMonth(from, to, snapshot, git) {
   // Only newly added reports count. A correction to an older report cannot date a new release.
   const added = git('diff', '--name-only', '--no-renames', '--diff-filter=A', from, to, '--', 'changelog');
   const reports = [...added.matchAll(/^changelog\/(\d{4}-(?:0[1-9]|1[0-2]))-points-update\.md$/gm)];
   if (reports.length > 1) throw new Error('Multiple points reports between ' + from + ' and ' + to);
-  return reports[0]?.[1];
-}
+  if (reports.length) return reports[0][1];
 
-function applyCorrections(cycle, from, to, snapshot) {
   const before = snapshot(from);
-  const original = snapshot(cycle.tag);
   for (const [key, card] of snapshot(to)) {
     const oldCost = before.get(key)?.cost;
-    // Keep the balance roster and untouched prices, even across intervening patches.
-    if (original.get(key)?.cost == null || oldCost == null || card.cost == null) continue;
-    if (formatCost(oldCost) !== formatCost(card.cost)) {
-      (cycle.corrections ||= {})[key] = to;
+    if (oldCost != null && card.cost != null && formatCost(oldCost) !== formatCost(card.cost)) {
+      return git('log', '-1', '--format=%cs', to).slice(0, 7);
     }
   }
+  return null;
 }
 
 function getReleasePlan(tags, version, { snapshot = createSnapshotReader(), git = runGit } = {}) {
   const { releaseTags, currTag, prevTag } = getReleaseWindow(tags, version);
   const calendar = new Map(historicalCycles.filter(c => !c.tag || byVersion(c.tag, version) <= 0)
-    .map(c => [c.month, { ...c }]));
-  let current = calendar.get(historicalCycles[0].month);
+    .map(c => [c.month, c]));
   const refs = currTag === 'HEAD' ? [...releaseTags, 'HEAD'] : releaseTags;
   for (let i = 1; i < refs.length; i++) {
     const to = refs[i];
     const number = to === 'HEAD' ? version : to;
     if (!number.endsWith('.0') || byVersion(number, historicalCycles[0].tag) <= 0) continue;
-    const from = refs[i - 1];
-    const month = balanceMonth(from, to, git);
-    if (!month) {
-      applyCorrections(current, from, to, snapshot);
-    } else if (month > historicalCycles[0].month) {
-      current = cycle(month, to);
-      calendar.set(month, current);
-    }
+    const month = balanceMonth(refs[i - 1], to, snapshot, git);
+    // One column per month. A later balance in the same month supplies its final prices.
+    if (month && month > historicalCycles[0].month) calendar.set(month, cycle(month, to));
   }
   const cycles = [...calendar.values()].sort((a, b) => b.month.localeCompare(a.month));
   const active = cycles.filter(c => c.tag);
@@ -110,8 +100,8 @@ function formatCost(cost) {
 // Resolve each price independently. A stored fallback must never be shown as Git evidence.
 function createPointsReader(snapshot, calendar) {
   const labels = new Set(calendar.map(c => c.label));
-  const sources = calendar.map(({ label, month, tag, baselineTag, corrections }) => ({
-    label, month, corrections, cards: tag || baselineTag ? snapshot(tag || baselineTag) : null
+  const sources = calendar.map(({ label, month, tag, baselineTag }) => ({
+    label, month, cards: tag || baselineTag ? snapshot(tag || baselineTag) : null
   }));
   return (key, previous = {}) => {
     const points = {};
@@ -122,9 +112,8 @@ function createPointsReader(snapshot, calendar) {
       points[label] = value;
     }
     const fallbackMonths = [];
-    for (const { label, month, cards, corrections } of sources) {
-      const correction = corrections?.[key];
-      const card = correction ? snapshot(correction).get(key) : cards?.get(key);
+    for (const { label, month, cards } of sources) {
+      const card = cards?.get(key);
       const cost = formatCost(card?.cost);
       if (cost !== null) points[label] = cost;
       else if (card?.standardLoadoutOnly) delete points[label];
