@@ -89,7 +89,7 @@ The equivalent `yarn run` commands are also available.
 3. For a release, include the same version in [package.json](package.json) and [data/manifest.json](data/manifest.json) in the reviewed changes. After merge, [publish a GitHub Release](https://github.com/SogeMoge/xwing-data2-legacy/releases/new) for the intended `master` commit. Use a numeric tag such as `3.12.0` without a `v` prefix. Include the PR and applicable change report in the release notes.
 4. Check the [Pages deployment](https://github.com/SogeMoge/xwing-data2-legacy/actions/workflows/deploy-pages.yml) and the version badge on the live site.
 
-**Every merge into `master` updates GitHub Pages** after the site builds and passes its tests. Site-only changes need no dataset version bump or release. Publishing a stable GitHub Release also rebuilds the site from the tagged commit. Pull requests, pushes to other branches, tag pushes alone, drafts and prereleases do not deploy.
+**Every merge into `master` updates GitHub Pages** after the site builds and passes its tests. Site-only changes need no dataset version bump or release. Publishing a stable GitHub Release queues a fresh build of `master` that checks for the new tag in Compare releases. You can also run **Deploy GitHub Pages** manually on `master`. Pull requests, pushes to other branches, tag pushes alone, drafts and prereleases do not deploy.
 
 ### Versioning
 
