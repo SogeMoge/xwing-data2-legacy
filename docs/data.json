@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "X-Wing 2.0 Legacy Points Reference",
-    "version": "3.13.1",
-    "generatedAt": "2026-12-21T12:04:10.674Z",
+    "version": "3.13.2",
+    "generatedAt": "2026-12-22T09:47:44.506Z",
     "commit": {
-      "sha": "32de254",
-      "fullSha": "32de254b3352f437464dc76761eb8261154f9ba8",
-      "date": "2026-12-21"
+      "sha": "c93b023",
+      "fullSha": "c93b02342b351609f1adf9351e2687bbe91e71e4",
+      "date": "2026-12-22"
     },
     "repoUrl": "https://github.com/SogeMoge/xwing-data2-legacy",
-    "latestTag": "3.13.1",
+    "latestTag": "HEAD",
     "previousTag": "3.12.0",
     "pointsCycleTag": "3.11.0",
     "balanceFrom": "3.10.0"
@@ -32972,6 +32972,9 @@
         {
           "names": [
             "The Mandalorian"
+          ],
+          "keywords": [
+            "Mandalorian"
           ]
         }
       ],
