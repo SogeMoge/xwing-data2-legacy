@@ -34,7 +34,7 @@
     "3.12.0",
     "3.13.0",
     "3.13.1",
-    "HEAD"
+    "3.13.2"
   ],
   "cards": {
     "pilot:captainnym": [
@@ -67181,7 +67181,7 @@
           ]
         },
         "sources": {
-          "restrictions": "c93b02342b351609f1adf9351e2687bbe91e71e4"
+          "restrictions": "378a0148cbed5e57c25e16f5f3150a2d2d0c0159"
         }
       }
     ],
@@ -67740,12 +67740,12 @@
       "date": "2026-12-21",
       "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/7c3764f7191ddf7929a94cae5c97c3a3209806a5"
     },
-    "c93b02342b351609f1adf9351e2687bbe91e71e4": {
-      "sha": "c93b023",
-      "fullSha": "c93b02342b351609f1adf9351e2687bbe91e71e4",
-      "message": "Updated the Armorer restrictions",
+    "378a0148cbed5e57c25e16f5f3150a2d2d0c0159": {
+      "sha": "378a014",
+      "fullSha": "378a0148cbed5e57c25e16f5f3150a2d2d0c0159",
+      "message": "3.13.2 — Fix The Armorer’s equip restrictions (#51)",
       "date": "2026-12-22",
-      "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/c93b02342b351609f1adf9351e2687bbe91e71e4"
+      "url": "https://github.com/SogeMoge/xwing-data2-legacy/commit/378a0148cbed5e57c25e16f5f3150a2d2d0c0159"
     }
   }
 }
