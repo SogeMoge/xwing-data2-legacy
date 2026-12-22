@@ -1,5 +1,6 @@
 (function () {
   let appData = null;
+  let priceColumns;
   let currentTab = 'changes';
   const tabs = new Map();
   let showHistory = false;
@@ -472,6 +473,7 @@
       }
       console.log('Loaded X-Wing dataset with font icons:', appData.meta);
 
+      priceColumns = XWingCatalog.priceColumns(appData.cycles);
       setupHeader();
       setupTabs();
       setupFilters();
@@ -783,9 +785,11 @@
       cols.push({ id: `hist_${cycle.label}`, label: cycle.label, sortable: false, isHistory: true });
     }
 
+    const current = showHistory && priceColumns.current;
     tableHead.innerHTML = `<tr>${cols.map(c => `
       <th class="${c.sortable ? 'sortable' : ''} ${c.isHistory ? 'th-history' : ''} ${c.sticky ? 'col-sticky-name' : ''} col-${c.id.toLowerCase().replace(/[^a-z0-9]/g, '')}" data-col="${c.id}">
         ${c.compact ? `<span class="full-label">${c.label}</span><span class="compact-label">${c.compact}</span>` : c.label} ${sortField === c.id ? (sortAsc ? '▲' : '▼') : ''}
+        ${c.id === 'cost' && current ? `<time class="points-month" datetime="${current.month}">${current.label}</time>` : ''}
       </th>
     `).join('')}</tr>`;
 
@@ -804,7 +808,7 @@
   }
 
   function historyColumns() {
-    return showHistory ? appData.cycles : [];
+    return showHistory ? priceColumns.previous : [];
   }
 
   function renderHistoryCells(item) {
@@ -1141,7 +1145,10 @@
 
   function renderPointsCell(item) {
     const variable = item.cost?.variable;
-    return `<td class="col-cost"><span class="points-curr ${variable ? 'points-variable' : ''}">${item.pointsFormatted}</span></td>`;
+    const current = showHistory && priceColumns.current;
+    const source = current && item.history?.[current.label] != null
+      ? XWingCatalog.priceSource(current, fallbackMonths[item.key], item.key) : '';
+    return `<td class="col-cost"><span class="points-curr ${variable ? 'points-variable' : ''}"${source ? ` title="${escapeHtml(source)}"` : ''}>${item.pointsFormatted}</span></td>`;
   }
 
   function renderChangesRow(item) {

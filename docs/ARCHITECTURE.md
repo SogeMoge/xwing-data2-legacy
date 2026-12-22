@@ -156,8 +156,8 @@ Edit `index.html`. The build refreshes the legacy `poc-terminal.html` entry poin
   * **Variant 2 Sticky 4-Col Table**: On mobile, the `Name` column (`col-sticky-name`) stays anchored at `left: 0` during horizontal swipes. Chassis and slot type cells render as icon-only glyphs with tap/hover popover tooltips.
   * Compact headings and wrapped card names keep the pinned column readable. Only the table scrolls sideways.
 * **History and CSV**
-  * Show History appends all calendar cycles to every section, including Recent Changes.
-  * The export uses the active filters and includes historical cycles when visible.
+  * Show History labels the Points column with the newest cycle and appends only earlier cycles in every section, including Recent Changes. The price tooltip retains the per-card source tag. The drawer and trend graph use the full calendar.
+  * The filtered CSV uses CurrentPoints for the latest price and appends the same earlier months as the table when history is visible.
 * **Chassis Headers & Density**:
   * Pilots grouped by ship chassis with visual header bars showing ship stats and dials.
   * Header toggle button (`showHeaders`) stored in `localStorage` to maximize table density.
