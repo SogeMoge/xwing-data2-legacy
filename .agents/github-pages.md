@@ -86,7 +86,7 @@ Run `npm run serve:pages` or open `docs/index.html` directly. Exercise both path
 | `#tab=rebelalliance&card=pilot%3Aadonfox-battleoverendor` | The March 2024 price is attributed to the dated update. |
 | `#tab=changes&from=3.12.0&to=3.10.0&find=alpha3bbesh` | The URL and selectors show 3.10.0 to 3.12.0. Expanding the card shows the price rise from 0 to 1 and separate price and restriction commits. |
 
-Check the active section, multi-select filters, **Clear filters** and **Show History** in both themes. Export the filtered table with history enabled and check the `YYYY-MM` columns. The direct file preview's **Copy link** uses the public host. Keep the local address when testing unpublished changes.
+Check the active section, multi-select filters, **Clear filters** and **Show History** in both themes. The latest month belongs under **Points**. Check its price source in the tooltip and the full timeline in the drawer. The table and filtered CSV should start their dated columns with the preceding month. The CSV keeps the latest value in `CurrentPoints`. The direct file preview's **Copy link** uses the public host. Keep the local address when testing unpublished changes.
 
 ## 4. Publish and verify a release
 

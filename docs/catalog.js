@@ -15,6 +15,12 @@ const XWingCatalog = (() => {
     return [before, after].some(card => card && !isLoadoutOnly(card));
   }
 
+  // The table and CSV already show the newest cycle in their current price column.
+  function priceColumns(cycles) {
+    const [current, ...previous] = cycles;
+    return { current, previous };
+  }
+
   function priceSource(cycle, fallbackMonths = [], key) {
     if (!fallbackMonths.includes(cycle.month)) {
       const tag = cycle.corrections?.[key] || cycle.tag;
@@ -105,7 +111,7 @@ const XWingCatalog = (() => {
     });
   }
 
-  return { createTabs, availableFormats, movedCards, formatFor, matchesFormat, filterCards, priceSource, priceTimeline, isLoadoutOnly, isListedChange };
+  return { createTabs, availableFormats, movedCards, formatFor, matchesFormat, filterCards, priceColumns, priceSource, priceTimeline, isLoadoutOnly, isListedChange };
 })();
 
 if (typeof module !== 'undefined') module.exports = XWingCatalog;

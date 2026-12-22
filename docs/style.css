@@ -985,6 +985,15 @@ body:not(.mobile-view) .card-name-container {
 }
 
 /* Points Columns */
+.points-month {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--xwing-cost);
+  font: 600 0.74rem/1.2 var(--font-mono);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .points-curr {
   font-size: 0.95rem;
   font-weight: 700;

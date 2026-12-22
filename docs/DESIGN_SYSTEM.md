@@ -154,7 +154,8 @@ The application viewport is split into five functional vertical tiers:
 | 5. Sticky Data Table Wrapper:                                         |
 |    - Chassis Header Rows (Stats, size, dial button, count)            |
 |    - Card Rows (Format, Chassis, Pilot/Upgrade, Slots, Points, Diff)  |
-|    - Historical Columns (Dec 26, Sep 26, Mar 26... when enabled)     |
+|    - Show History adds the latest month under Points, then earlier  |
+|      months in separate columns (Sep 26, Mar 26, Dec 25...)         |
 +-----------------------------------------------------------------------+
 | [Slide-out Drawer]: Card Art, Dial Matrix, Stats Bar, Errata, Timeline |
 +-----------------------------------------------------------------------+

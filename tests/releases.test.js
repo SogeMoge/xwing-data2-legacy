@@ -68,6 +68,24 @@ test('The balance calendar distinguishes release tags from stored columns', () =
   expect(data.releaseTags).not.toContain('xwing-2.0');
 });
 
+test('Points represents the latest cycle once while the card timeline retains every cycle', () => {
+  const { priceColumns, priceSource, priceTimeline } = require('../docs/catalog');
+  const dec = { label: 'Dec 26', month: '2026-12', tag: '3.13.0', corrections: { 'pilot:same': '3.13.3' } };
+  const sep = { label: 'Sep 26', month: '2026-09', tag: '3.12.0' };
+  const cycles = [dec, sep];
+  const { current, previous } = priceColumns(cycles);
+  expect(current).toBe(dec);
+  expect(previous.map(c => c.month)).toEqual(['2026-09']);
+  expect(priceSource(current, [], 'pilot:same')).toBe('3.13.3');
+  expect(priceSource(current, [], 'upgrade:same')).toBe('3.13.0');
+  const rows = priceTimeline(cycles, { 'Dec 26': 0, 'Sep 26': 1 }, [], 'pilot:same');
+  expect(rows.map(row => row.price)).toEqual([0, 1]);
+  expect(rows[0].diff).toBe(-1);
+  const next = { label: 'Mar 27', month: '2027-03', tag: 'HEAD' };
+  expect(priceColumns([next, ...cycles])).toEqual({ current: next, previous: [dec, sep] });
+  expect(priceColumns([dec]).previous).toEqual([]);
+});
+
 test('The default comparison uses the latest published tag and the previous minor series', () => {
   const { previousMinorTag } = require('../docs/releases');
   expect(previousMinorTag(['3.12.0', '3.13.0', '3.13.1'])).toBe('3.12.0');
