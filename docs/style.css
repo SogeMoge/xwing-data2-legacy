@@ -1749,6 +1749,11 @@ body:not(.mobile-view) .card-name-container {
 
 /* Keep the numeric label visible until the icon loads and in high contrast. */
 @media screen and (forced-colors: none) {
+  /* Blend the whole badge so the PNG covers the fallback digit before black drops out. */
+  .pilot-init-badge {
+    mix-blend-mode: lighten;
+  }
+
   .pilot-init-badge::after {
     content: "";
     position: absolute;
