@@ -2063,6 +2063,10 @@ body.mobile-view .pilot-init-badge {
   font-size: 0.72rem;
 }
 
+body.mobile-view .card-title .pilot-init-badge {
+  top: -1px;
+}
+
 body.mobile-view .card-caption {
   font-size: 0.72rem;
   color: var(--text-muted);
