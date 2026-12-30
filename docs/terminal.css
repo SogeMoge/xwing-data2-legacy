@@ -428,14 +428,36 @@ body.terminal-theme .chassis-dial-btn:hover {
    7. Pilot Initiative & Card Cells
    -------------------------------------------------------------------------- */
 body.terminal-theme .pilot-init-badge {
-  font-family: var(--font-term-display);
-  font-weight: 900;
-  font-size: 0.8rem;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
-  border: 1px solid #ffedd5;
+  position: relative;
+  vertical-align: middle;
+  background-color: transparent !important;
+  color: var(--xwing-initiative) !important;
+  box-shadow: none;
+}
+
+body.terminal-theme.mobile-view .pilot-init-badge {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Keep the numeric label visible until the icon loads and in high contrast. */
+@media screen and (forced-colors: none) {
+  body.terminal-theme .pilot-init-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: center / contain no-repeat;
+  }
+
+  body.terminal-theme .init-0::after { background-image: url("icons/initiative/i0.png"); }
+  body.terminal-theme .init-1::after { background-image: url("icons/initiative/i1.png"); }
+  body.terminal-theme .init-2::after { background-image: url("icons/initiative/i2.png"); }
+  body.terminal-theme .init-3::after { background-image: url("icons/initiative/i3.png"); }
+  body.terminal-theme .init-4::after { background-image: url("icons/initiative/i4.png"); }
+  body.terminal-theme .init-5::after { background-image: url("icons/initiative/i5.png"); }
+  body.terminal-theme .init-6::after { background-image: url("icons/initiative/i6.png"); }
+  body.terminal-theme .init-7::after { background-image: url("icons/initiative/i7.png"); }
+  body.terminal-theme .init-8::after { background-image: url("icons/initiative/i8.png"); }
 }
 
 body.terminal-theme .card-title {

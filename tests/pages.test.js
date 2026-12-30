@@ -22,7 +22,8 @@ describe('GitHub Pages & Data Generator Validation', () => {
       'fonts/xwing-miniatures.ttf',
       'fonts/xwing-miniatures-ships.ttf',
       'fonts/icons-map.json',
-      'fonts/ships-map.json'
+      'fonts/ships-map.json',
+      ...Array.from({ length: 9 }, (_, i) => `icons/initiative/i${i}.png`)
     ];
 
     for (const file of requiredFiles) {
