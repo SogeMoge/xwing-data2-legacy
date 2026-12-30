@@ -1731,26 +1731,40 @@ body:not(.mobile-view) .card-name-container {
 
 /* Pilot Initiative Badges */
 .pilot-init-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  vertical-align: middle;
   width: 20px;
   height: 20px;
-  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
   flex-shrink: 0;
   margin-right: 0.35rem;
-  background-color: var(--xwing-initiative) !important;
-  color: #ffffff !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: var(--xwing-initiative);
 }
 
-.init-8, .init-7, .init-6, .init-5, .init-4, .init-3, .init-2, .init-1, .init-0 {
-  background-color: var(--xwing-initiative) !important;
-  color: #ffffff !important;
+/* Keep the numeric label visible until the icon loads and in high contrast. */
+@media screen and (forced-colors: none) {
+  .pilot-init-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: center / contain no-repeat;
+  }
+
+  .init-0::after { background-image: url("icons/initiative/i0.png"); }
+  .init-1::after { background-image: url("icons/initiative/i1.png"); }
+  .init-2::after { background-image: url("icons/initiative/i2.png"); }
+  .init-3::after { background-image: url("icons/initiative/i3.png"); }
+  .init-4::after { background-image: url("icons/initiative/i4.png"); }
+  .init-5::after { background-image: url("icons/initiative/i5.png"); }
+  .init-6::after { background-image: url("icons/initiative/i6.png"); }
+  .init-7::after { background-image: url("icons/initiative/i7.png"); }
+  .init-8::after { background-image: url("icons/initiative/i8.png"); }
 }
 
 /* Even a forced desktop table scrolls within the page on a narrow device. */
@@ -2043,8 +2057,8 @@ body.mobile-view .card-title {
 }
 
 body.mobile-view .pilot-init-badge {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.125rem;
+  height: 1.125rem;
   margin-right: 0.12rem;
   font-size: 0.72rem;
 }
