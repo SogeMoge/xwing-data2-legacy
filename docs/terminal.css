@@ -425,19 +425,8 @@ body.terminal-theme .chassis-dial-btn:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. Pilot Initiative & Card Cells
+   7. Card Cells
    -------------------------------------------------------------------------- */
-body.terminal-theme .pilot-init-badge {
-  font-family: var(--font-term-display);
-  font-weight: 900;
-  font-size: 0.8rem;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
-  border: 1px solid #ffedd5;
-}
-
 body.terminal-theme .card-title {
   font-weight: 700;
   color: #f8fafc;

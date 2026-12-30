@@ -22,7 +22,8 @@ describe('GitHub Pages & Data Generator Validation', () => {
       'fonts/xwing-miniatures.ttf',
       'fonts/xwing-miniatures-ships.ttf',
       'fonts/icons-map.json',
-      'fonts/ships-map.json'
+      'fonts/ships-map.json',
+      ...Array.from({ length: 9 }, (_, i) => `icons/initiative/i${i}.png`)
     ];
 
     for (const file of requiredFiles) {
@@ -300,7 +301,8 @@ describe('GitHub Pages & Data Generator Validation', () => {
   test('Upgrades do not display initiative badges in UI rendering logic', () => {
     const appJsContent = fs.readFileSync(path.join(docsDir, 'app.js'), 'utf8');
     expect(appJsContent).not.toMatch(/const isPilot = item\.kind === ['"]pilot['"] \|\| item\.slots;/);
-    expect(appJsContent).toContain('isPilot && item.initiative !== undefined && item.initiative !== null');
+    expect(appJsContent).toContain("isPilot ? renderInitiative(item.initiative) : ''");
+    expect(appJsContent).toContain("if (!Number.isInteger(value)) return '';");
   });
 
   test('Upgrades with faction restrictions are properly tagged and routed to faction tabs', () => {

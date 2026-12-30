@@ -11,6 +11,20 @@
 </head>
 <body class="terminal-theme">
 
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <filter id="initiative-ink" color-interpolation-filters="sRGB">
+        <!-- Red minus blue masks out neutral specks and black. A gain of 5
+             keeps the worn orange ink (165, 131, 113) fully opaque. -->
+        <feColorMatrix result="ink" values="0 0  0 0 0
+                                            0 0  0 0 0
+                                            0 0  0 0 0
+                                            5 0 -5 0 0"/>
+        <feComposite in="SourceGraphic" in2="ink" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
   <!-- App Header -->
   <header class="app-header">
     <div class="header-top">

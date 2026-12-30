@@ -65,7 +65,7 @@ Sourced directly from SirJorj's Second Edition specification:
 
 | Attribute | CSS Token | Hex Value | Visual Component |
 | :--- | :--- | :--- | :--- |
-| **Initiative** | `--xwing-initiative` | `#e77e29` | Orange pilot initiative badges (e.g., `[6]`, `[5]`) |
+| **Initiative** | `--xwing-initiative` | `#e77e29` | Fallback initiative digit in both themes |
 | **Cost / Points** | `--xwing-cost` | `#41bef0` | Cyan current points typography in table & drawer |
 | **Attack / Arcs** | `--xwing-attack` | `#ed3638` | Red attack value, hit/crit symbols, primary arc glyphs |
 | **Agility** | `--xwing-agility` | `#6abe46` | Bright green agility pill & evade symbol |
@@ -201,7 +201,7 @@ The application viewport is split into five functional vertical tiers:
 * **Card Row (`.clickable`)**:
   * Hover highlight (`rgba(255, 255, 255, 0.03)`).
   * Soft blue highlight (`.cell-highlight-blue`) with blue left border for cards modified in the latest points cycle.
-  * Pilot initiative badge (`.pilot-init-badge`) with white-on-orange contrast.
+  * Standard View and Tactical HUD use the same [initiative icons for 0–8](icons/initiative/) from `4-A7/fonts/ini_emojis` in the pilot table and chassis drawer. The `initiative-ink` SVG filter removes the black background and neutral specks while preserving wear in the orange digits. The badge shows a text digit while loading, on failure and in forced colors mode.
   * Unique dot indicators (`•`, `••`, `•••`) in gold (`#f59e0b`).
   * Slot bar rendering mini glyphs with tooltips.
   * Points diff badge (`.diff-buff`, `.diff-nerf`, or neutral).
