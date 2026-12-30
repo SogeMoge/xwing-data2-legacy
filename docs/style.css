@@ -1747,29 +1747,22 @@ body:not(.mobile-view) .card-name-container {
   color: var(--xwing-initiative);
 }
 
+.pilot-init-badge img {
+  display: none;
+}
+
 /* Keep the numeric label visible until the icon loads and in high contrast. */
 @media screen and (forced-colors: none) {
-  /* Blend the whole badge so the PNG covers the fallback digit before black drops out. */
-  .pilot-init-badge {
-    mix-blend-mode: lighten;
+  .pilot-init-badge img:not([hidden]) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: url(#initiative-ink);
   }
 
-  .pilot-init-badge::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: center / contain no-repeat;
+  .pilot-init-badge img:not([hidden]) + span {
+    display: none;
   }
-
-  .init-0::after { background-image: url("icons/initiative/i0.png"); }
-  .init-1::after { background-image: url("icons/initiative/i1.png"); }
-  .init-2::after { background-image: url("icons/initiative/i2.png"); }
-  .init-3::after { background-image: url("icons/initiative/i3.png"); }
-  .init-4::after { background-image: url("icons/initiative/i4.png"); }
-  .init-5::after { background-image: url("icons/initiative/i5.png"); }
-  .init-6::after { background-image: url("icons/initiative/i6.png"); }
-  .init-7::after { background-image: url("icons/initiative/i7.png"); }
-  .init-8::after { background-image: url("icons/initiative/i8.png"); }
 }
 
 /* Even a forced desktop table scrolls within the page on a narrow device. */

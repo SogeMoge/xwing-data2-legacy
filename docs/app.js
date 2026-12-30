@@ -202,6 +202,14 @@
     }).join('')}</div>`;
   }
 
+  function renderInitiative(value) {
+    if (!Number.isInteger(value)) return '';
+    return `<span class="pilot-init-badge" title="Initiative ${value}">
+      <img src="icons/initiative/i${value}.png" alt="${value}" hidden>
+      <span>${value}</span>
+    </span>`;
+  }
+
   function renderGameText(text) {
     if (!text) return '';
 
@@ -463,6 +471,9 @@
     try {
       setupTheme();
       setupLayout();
+      document.body.addEventListener('load', event => {
+        if (event.target.matches('.pilot-init-badge img')) event.target.hidden = false;
+      }, true);
 
       if (window.XWING_DATA) {
         appData = window.XWING_DATA;
@@ -1227,7 +1238,7 @@
       <td class="col-sticky-name">
         <div class="card-name-container">
           <span class="card-title">
-            ${isPilot && item.initiative !== undefined && item.initiative !== null ? `<span class="pilot-init-badge init-${item.initiative}" title="Initiative ${item.initiative}">${item.initiative}</span>` : ''}
+            ${isPilot ? renderInitiative(item.initiative) : ''}
             <span>${bullets ? `${bullets}&nbsp;` : ''}${item.name}</span>
             ${extraTag}
           </span>
@@ -1427,7 +1438,7 @@
             ${factionPilots.map(p => `
               <div class="clickable" data-pilot-key="${p.key}" style="display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.65rem; background: rgba(255,255,255,0.04); border-radius: 4px; font-size: 0.85rem; cursor: pointer; transition: background 0.15s;">
                 <div style="display: flex; align-items: center; gap: 0.4rem;">
-                  <span class="pilot-init-badge init-${p.initiative}">${p.initiative}</span>
+                  ${renderInitiative(p.initiative)}
                   <strong>${p.name}</strong>
                   ${p.caption ? `<span class="card-caption" style="margin-left: 0.25rem;">${p.caption}</span>` : ''}
                 </div>

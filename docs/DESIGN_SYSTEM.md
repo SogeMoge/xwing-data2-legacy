@@ -201,7 +201,7 @@ The application viewport is split into five functional vertical tiers:
 * **Card Row (`.clickable`)**:
   * Hover highlight (`rgba(255, 255, 255, 0.03)`).
   * Soft blue highlight (`.cell-highlight-blue`) with blue left border for cards modified in the latest points cycle.
-  * Standard View and Tactical HUD use the same [initiative icons for 0–8](icons/initiative/) from `4-A7/fonts/ini_emojis` in the pilot table and chassis drawer. The badge uses `mix-blend-mode: lighten` so the row shows through the black background of the original PNG. The numeric label remains visible if the image fails to load or forced colors are active.
+  * Standard View and Tactical HUD use the same [initiative icons for 0–8](icons/initiative/) from `4-A7/fonts/ini_emojis` in the pilot table and chassis drawer. The `initiative-ink` SVG filter removes the black background and neutral specks while preserving wear in the orange digits. The badge shows a text digit while loading, on failure and in forced colors mode.
   * Unique dot indicators (`•`, `••`, `•••`) in gold (`#f59e0b`).
   * Slot bar rendering mini glyphs with tooltips.
   * Points diff badge (`.diff-buff`, `.diff-nerf`, or neutral).
